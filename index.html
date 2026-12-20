@@ -100,7 +100,7 @@
     .theme-switch-label{font-size:11px;font-weight:600;white-space:nowrap}
     @media(max-width:420px){.theme-switch{gap:5px;padding:7px}.theme-switch-label{display:none}.theme-switch-track{width:31px}.theme-switch-thumb{width:13px;height:13px}html[data-theme="dark"] .theme-switch-thumb{transform:translateX(14px)}}
     #staff-zone.profile-page-active > div.hidden.md\:flex{display:none!important}
-    .profile-page-active #staff-view-dashboard,.profile-page-active #staff-dashboard-summary,.profile-page-active #staff-view-scanner,.profile-page-active #staff-view-recap,.profile-page-active #staff-view-agendas,.profile-page-active #staff-view-users,.profile-page-active #staff-view-settings,.profile-page-active #mobile-staff-info,.profile-page-active .staff-nav-btn{display:none!important}
+    .profile-page-active #staff-view-dashboard,.profile-page-active #staff-dashboard-summary,.profile-page-active #staff-view-scanner,.profile-page-active #staff-view-recap,.profile-page-active #staff-view-agendas,.profile-page-active #staff-view-users,.profile-page-active #staff-view-settings,.profile-page-active .staff-nav-btn{display:none!important}
     .profile-page-card{min-height:min(68vh,620px);max-width:880px;margin:clamp(18px,5vh,52px) auto 30px;padding:clamp(18px,4vw,32px)!important}
     .profile-back-btn{background:rgba(14,165,233,.10);color:var(--ui-primary);border:1px solid rgba(14,165,233,.18)}
     .profile-back-btn:hover{background:rgba(14,165,233,.18)}
@@ -122,11 +122,10 @@
     .staff-nav-btn.ui-primary-active{background:#1e3a8a!important;color:#fff!important}
     html[data-theme="dark"] .staff-nav-btn.ui-primary-active{background:#3158a8!important;color:#fff!important}
     .dashboard-stat{position:relative;min-height:148px;overflow:hidden;justify-content:flex-end;padding:18px!important}
-    .dashboard-icon{position:absolute;right:16px;top:14px;width:32px;height:32px;display:grid;place-items:center;border-radius:12px;background:rgba(14,165,233,.10);color:#1e3a8a;font-size:18px;font-weight:700}
-    html[data-theme="dark"] .dashboard-icon{background:rgba(56,189,248,.14);color:#7dd3fc}
+    .dashboard-icon{display:none!important}
     .dashboard-value-wrap{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}
-    .dashboard-stat .stat-value{font-size:clamp(3.75rem,7vw,5rem)!important;line-height:1!important;font-weight:850!important;letter-spacing:-.055em!important;margin:0!important}
-    .dashboard-stat .stat-main{font-size:inherit;font-weight:inherit}
+    .dashboard-stat .stat-value{font-size:clamp(3.1rem,6vw,4rem)!important;line-height:1!important;font-weight:400!important;letter-spacing:-.04em!important;margin:0!important}
+    .dashboard-stat .stat-main{font-size:inherit;font-weight:400}
     .dashboard-stat .stat-tail{font-size:clamp(1rem,2vw,1.25rem);font-weight:650;letter-spacing:-.02em;color:var(--ui-muted)}
     .dashboard-label{align-self:flex-end;text-align:right;font-size:11px;font-weight:650;color:var(--ui-muted);line-height:1.3;max-width:90%}
     .dashboard-stat .stat-success{color:#10b981!important}.dashboard-stat .stat-warning{color:#f59e0b!important}
@@ -149,7 +148,7 @@
     #mobile-public-bottom-nav .m-pub-btn{width:44px;flex:0 0 44px}
     #mobile-public-bottom-nav .m-pub-btn.is-active{width:auto;flex:0 0 auto}
     @media(prefers-reduced-motion:reduce){.mobile-glass-nav .m-staff-btn,.mobile-glass-nav .m-pub-btn{transition:none!important}}
-    @media(max-width:767px){.dashboard-stat{min-height:132px;padding:14px!important}.dashboard-icon{right:12px;top:12px;width:28px;height:28px}.dashboard-stat .stat-value{font-size:2.45rem!important}.dashboard-label{font-size:10px}.mobile-glass-nav{left:16px!important;right:16px!important;bottom:max(14px,env(safe-area-inset-bottom))!important;width:auto!important;max-width:560px!important;margin-inline:auto!important}main{padding-bottom:calc(104px + env(safe-area-inset-bottom))!important}}
+    @media(max-width:767px){.dashboard-stat{min-height:112px;padding:14px!important}.dashboard-icon{display:none!important}.dashboard-stat .stat-value{font-size:clamp(3.1rem,6vw,4rem)!important}.dashboard-label{font-size:10px}.mobile-glass-nav{left:16px!important;right:16px!important;bottom:max(14px,env(safe-area-inset-bottom))!important;width:auto!important;max-width:560px!important;margin-inline:auto!important}main{padding-bottom:calc(104px + env(safe-area-inset-bottom))!important}}
     @media print{.mobile-glass-nav,#desktop-staff-navigation{display:none!important}.dashboard-stat{background:#fff!important;box-shadow:none!important}}
   </style>
 
@@ -310,11 +309,6 @@
         <span id="staff-badge-info" class="hidden"></span>
       </div>
 
-      <!-- Bar Info Petugas Ringkas di Mobile -->
-      <div class="flex md:hidden items-center bg-white px-4 py-3 rounded-xl border border-stone-200 text-xs no-print">
-        <span id="mobile-staff-info" class="font-medium text-stone-700 truncate"></span>
-      </div>
-
       <!-- PROFIL AKUN PENGGUNA -->
       <div id="own-profile-panel" class="hidden card-soft profile-page-card rounded-2xl p-4 sm:p-6 no-print">
         <div class="flex items-center justify-between gap-3 mb-5">
@@ -338,18 +332,17 @@
       <section id="staff-view-dashboard" class="space-y-5 no-print">
         <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 px-1">
           <div><p id="dashboard-greeting-date" class="text-xs font-medium text-stone-500 mb-1"></p><h2 id="dashboard-greeting" class="ui-greeting">Selamat datang</h2></div>
-          <span class="text-xs text-stone-500">Ringkasan kegiatan</span>
         </div>
       <div id="staff-dashboard-summary" class="space-y-3 no-print">
         <div class="grid grid-cols-2 xl:grid-cols-4 gap-3">
-          <div class="card-soft dashboard-stat rounded-2xl p-4"><span class="dashboard-icon" aria-hidden="true">▦</span><div class="dashboard-value-wrap"><p id="dash-agenda-counts" class="stat-value"><span class="stat-main">0</span><span class="stat-tail"> / 0</span></p><p class="dashboard-label">Agenda Aktif / Selesai</p></div></div>
-          <div class="card-soft dashboard-stat rounded-2xl p-4"><span class="dashboard-icon" aria-hidden="true">▤</span><div class="dashboard-value-wrap"><p id="dash-total-reg" class="stat-value">0</p><p class="dashboard-label">Tiket Terbit</p></div></div>
-          <div class="card-soft dashboard-stat rounded-2xl p-4"><span class="dashboard-icon" aria-hidden="true">✓</span><div class="dashboard-value-wrap"><p id="dash-total-hadir" class="stat-value stat-success">0</p><p class="dashboard-label">Hadir</p></div></div>
-          <div class="card-soft dashboard-stat rounded-2xl p-4"><span class="dashboard-icon" aria-hidden="true">◷</span><div class="dashboard-value-wrap"><p id="dash-total-belum" class="stat-value stat-warning">0</p><p class="dashboard-label">Belum Hadir</p></div></div>
+          <div class="card-soft dashboard-stat rounded-2xl p-4"><div class="dashboard-value-wrap"><p id="dash-agenda-counts" class="stat-value"><span class="stat-main">0</span><span class="stat-tail"> / 0</span></p><p class="dashboard-label">Agenda Aktif / Selesai</p></div></div>
+          <div class="card-soft dashboard-stat rounded-2xl p-4"><div class="dashboard-value-wrap"><p id="dash-total-reg" class="stat-value">0</p><p class="dashboard-label">Tiket Terbit</p></div></div>
+          <div class="card-soft dashboard-stat rounded-2xl p-4"><div class="dashboard-value-wrap"><p id="dash-total-hadir" class="stat-value stat-success">0</p><p class="dashboard-label">Hadir</p></div></div>
+          <div class="card-soft dashboard-stat rounded-2xl p-4"><div class="dashboard-value-wrap"><p id="dash-total-belum" class="stat-value stat-warning">0</p><p class="dashboard-label">Belum Hadir</p></div></div>
         </div>
         <div id="admin-extra-summary" class="hidden grid grid-cols-2 xl:grid-cols-2 gap-3">
-          <div class="card-soft dashboard-stat rounded-2xl p-4"><span class="dashboard-icon" aria-hidden="true">♙</span><div class="dashboard-value-wrap"><strong id="dash-active-users" class="stat-value">0</strong><p class="dashboard-label">Petugas Aktif</p></div></div>
-          <div class="card-soft dashboard-stat rounded-2xl p-4"><span class="dashboard-icon" aria-hidden="true">⚑</span><div class="dashboard-value-wrap"><strong id="dash-rejected-scans" class="stat-value stat-warning">0</strong><p class="dashboard-label">Scan Ganda / Tidak Valid</p></div></div>
+          <div class="card-soft dashboard-stat rounded-2xl p-4"><div class="dashboard-value-wrap"><strong id="dash-active-users" class="stat-value">0</strong><p class="dashboard-label">Petugas Aktif</p></div></div>
+          <div class="card-soft dashboard-stat rounded-2xl p-4"><div class="dashboard-value-wrap"><strong id="dash-rejected-scans" class="stat-value stat-warning">0</strong><p class="dashboard-label">Scan Ganda / Tidak Valid</p></div></div>
         </div>
       </div>
         <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1.2fr)_minmax(300px,.8fr)] gap-4">
@@ -1547,7 +1540,6 @@ document.getElementById("print-kop-address").textContent = appSettings.kopAddres
 
       renderProfileMenus();
       document.getElementById("staff-badge-info").textContent = `${currentStaff.nama}`;
-      document.getElementById("mobile-staff-info").textContent = `${currentStaff.nama} (${currentStaff.role})`;
 
       const isAdmin = currentStaff.role === "Admin";
       document.getElementById("btn-new-agenda").classList.toggle("hidden", !isAdmin);
@@ -1582,7 +1574,7 @@ document.getElementById("print-kop-address").textContent = appSettings.kopAddres
       document.getElementById("auth-nav-area").innerHTML = `
         <div class="relative">
           <button type="button" id="desktop-profile-trigger" onclick="toggleProfileMenu(event)" aria-haspopup="true" aria-expanded="false" class="flex items-center gap-2 px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/></svg><span class="text-right hidden sm:block"><span class="block font-semibold">${identity}</span><span class="block text-xs text-stone-500">${role}</span></span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/></svg><span class="text-right hidden sm:block"><span class="block font-semibold">${identity}</span></span>
           </button>
           <div id="desktop-profile-menu" class="hidden absolute right-0 top-full mt-2 w-56 rounded-xl border border-stone-200 bg-white shadow-xl p-2 z-50">
             <div class="px-3 py-2 border-b border-stone-100 mb-1"><p class="text-sm font-semibold text-stone-800">${identity}</p><p class="text-xs text-stone-500">${role}</p></div>
@@ -1661,7 +1653,6 @@ if (currentStaff && currentStaff.role === "Admin") populateSettingsForm();
         if (!res || !res.ok) { msg.classList.add("text-rose-700"); msg.textContent = res?.message || "Profil gagal diperbarui."; return; }
         currentStaff.nama = res.user.nama;
         document.getElementById("staff-badge-info").textContent = res.user.nama;
-        document.getElementById("mobile-staff-info").textContent = `${res.user.nama} (${res.user.role})`;
         renderProfileMenus();
         document.getElementById("own-profile-password").value = "";
         document.getElementById("own-profile-password").type = "password";
