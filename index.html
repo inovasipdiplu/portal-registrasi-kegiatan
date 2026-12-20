@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portal Registrasi Kegiatan</title>
+  <title>Sistem Registrasi & Kehadiran Kegiatan</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
@@ -48,62 +48,51 @@
     }
   </style>
 
-<style id="revisi-5-2-design-system">
-:root{--navy:#1E3A8A;--sky:#0EA5E9;--emerald:#10B981;--amber:#F59E0B;--danger:#EF4444;--slate:#64748B;--soft:#F8FAFC;--surface:#fff;--ink:#0f172a;--line:#e2e8f0;--glass:rgba(255,255,255,.78);--shadow:0 8px 28px rgba(15,23,42,.07)}
-html[data-theme="dark"]{color-scheme:dark;--surface:#172033;--soft:#0b1220;--ink:#e5edf8;--line:#334155;--glass:rgba(23,32,51,.82);--shadow:0 8px 28px rgba(0,0,0,.22)}
-html[data-theme="light"]{color-scheme:light}
-body{background:var(--soft)!important;color:var(--ink)!important}
-header{background:var(--glass)!important;border-color:var(--line)!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
-.card-soft{background:var(--surface)!important;border:1px solid var(--line)!important;border-radius:20px!important;box-shadow:var(--shadow)!important}
-#staff-desktop-nav{border:1px solid var(--line);border-radius:999px;background:var(--glass);backdrop-filter:blur(16px);box-shadow:var(--shadow);padding:8px}
-.staff-nav-btn{border-radius:999px!important;padding:10px 14px!important;transition:background .18s,color .18s}
-.staff-nav-btn.is-active{background:var(--navy)!important;color:#fff!important}
-button,input:not([type=checkbox]):not([type=radio]),select,textarea{border-radius:999px!important}input[type=checkbox],input[type=radio]{border-radius:4px!important}
-input:not([type=checkbox]):not([type=radio]),select,textarea{min-height:42px;padding-left:16px!important;padding-right:16px!important}
-button{transition:background-color .18s ease,border-color .18s ease,color .18s ease,transform .18s ease}
-#mobile-public-bottom-nav,#mobile-staff-bottom-nav{left:12px!important;right:12px!important;bottom:10px!important;width:auto!important;border:1px solid rgba(255,255,255,.22)!important;border-radius:999px!important;background:linear-gradient(135deg,rgba(30,58,138,.96),rgba(30,58,138,.88))!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 10px 28px rgba(30,58,138,.24)!important;padding:7px 10px!important;overflow:visible}
-#mobile-staff-nav-grid,#mobile-public-bottom-nav>div{display:flex!important;align-items:center;justify-content:space-around;gap:5px!important;max-width:none!important}
-.m-staff-btn,.m-pub-btn{display:flex!important;flex:0 0 auto;flex-direction:row!important;align-items:center;justify-content:center;gap:7px!important;min-width:42px;height:42px;padding:0 12px!important;border-radius:999px!important;color:#fff!important;background:transparent!important;font-size:12px!important;white-space:nowrap;overflow:hidden;transition:flex-basis .24s ease,padding .24s ease,background .24s ease,color .24s ease;}
-.m-staff-btn svg,.m-pub-btn svg{width:19px!important;height:19px!important;flex:0 0 19px}
-.m-staff-btn>span:not(.m-active-dot),.m-pub-btn>span:not(.m-active-dot){display:none}
-.m-staff-btn.is-active,.m-pub-btn.is-active{background:#fff!important;color:var(--navy)!important;flex:0 1 auto;}
-.m-staff-btn.is-active>span:not(.m-active-dot),.m-pub-btn.is-active>span:not(.m-active-dot){display:inline!important}
-.m-active-dot{display:none!important}
-#mobile-more-menu{position:absolute;bottom:calc(100% + 12px);right:0;min-width:210px;padding:10px;border:1px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:var(--shadow);color:var(--ink)}
-#mobile-more-menu button{display:flex;width:100%;align-items:center;gap:10px;text-align:left;padding:11px 13px;margin:2px 0;border-radius:12px!important;color:var(--ink)}
-#own-profile-panel.profile-standalone{position:fixed;inset:0;z-index:45;overflow:auto;background:var(--soft)!important;border:0!important;border-radius:0!important;padding:24px max(18px,calc((100vw - 760px)/2))!important;box-shadow:none!important}
-#own-profile-panel.profile-standalone .profile-back{display:inline-flex}
-#login-modal>div{border-radius:24px!important;padding:26px!important;background:var(--surface)!important;color:var(--ink)}
-#login-modal input{background:var(--soft);border:1px solid var(--line)}
-#login-app-logo{width:68px;height:68px;object-fit:contain;margin:0 auto 12px;border-radius:18px;background:#fff;padding:6px;border:1px solid var(--line)}
-#login-app-title{font-size:16px;font-weight:700;text-align:center;color:var(--ink);margin-bottom:7px}
-#login-modal h3{text-align:center;font-size:13px;letter-spacing:.14em;color:var(--navy);margin-bottom:18px}
-#staff-dashboard-summary .dash-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-#admin-extra-summary:not(.hidden){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.dash-card{position:relative;min-height:118px;padding:18px!important;border:1px solid var(--line);border-radius:20px;background:var(--surface);box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:space-between}
-.dash-card .dash-icon{position:absolute;right:16px;top:15px;color:var(--slate);width:19px;height:19px}
-.dash-card .dash-value{font-size:45px!important;line-height:1.05;font-weight:800!important;color:var(--navy)!important;margin-top:20px}
-.dash-card .dash-label{text-align:right;font-size:12px;color:var(--slate);font-weight:600;margin-top:8px}
-#dashboard-greeting{font-size:20px;font-weight:700;color:var(--navy);margin-bottom:3px}
-#dashboard-calendar{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--shadow)}
-#dashboard-calendar .cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}
-#dashboard-calendar .cal-day{min-height:38px;border-radius:12px!important;background:var(--soft);color:var(--ink);font-size:12px;position:relative}
-#dashboard-calendar .cal-day.has-event:after{content:"";position:absolute;width:5px;height:5px;border-radius:50%;background:var(--sky);bottom:4px;left:calc(50% - 2.5px)}
-#dashboard-calendar .cal-day.selected{background:var(--navy);color:white}
-#dashboard-calendar .cal-day.selected:after{background:#fff}
-#dashboard-calendar .cal-day.has-finished:after{background:#10B981}
-#dashboard-calendar .cal-day.has-ongoing:after{background:#F59E0B}
-#dashboard-calendar .cal-day.has-upcoming:after{background:#0EA5E9}
-.theme-control{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px!important;padding:8px 11px;font-size:12px}
-@media(min-width:768px){#staff-dashboard-summary .dash-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.dash-card{min-height:130px}}
-@media(max-width:767px){main{padding-bottom:92px!important}#staff-dashboard-summary .dash-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dash-card{min-height:112px;padding:14px!important}.dash-card .dash-value{font-size:42px!important}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
-html[data-theme="dark"] .card-soft,html[data-theme="dark"] #dashboard-calendar{color:var(--ink)}
-html[data-theme="dark"] .text-stone-800,html[data-theme="dark"] .text-stone-700,html[data-theme="dark"] .text-stone-600{color:#dbe5f3!important}
-html[data-theme="dark"] .bg-white,html[data-theme="dark"] .bg-stone-50,html[data-theme="dark"] .bg-stone-100{background-color:#1e293b!important}
-html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{background:#0f172a!important;color:#e5edf8!important;border-color:#475569!important}
-@media print{html,body{background:#fff!important;color:#000!important}#mobile-public-bottom-nav,#mobile-staff-bottom-nav,.theme-control{display:none!important}.card-soft{background:#fff!important;box-shadow:none!important}}
-</style>
+  <style id="mum-modern-ui">
+    :root{color-scheme:light;--ui-bg:#f8fafc;--ui-surface:rgba(255,255,255,.88);--ui-solid:#fff;--ui-text:#0f172a;--ui-muted:#64748b;--ui-border:rgba(148,163,184,.25);--ui-primary:#1e3a8a;--ui-accent:#0ea5e9;--ui-shadow:0 12px 32px rgba(15,23,42,.055)}
+    html[data-theme="dark"]{color-scheme:dark;--ui-bg:#0b1220;--ui-surface:rgba(20,32,52,.88);--ui-solid:#142033;--ui-text:#e5edf8;--ui-muted:#9aabc2;--ui-border:rgba(148,163,184,.18);--ui-primary:#7da6ff;--ui-accent:#38bdf8;--ui-shadow:0 14px 36px rgba(0,0,0,.22)}
+    @media(prefers-color-scheme:dark){html[data-theme="system"]{color-scheme:dark;--ui-bg:#0b1220;--ui-surface:rgba(20,32,52,.88);--ui-solid:#142033;--ui-text:#e5edf8;--ui-muted:#9aabc2;--ui-border:rgba(148,163,184,.18);--ui-primary:#7da6ff;--ui-accent:#38bdf8;--ui-shadow:0 14px 36px rgba(0,0,0,.22)}}
+    html[data-theme="system"]{color-scheme:light}
+    @media(prefers-color-scheme:dark){html[data-theme="system"]{color-scheme:dark}}
+    body{background:var(--ui-bg)!important;color:var(--ui-text)!important;transition:background .2s ease,color .2s ease}
+    header{background:var(--ui-surface)!important;border-color:var(--ui-border)!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+    #nav-app-title,.text-stone-800,.text-gray-800{color:var(--ui-text)!important}
+    .text-stone-700,.text-stone-600,.text-gray-700,.text-gray-600{color:var(--ui-muted)!important}
+    .text-stone-500,.text-stone-400,.text-gray-500,.text-gray-400{color:var(--ui-muted)!important}
+    .card-soft{background:var(--ui-surface)!important;border:1px solid var(--ui-border)!important;box-shadow:var(--ui-shadow)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+    input,select,textarea{background-color:var(--ui-solid)!important;color:var(--ui-text)!important;border-color:var(--ui-border)!important}
+    input::placeholder,textarea::placeholder{color:var(--ui-muted)!important;opacity:.8}
+    button{transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+    button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(14,165,233,.28);outline-offset:2px}
+    .bg-white{background-color:var(--ui-solid)!important}
+    .border-stone-100,.border-stone-200,.border-stone-300,.border-gray-100,.border-gray-200,.border-gray-300{border-color:var(--ui-border)!important}
+    .bg-stone-50,.bg-stone-100,.bg-stone-200\/80{background-color:color-mix(in srgb,var(--ui-solid) 88%,var(--ui-bg))!important}
+    .bg-teal-700,.bg-teal-600,.bg-indigo-700,.bg-indigo-600,.bg-blue-700{background-color:#1e3a8a!important}
+    .hover\:bg-teal-800:hover,.hover\:bg-teal-700:hover,.hover\:bg-indigo-800:hover,.hover\:bg-blue-800:hover{background-color:#172f70!important}
+    .text-teal-800,.text-teal-700,.text-teal-600,.text-indigo-700{color:var(--ui-primary)!important}
+    .bg-teal-50,.bg-indigo-50{background:rgba(14,165,233,.09)!important}
+    .mobile-glass-nav{position:fixed!important;left:12px!important;right:12px!important;bottom:max(12px,env(safe-area-inset-bottom))!important;width:auto!important;max-width:560px!important;margin-inline:auto!important;border:1px solid rgba(148,163,184,.28)!important;border-radius:22px!important;background:var(--ui-surface)!important;box-shadow:0 14px 40px rgba(15,23,42,.16)!important;backdrop-filter:blur(22px) saturate(150%)!important;-webkit-backdrop-filter:blur(22px) saturate(150%)!important;padding:8px!important}
+    .mobile-glass-nav button{min-height:48px}
+    main{padding-bottom:calc(104px + env(safe-area-inset-bottom))!important}
+    #mobile-profile-menu{background:var(--ui-solid)!important;border-color:var(--ui-border)!important;box-shadow:var(--ui-shadow)!important;border-radius:18px!important}
+    .theme-switch{color:var(--ui-muted);background:var(--ui-surface);border:1px solid var(--ui-border);box-shadow:0 2px 8px rgba(15,23,42,.05);min-height:38px;flex-shrink:0}
+    .theme-switch:hover{border-color:rgba(14,165,233,.48);color:var(--ui-primary)}
+    .theme-switch-track{width:34px;height:19px;border-radius:999px;background:#cbd5e1;padding:2px;display:inline-flex;align-items:center;transition:background .2s ease}
+    .theme-switch-thumb{width:15px;height:15px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(15,23,42,.25);transform:translateX(0);transition:transform .2s ease}
+    html[data-theme="dark"] .theme-switch-track{background:#2563eb}
+    html[data-theme="dark"] .theme-switch-thumb{transform:translateX(15px)}
+    .theme-switch-label{font-size:11px;font-weight:600;white-space:nowrap}
+    @media(max-width:420px){.theme-switch{gap:5px;padding:7px}.theme-switch-label{display:none}.theme-switch-track{width:31px}.theme-switch-thumb{width:13px;height:13px}html[data-theme="dark"] .theme-switch-thumb{transform:translateX(14px)}}
+    #staff-zone.profile-page-active > div.hidden.md\:flex{display:none!important}
+    .profile-page-active #staff-dashboard-summary,.profile-page-active #staff-view-scanner,.profile-page-active #staff-view-recap,.profile-page-active #staff-view-agendas,.profile-page-active #staff-view-users,.profile-page-active #staff-view-settings,.profile-page-active #mobile-staff-info,.profile-page-active .staff-nav-btn{display:none!important}
+    .profile-page-card{min-height:min(68vh,620px);max-width:880px;margin:clamp(18px,5vh,52px) auto 30px;padding:clamp(18px,4vw,32px)!important}
+    .profile-back-btn{background:rgba(14,165,233,.10);color:var(--ui-primary);border:1px solid rgba(14,165,233,.18)}
+    .profile-back-btn:hover{background:rgba(14,165,233,.18)}
+    .profile-page-card form{margin-top:28px}
+    .profile-page-card input{min-height:44px}
+    @media(max-width:767px){header .max-w-5xl{padding-top:10px!important;padding-bottom:10px!important}#nav-app-title{font-size:14px!important}.mobile-glass-nav{max-width:calc(100% - 24px)}.profile-page-card{min-height:60vh;margin-top:12px}}
+    @media print{html,body{background:#fff!important;color:#000!important}html[data-theme="dark"],html[data-theme="system"]{color-scheme:light;--ui-bg:#fff;--ui-surface:#fff;--ui-solid:#fff;--ui-text:#000;--ui-muted:#333;--ui-border:#ddd}body *{color:inherit} .preview-paper{background:#fff!important}}
+  </style>
 
 </head>
 <body class="min-h-screen flex flex-col">
@@ -119,11 +108,18 @@ html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="da
           <p id="nav-app-subtitle" class="text-xs text-stone-500">Pendaftaran & E-Ticketing Resmi</p>
         </div>
       </div>
-      <div id="auth-nav-area" class="flex items-center gap-2">
-        <button type="button" class="theme-control" onclick="cycleTheme()" id="theme-toggle" title="Tema: Sistem">◐ Tema</button>
-        <button type="button" onclick="openLoginModal()" class="text-xs font-medium px-3.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 transition">
-          Login
+      <div class="flex items-center gap-2 sm:gap-3 ml-auto">
+        <button type="button" id="theme-mode-switch" role="switch" aria-checked="false" aria-label="Ganti ke mode gelap" title="Ganti tema terang/gelap" onclick="toggleThemeMode()" class="theme-switch inline-flex items-center gap-2 rounded-full px-2.5 py-2">
+          <svg class="theme-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+          <span class="theme-switch-track" aria-hidden="true"><span class="theme-switch-thumb"></span></span>
+          <svg class="theme-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></svg>
+          <span class="theme-switch-label">Tema</span>
         </button>
+        <div id="auth-nav-area" class="flex items-center gap-2">
+        <button type="button" onclick="openLoginModal()" class="text-xs font-medium px-3.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 transition">
+          Login Panitia / Admin
+        </button>
+        </div>
       </div>
     </div>
   </header>
@@ -241,14 +237,13 @@ html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="da
     <!-- ==================== ZONA INTERNAL (PANITIA & ADMIN) ==================== -->
     <section id="staff-zone" class="hidden space-y-5">
       <!-- MENU NAVIGASI STAFF UNTUK DESKTOP (md ke atas) -->
-      <div id="staff-desktop-nav" class="hidden md:flex flex-wrap items-center justify-between gap-2 no-print">
-        <div class="flex flex-wrap items-center gap-1.5">
-          <button type="button" id="nav-dashboard" onclick="switchStaffTab('dashboard')" class="staff-nav-btn px-3 py-2 text-xs font-medium rounded-full">Beranda</button>
-          <button type="button" id="nav-scanner" onclick="switchStaffTab('scanner')" class="staff-nav-btn px-3 py-2 text-xs font-medium rounded-xl bg-teal-700 text-white">Scan QR</button>
-          <button type="button" id="nav-recap" onclick="switchStaffTab('recap')" class="staff-nav-btn px-3 py-2 text-xs font-medium rounded-xl text-stone-600 hover:bg-stone-100">Rekap</button>
-          <button type="button" id="nav-agendas" onclick="switchStaffTab('agendas')" class="staff-nav-btn px-3 py-2 text-xs font-medium rounded-xl text-stone-600 hover:bg-stone-100">Agenda</button>
-          <button type="button" id="nav-users" onclick="switchStaffTab('users')" class="hidden staff-nav-btn px-3 py-2 text-xs font-medium rounded-xl text-stone-600 hover:bg-stone-100">Akun</button>
-          <button type="button" id="nav-settings" onclick="switchStaffTab('settings')" class="hidden staff-nav-btn px-3 py-2 text-xs font-medium rounded-xl text-stone-600 hover:bg-stone-100">Pengaturan</button>
+      <div class="hidden md:flex flex-wrap items-center justify-between gap-2 bg-white p-3 rounded-2xl border border-stone-200 no-print">
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" id="nav-scanner" onclick="switchStaffTab('scanner')" class="staff-nav-btn px-3 py-2 text-xs font-medium rounded-xl bg-teal-700 text-white">Scan QR Kehadiran</button>
+          <button type="button" id="nav-recap" onclick="switchStaffTab('recap')" class="staff-nav-btn px-3 py-2 text-xs font-medium rounded-xl text-stone-600 hover:bg-stone-100">Rekapitulasi & Cetak</button>
+          <button type="button" id="nav-agendas" onclick="switchStaffTab('agendas')" class="staff-nav-btn px-3 py-2 text-xs font-medium rounded-xl text-stone-600 hover:bg-stone-100">Agenda & Link</button>
+          <button type="button" id="nav-users" onclick="switchStaffTab('users')" class="hidden staff-nav-btn px-3 py-2 text-xs font-medium rounded-xl text-stone-600 hover:bg-stone-100">Kelola Akun</button>
+          <button type="button" id="nav-settings" onclick="switchStaffTab('settings')" class="hidden staff-nav-btn px-3 py-2 text-xs font-medium rounded-xl text-stone-600 hover:bg-stone-100">Kop & Laporan</button>
         </div>
         <div class="flex items-center gap-2">
           <span id="staff-badge-info" class="hidden"></span>
@@ -261,10 +256,14 @@ html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="da
       </div>
 
       <!-- PROFIL AKUN PENGGUNA -->
-      <div id="own-profile-panel" class="hidden card-soft rounded-2xl p-4 sm:p-5 no-print">
-        <div class="flex items-center justify-between gap-3 mb-3">
-          <button type="button" class="profile-back hidden theme-control" onclick="closeOwnProfile()" aria-label="Kembali">← Kembali</button>
-          <div><h2 class="text-sm font-bold text-stone-800">Profil Akun Saya</h2><p class="text-xs text-stone-500">Ubah nama tampilan atau password akun sendiri.</p></div>
+      <div id="own-profile-panel" class="hidden card-soft profile-page-card rounded-2xl p-4 sm:p-6 no-print">
+        <div class="flex items-center justify-between gap-3 mb-5">
+          <div class="flex items-center gap-3">
+            <button type="button" onclick="closeOwnProfilePage()" class="profile-back-btn inline-flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold" aria-label="Kembali ke halaman sebelumnya">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6M9 12h12"/></svg><span>Kembali</span>
+            </button>
+            <div><h2 class="text-base font-bold text-stone-800">Profil Akun Saya</h2><p class="text-xs text-stone-500">Ubah nama tampilan atau password akun sendiri.</p></div>
+          </div>
           <span id="profile-username-label" class="text-xs font-mono text-stone-500"></span>
         </div>
         <form id="own-profile-form" onsubmit="handleSaveOwnProfile(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -284,7 +283,7 @@ html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="da
             <p class="text-[11px] text-stone-400">Aktif pendaftaran vs selesai</p>
           </div>
           <div class="card-soft rounded-2xl p-4">
-            <p class="text-[11px] text-stone-500">Tiket Terbit</p>
+            <p class="text-[11px] text-stone-500">Total Pendaftar</p>
             <p id="dash-total-reg" class="text-lg font-bold text-teal-800 mt-0.5">0</p>
             <p class="text-[11px] text-stone-400">Seluruh agenda terdaftar</p>
           </div>
@@ -787,7 +786,7 @@ html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="da
   </main>
 
   <!-- ==================== BOTTOM NAV MOBILE (PUBLIK & STAFF) ==================== -->
-  <nav id="mobile-public-bottom-nav" class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur border-t border-stone-200 px-2 py-1.5 shadow-[0_-4px_16px_rgba(15,23,42,0.06)] no-print">
+  <nav id="mobile-public-bottom-nav" class="mobile-glass-nav md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur border-t border-stone-200 px-2 py-1.5 shadow-[0_-4px_16px_rgba(15,23,42,0.06)] no-print">
     <div class="grid grid-cols-2 gap-1.5 max-w-md mx-auto">
       <button type="button" id="m-tab-register" onclick="switchPublicTab('register')" class="m-pub-btn flex flex-col items-center justify-center gap-0.5 py-2 px-2 rounded-xl text-[11px] transition">
         <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
@@ -806,14 +805,16 @@ html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="da
     </div>
   </nav>
 
-  <nav id="mobile-staff-bottom-nav" class="hidden md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur border-t border-stone-200 px-1.5 py-1.5 shadow-[0_-4px_16px_rgba(15,23,42,0.06)] no-print">
-    <div id="mobile-staff-nav-grid" class="flex items-center justify-around gap-1 max-w-lg mx-auto">
-      <button type="button" id="m-nav-dashboard" onclick="switchStaffTab('dashboard')" class="m-staff-btn" aria-label="Beranda"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Beranda</span></button>
+  <nav id="mobile-staff-bottom-nav" class="mobile-glass-nav hidden md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur border-t border-stone-200 px-1.5 py-1.5 shadow-[0_-4px_16px_rgba(15,23,42,0.06)] no-print">
+    <div id="mobile-staff-nav-grid" class="grid grid-cols-3 gap-1 max-w-lg mx-auto">
+      <button type="button" id="m-nav-profile" onclick="toggleProfileMenu(event)" class="m-staff-btn flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-xl text-[10px] transition relative">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/></svg><span class="truncate">Profil</span>
+      </button>
       <button type="button" id="m-nav-scanner" onclick="switchStaffTab('scanner')" class="m-staff-btn flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-xl text-[10px] transition">
         <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V6a2 2 0 012-2h2M4 16v2a2 2 0 002 2h2m8-16h2a2 2 0 012 2v2m0 10v2a2 2 0 01-2 2h-2M7 12h10" />
         </svg>
-        <span class="truncate">Scan</span>
+        <span class="truncate">Scan QR</span>
         <span class="m-active-dot w-1.5 h-1.5 rounded-full bg-white mt-0.5 hidden" aria-hidden="true"></span>
       </button>
       <button type="button" id="m-nav-recap" onclick="switchStaffTab('recap')" class="m-staff-btn flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-xl text-[10px] transition">
@@ -845,23 +846,19 @@ html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="da
         <span class="truncate">Kop</span>
         <span class="m-active-dot w-1.5 h-1.5 rounded-full bg-white mt-0.5 hidden" aria-hidden="true"></span>
       </button>
-      <button type="button" id="m-nav-more" class="m-staff-btn" onclick="toggleMobileMore(event)" aria-label="Lainnya"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg><span>Lainnya</span></button>
     </div>
-    <div id="mobile-more-menu" class="hidden">
-      <button type="button" onclick="switchStaffTab('users')" id="more-users"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Zm7-6.5a3 3 0 0 1 0 5.8M17 15h1a3 3 0 0 1 3 3v2"/></svg><span>Kelola Akun</span></button>
-      <button type="button" onclick="switchStaffTab('settings')" id="more-settings"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 15 .1.1 1.1 1.8-1.8 3.1-2.1-.4a8 8 0 0 1-1.5.9l-.7 2h-3.6l-.7-2a8 8 0 0 1-1.5-.9l-2.1.4-1.8-3.1 1.1-1.8a8 8 0 0 1 0-1.8l-1.1-1.8 1.8-3.1 2.1.4a8 8 0 0 1 1.5-.9l.7-2h3.6l.7 2a8 8 0 0 1 1.5.9l2.1-.4 1.8 3.1-1.1 1.8a8 8 0 0 1 0 1.8Z"/></svg><span>Pengaturan</span></button>
-      <button type="button" onclick="openOwnProfile()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg><span>Profil Akun</span></button>
-      <button type="button" onclick="logoutStaff()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 4H5v16h5M14 8l4 4-4 4M8 12h10"/></svg><span>Keluar</span></button>
+    <div id="mobile-profile-menu" class="hidden absolute bottom-full right-3 mb-2 w-64 rounded-xl border border-stone-200 bg-white shadow-xl p-3 z-40">
+      <div class="border-b border-stone-100 pb-2 mb-2"><p id="mobile-profile-identity" class="text-sm font-semibold text-stone-800"></p><p id="mobile-profile-role" class="text-xs text-stone-500"></p></div>
+      <button type="button" onclick="openOwnProfile()" class="w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-stone-50">Profil Akun</button>
+      <button type="button" onclick="logoutStaff()" class="w-full text-left px-3 py-2 rounded-lg text-sm text-rose-700 hover:bg-rose-50">Keluar</button>
     </div>
-    <div id="mobile-profile-menu" class="hidden" aria-hidden="true"><span id="mobile-profile-identity"></span><span id="mobile-profile-role"></span></div>
   </nav>
 
   <!-- MODAL LOGIN -->
   <div id="login-modal" class="hidden fixed inset-0 bg-black/45 z-40 flex items-center justify-center p-4 no-print">
     <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl">
-      <img id="login-app-logo" class="hidden" alt="Logo aplikasi">
-      <div id="login-app-title">Portal Registrasi Kegiatan</div>
-      <h3 class="text-base font-bold text-stone-800 mb-1">LOGIN</h3>
+      <h3 class="text-base font-bold text-stone-800 mb-1">Login Panitia / Admin</h3>
+      <p class="text-xs text-stone-500 mb-4">Masuk menggunakan akun petugas atau administrator.</p>
       <form onsubmit="handleStaffLogin(event)" class="space-y-3">
         <input type="text" id="login-user" required placeholder="Username" class="w-full px-3.5 py-2 text-sm rounded-xl border border-stone-300">
         <div class="relative">
@@ -870,8 +867,8 @@ html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="da
         </div>
         <p id="login-error" class="hidden text-xs text-rose-600"></p>
         <div class="flex justify-end gap-2 pt-2">
-          <button type="button" onclick="closeLoginModal()" class="px-4 py-2 text-xs font-medium rounded-full bg-stone-100 text-stone-700">Batal</button>
-          <button type="submit" id="btn-login-submit" class="px-4 py-2 text-xs font-medium rounded-full bg-teal-700 text-white">Login</button>
+          <button type="button" onclick="closeLoginModal()" class="px-4 py-2 text-xs font-medium rounded-lg bg-stone-100 text-stone-700">Batal</button>
+          <button type="submit" id="btn-login-submit" class="px-4 py-2 text-xs font-medium rounded-lg bg-teal-700 text-white">Masuk</button>
         </div>
       </form>
     </div>
@@ -934,6 +931,39 @@ html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="da
       });
       window.google = { script: { run: runner } };
     })();
+
+    const THEME_STORAGE_KEY = "portal-registrasi-theme";
+    function getEffectiveTheme() {
+      const mode = document.documentElement.dataset.theme || "system";
+      return mode === "system" ? (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : mode;
+    }
+    function updateThemeSwitch() {
+      const button = document.getElementById("theme-mode-switch");
+      if (!button) return;
+      const isDark = getEffectiveTheme() === "dark";
+      button.setAttribute("aria-checked", String(isDark));
+      button.setAttribute("aria-label", isDark ? "Ganti ke mode terang" : "Ganti ke mode gelap");
+      button.title = isDark ? "Beralih ke mode terang" : "Beralih ke mode gelap";
+    }
+    function setThemeMode(mode) {
+      const safeMode = ["light", "dark", "system"].includes(mode) ? mode : "system";
+      document.documentElement.dataset.theme = safeMode;
+      try { localStorage.setItem(THEME_STORAGE_KEY, safeMode); } catch (_) {}
+      updateThemeSwitch();
+    }
+    function toggleThemeMode() {
+      setThemeMode(getEffectiveTheme() === "dark" ? "light" : "dark");
+    }
+    function initThemeMode() {
+      let saved = "system";
+      try { saved = localStorage.getItem(THEME_STORAGE_KEY) || "system"; } catch (_) {}
+      setThemeMode(saved);
+      if (window.matchMedia) {
+        const preference = window.matchMedia("(prefers-color-scheme: dark)");
+        if (preference.addEventListener) preference.addEventListener("change", () => { if ((localStorage.getItem(THEME_STORAGE_KEY) || "system") === "system") updateThemeSwitch(); });
+      }
+    }
+    window.addEventListener("DOMContentLoaded", initThemeMode);
 
     let appSettings = {};
     let tempLogoDataUrl = "";
@@ -1060,8 +1090,7 @@ html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="da
 
       document.getElementById("print-kop-line1").textContent = appSettings.kopLine1 || "";
       document.getElementById("print-kop-line2").textContent = appSettings.kopLine2 || "";
-document.getElementById("print-kop-address").textContent = appSettings.kopAddress || "";
-      document.getElementById("print-report-title").textContent = appSettings.reportTitle || "REKAPITULASI PESERTA";
+document.getElementById("print-kop-address").textContent = appSettings.kopAddress || "";document.getElementById("print-report-title").textContent = appSettings.reportTitle || "REKAPITULASI PESERTA";
 
       const nowIndo = new Date().toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
       const cityDate = `${appSettings.sigCity || ""}, ${nowIndo}`.replace(/^,\s*/, "");
@@ -1484,10 +1513,8 @@ document.getElementById("print-kop-address").textContent = appSettings.kopAddres
       document.getElementById("btn-new-agenda").classList.toggle("hidden", !isAdmin);
       document.getElementById("nav-users").classList.toggle("hidden", !isAdmin);
       document.getElementById("nav-settings").classList.toggle("hidden", !isAdmin);
-      document.getElementById("m-nav-users").classList.add("hidden");
-      document.getElementById("more-users").classList.toggle("hidden", !isAdmin);
-      document.getElementById("m-nav-settings").classList.add("hidden");
-      document.getElementById("more-settings").classList.toggle("hidden", !isAdmin);
+      document.getElementById("m-nav-users").classList.toggle("hidden", !isAdmin);
+      document.getElementById("m-nav-settings").classList.toggle("hidden", !isAdmin);
       document.getElementById("admin-extra-summary").classList.toggle("hidden", !isAdmin);
 
       const mGrid = document.getElementById("mobile-staff-nav-grid");
@@ -1515,15 +1542,14 @@ document.getElementById("print-kop-address").textContent = appSettings.kopAddres
       const identity = escapeHtml(currentStaff.nama || currentStaff.username || "Pengguna");
       const role = escapeHtml(currentStaff.role || "");
       document.getElementById("auth-nav-area").innerHTML = `
-        <button type="button" class="theme-control" onclick="cycleTheme()" id="theme-toggle" title="Tema">◐ Tema</button>
         <div class="relative hidden md:block">
           <button type="button" id="desktop-profile-trigger" onclick="toggleProfileMenu(event)" aria-haspopup="true" aria-expanded="false" class="flex items-center gap-2 px-3 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-medium">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg><span class="text-right"><span class="block font-semibold">${identity}</span><span class="block text-[10px] text-stone-500">${role}</span></span><span aria-hidden="true">▾</span>
+            <span class="text-right"><span class="block font-semibold">${identity}</span><span class="block text-[10px] text-stone-500">${role}</span></span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
           </button>
           <div id="desktop-profile-menu" class="hidden absolute right-0 top-full mt-2 w-56 rounded-xl border border-stone-200 bg-white shadow-xl p-2 z-50">
             <div class="px-3 py-2 border-b border-stone-100 mb-1"><p class="text-sm font-semibold text-stone-800">${identity}</p><p class="text-xs text-stone-500">${role}</p></div>
             <button type="button" onclick="openOwnProfile()" class="w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-stone-50">Profil Akun</button>
-            <button type="button" onclick="logoutStaff()" class="w-full flex items-center gap-2 text-left px-3 py-2 rounded-lg text-sm text-rose-700 hover:bg-rose-50"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 4H5v16h5M14 8l4 4-4 4M8 12h10"/></svg>Keluar</button>
+            <button type="button" onclick="logoutStaff()" class="w-full text-left px-3 py-2 rounded-lg text-sm text-rose-700 hover:bg-rose-50">Keluar</button>
           </div>
         </div>`;
       document.getElementById("mobile-profile-identity").textContent = currentStaff.nama || currentStaff.username || "Pengguna";
@@ -1550,12 +1576,22 @@ document.getElementById("print-kop-address").textContent = appSettings.kopAddres
     }
 
     function openOwnProfile() {
+      if (!currentStaff) return;
       closeProfileMenu();
+      const zone = document.getElementById("staff-zone");
       const panel = document.getElementById("own-profile-panel");
+      zone.classList.add("profile-page-active");
       panel.classList.remove("hidden");
-      panel.scrollIntoView({ behavior: "smooth", block: "center" });
+      window.scrollTo({ top: 0, behavior: "smooth" });
       const name = document.getElementById("own-profile-name");
-      if (name) name.focus({ preventScroll: true });
+      if (name) setTimeout(() => name.focus({ preventScroll: true }), 180);
+    }
+
+    function closeOwnProfilePage() {
+      const zone = document.getElementById("staff-zone");
+      zone.classList.remove("profile-page-active");
+      document.getElementById("own-profile-panel").classList.add("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     document.addEventListener("click", event => {
@@ -1610,6 +1646,7 @@ if (currentStaff && currentStaff.role === "Admin") populateSettingsForm();
 
   closeProfileMenu();
   document.getElementById("own-profile-panel").classList.add("hidden");
+  document.getElementById("staff-zone").classList.remove("profile-page-active");
   document.getElementById("staff-zone").classList.add("hidden");
   document.getElementById("mobile-staff-bottom-nav").classList.add("hidden");
 
@@ -1619,10 +1656,10 @@ if (currentStaff && currentStaff.role === "Admin") populateSettingsForm();
   switchPublicTab("register");
 
   document.getElementById("auth-nav-area").innerHTML =
-    `<button type="button" class="theme-control" onclick="cycleTheme()" id="theme-toggle">◐ Tema</button><button type="button" onclick="openLoginModal()"
+    `<button type="button" onclick="openLoginModal()"
     class="text-xs font-medium px-3.5 py-1.5 rounded-lg
     bg-stone-100 hover:bg-stone-200 text-stone-700 transition">
-    Login</button>`;
+    Login Panitia / Admin</button>`;
 
   // Cabut sesi di server.
   if (token) {
@@ -1772,7 +1809,7 @@ if (currentStaff && currentStaff.role === "Admin") populateSettingsForm();
         <td class="py-2.5 px-3 font-mono font-semibold text-teal-800">${escapeHtml(p.ticketCode)}</td>
         <td class="py-2.5 px-3 font-medium text-stone-800">${escapeHtml(p.nama)}</td>
         <td class="py-2.5 px-3 text-stone-600">${escapeHtml(p.instansi)}</td>
-        <td class="py-2.5 px-3 text-stone-600">${escapeHtml(formatCheckinWib(p.waktuCheckin || "-"))}</td>
+        <td class="py-2.5 px-3 text-stone-600">${escapeHtml(p.waktuCheckin || "-")}</td>
         <td class="py-2.5 px-3 text-stone-500">${escapeHtml(p.scannedBy || "-")}</td>
         <td class="py-2.5 px-3"><span class="px-2 py-1 rounded-full text-[10px] font-semibold ${p.statusKehadiran === "Hadir" ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-700"}">${escapeHtml(p.statusKehadiran)}</span></td>
       </tr>`).join("");
@@ -2022,7 +2059,7 @@ if (currentStaff && currentStaff.role === "Admin") populateSettingsForm();
         document.getElementById("pop-ticket").textContent = res.data.ticketCode || "-";
         document.getElementById("pop-nama").textContent = res.data.nama || "-";
         document.getElementById("pop-instansi").textContent = res.data.instansi || "-";
-        document.getElementById("pop-waktu").textContent = formatCheckinWib(res.data.waktuCheckin || "-");
+        document.getElementById("pop-waktu").textContent = res.data.waktuCheckin || "-";
         document.getElementById("pop-petugas").textContent = res.data.scannedBy || "-";
         detailBox.classList.remove("hidden");
       } else {
@@ -2045,7 +2082,7 @@ if (currentStaff && currentStaff.role === "Admin") populateSettingsForm();
       const tr = document.createElement("tr");
       tr.className = "bg-emerald-50/40";
       tr.innerHTML = `
-        <td class="py-2.5 px-3 font-medium text-stone-700">${escapeHtml(formatCheckinWib(item.waktuCheckin))}</td>
+        <td class="py-2.5 px-3 font-medium text-stone-700">${escapeHtml(item.waktuCheckin)}</td>
         <td class="py-2.5 px-3 font-mono font-semibold text-teal-800">${escapeHtml(item.ticketCode)}</td>
         <td class="py-2.5 px-3 font-medium text-stone-800">${escapeHtml(item.nama)}</td>
         <td class="py-2.5 px-3 text-stone-600">${escapeHtml(item.instansi)}</td>
@@ -2063,8 +2100,7 @@ if (currentStaff && currentStaff.role === "Admin") populateSettingsForm();
         return;
       }
       tbody.innerHTML = items.map(item => `
-        <tr>
-          <td class="py-2.5 px-3 font-medium text-stone-700">${escapeHtml(formatCheckinWib(item.waktuCheckin))}</td>
+        <tr><td class="py-2.5 px-3 font-medium text-stone-700">${escapeHtml(item.waktuCheckin)}</td>
           <td class="py-2.5 px-3 font-mono font-semibold text-teal-800">${escapeHtml(item.ticketCode)}</td>
           <td class="py-2.5 px-3 font-medium text-stone-800">${escapeHtml(item.nama)}</td>
           <td class="py-2.5 px-3 text-stone-600">${escapeHtml(item.instansi)}</td>
@@ -2183,9 +2219,6 @@ if (currentStaff && currentStaff.role === "Admin") populateSettingsForm();
             const cls = r.statusKehadiran === "Hadir" ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800";
             return `<td class="py-2 px-2.5"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${cls}">${escapeHtml(r.statusKehadiran)}</span></td>`;
           }
-          if (c === "waktuCheckin") {
-            return `<td class="py-2 px-2.5 text-stone-700">${escapeHtml(formatCheckinWib(r.waktuCheckin || "-"))}</td>`;
-          }
           if (c === "customData") {
             const summary = Object.entries(r.customData || {})
               .filter(([, v]) => v)
@@ -2213,9 +2246,7 @@ if (currentStaff && currentStaff.role === "Admin") populateSettingsForm();
         const rowObj = { "No": idx + 1 };
         cols.forEach(c => {
           const headerName = REPORT_COL_META[c] || c;
-          if (c === "waktuCheckin") {
-            rowObj[headerName] = formatCheckinWib(r.waktuCheckin || "-");
-          } else if (c === "customData") {
+          if (c === "customData") {
             const summary = Object.entries(r.customData || {})
               .filter(([, v]) => v)
               .map(([k, v]) => `${k}: ${v}`)
@@ -2715,71 +2746,5 @@ logoPrev.classList.remove("hidden");
       return String(str || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     }
   </script>
-
-<script id="revisi-5-2-enhancements">
-(function(){
-  const $=id=>document.getElementById(id);
-  let themeMode=localStorage.getItem('portal-theme-mode')||'system';
-  function effectiveTheme(){return themeMode==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):themeMode;}
-  function applyTheme(){document.documentElement.dataset.theme=effectiveTheme();const b=$('theme-toggle');if(b){const label=themeMode==='system'?'Sistem':themeMode==='light'?'Terang':'Gelap';b.textContent=(themeMode==='dark'?'☾':themeMode==='light'?'☀':'◐')+' '+label;b.title='Tema: '+label;}}
-  window.cycleTheme=function(){themeMode=themeMode==='system'?'light':themeMode==='light'?'dark':'system';localStorage.setItem('portal-theme-mode',themeMode);applyTheme();};
-  applyTheme();matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',()=>{if(themeMode==='system')applyTheme();});
-  // Put the selected app logo and live app title into the login composition.
-  const loginObserver=new MutationObserver(()=>{const logo=$('nav-app-logo'),target=$('login-app-logo'),title=$('login-app-title');if(logo&&target&&logo.getAttribute('src')&& !logo.classList.contains('hidden')){if(target.getAttribute('src')!==logo.getAttribute('src'))target.setAttribute('src',logo.getAttribute('src'));if(target.classList.contains('hidden'))target.classList.remove('hidden');}if(title&&$('nav-app-title')){const next=$('nav-app-title').textContent||'Portal Registrasi Kegiatan';if(title.textContent!==next)title.textContent=next;}});
-  loginObserver.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['src','class']});
-  document.addEventListener('click',e=>{if(!e.target.closest('#mobile-more-menu,#m-nav-more'))$('mobile-more-menu')?.classList.add('hidden');});
-  window.toggleMobileMore=function(e){e?.stopPropagation();const b=$('m-nav-more');const was=$('mobile-more-menu')?.classList.contains('hidden');document.querySelectorAll('#mobile-staff-nav-grid .m-staff-btn').forEach(x=>x.classList.remove('is-active'));b?.classList.toggle('is-active',!!was);$('mobile-more-menu')?.classList.toggle('hidden');};
-  // Standalone profile view, preserving the tab to return to.
-  let previousStaffTab='dashboard';
-  const originalSwitch=window.switchStaffTab;
-  if(typeof originalSwitch==='function'){
-    window.switchStaffTab=function(tab){if(tab!=='profile')previousStaffTab=tab; $('own-profile-panel')?.classList.remove('profile-standalone');originalSwitch(tab);};
-  }
-  window.openOwnProfile=function(){
-    if(typeof stopQrScanner==='function')stopQrScanner();
-    $('mobile-more-menu')?.classList.add('hidden');$('desktop-profile-menu')?.classList.add('hidden');
-    if(typeof window.currentStaffTab!=='undefined'&&window.currentStaffTab)previousStaffTab=window.currentStaffTab;
-    const panel=$('own-profile-panel');if(!panel)return;
-    ['dashboard','scanner','recap','agendas','users','settings'].forEach(t=>{const v=$('staff-view-'+t);if(v)v.classList.add('hidden');});
-    $('staff-dashboard-summary')?.classList.add('hidden');$('staff-desktop-nav')?.classList.add('hidden');$('mobile-staff-bottom-nav')?.classList.add('hidden');
-    panel.classList.remove('hidden');panel.classList.add('profile-standalone');window.scrollTo(0,0);
-    $('own-profile-name')?.focus({preventScroll:true});
-  };
-  window.closeOwnProfile=function(){const panel=$('own-profile-panel');panel?.classList.add('hidden');panel?.classList.remove('profile-standalone');$('staff-desktop-nav')?.classList.remove('hidden');$('mobile-staff-bottom-nav')?.classList.remove('hidden');if(typeof window.switchStaffTab==='function')window.switchStaffTab(previousStaffTab||'dashboard');};
-  // Dashboard and summary card layout.
-  const summary=$('staff-dashboard-summary');
-  if(summary){
-    const wrap=document.createElement('section');wrap.id='staff-view-dashboard';wrap.className='space-y-5';
-    wrap.innerHTML='<div><div id="dashboard-greeting">Selamat datang</div><div class="text-sm text-slate-500" id="dashboard-date"></div></div><div id="dashboard-calendar"><div class="flex items-center justify-between gap-2 mb-3"><button type="button" id="cal-prev" class="theme-control">‹</button><strong id="cal-title"></strong><button type="button" id="cal-next" class="theme-control">›</button></div><div class="cal-grid text-xs text-slate-500 mb-2"><span>Min</span><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span></div><div id="cal-days" class="cal-grid"></div><div id="cal-agenda-list" class="mt-3 text-sm"></div></div>';
-    summary.parentNode.insertBefore(wrap,summary);wrap.appendChild(summary);
-    summary.querySelectorAll('.grid.grid-cols-2 > div, #admin-extra-summary > div').forEach((card,i)=>{card.classList.add('dash-card');const value=card.querySelector('p[id]');const label=card.querySelector('p');if(value){value.classList.add('dash-value');}const ps=[...card.querySelectorAll('p')];if(ps.length)ps[0].classList.add('sr-only');if(ps.length>2){ps[2].classList.add('dash-label');ps[1].classList.add('hidden');}const strong=card.querySelector('strong');const span=card.querySelector('span');if(strong){strong.classList.add('dash-value');strong.style.fontSize='28px';}if(span){span.classList.add('dash-label');span.style.textAlign='right';}const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('fill','none');svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','1.8');svg.setAttribute('class','dash-icon');svg.innerHTML=['<path d="M8 3v3m8-3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13H4V6a1 1 0 0 1 1-1Z"/>','<path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/>','<path d="m5 12 4 4L19 6"/>','<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'][i%4];card.appendChild(svg);});
-  }
-  let calMonth=new Date();calMonth=new Date(calMonth.getFullYear(),calMonth.getMonth(),1);let selectedDate=new Date();
-  function dateKey(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');}
-  function agendaDate(a){let raw=a.tanggal||a.date||a.eventDate||'';let d=new Date(raw);return isNaN(d)?String(raw).slice(0,10):dateKey(d);}
-  function renderCalendar(){const grid=$('cal-days');if(!grid)return;const title=$('cal-title');title.textContent=calMonth.toLocaleDateString('id-ID',{month:'long',year:'numeric'});grid.innerHTML='';const first=new Date(calMonth.getFullYear(),calMonth.getMonth(),1);const offset=first.getDay();const days=new Date(calMonth.getFullYear(),calMonth.getMonth()+1,0).getDate();for(let i=0;i<offset;i++){const blank=document.createElement('span');grid.appendChild(blank);}for(let n=1;n<=days;n++){const d=new Date(calMonth.getFullYear(),calMonth.getMonth(),n);const key=dateKey(d);const matches=(typeof staffAgendas!=='undefined'?staffAgendas:[]).filter(a=>agendaDate(a)===key);const has=matches.length>0;const status=matches.some(a=>a.isFinished)?'has-finished':matches.some(a=>key===dateKey(new Date()))?'has-ongoing':'has-upcoming';const b=document.createElement('button');b.type='button';b.className='cal-day'+(has?' has-event '+status:'')+(key===dateKey(selectedDate)?' selected':'');b.textContent=n;b.onclick=()=>{selectedDate=d;renderCalendar();renderAgendaForDate();};grid.appendChild(b);}renderAgendaForDate();}
-  function renderAgendaForDate(){const box=$('cal-agenda-list');if(!box)return;const key=dateKey(selectedDate);const rows=(typeof staffAgendas!=='undefined'?staffAgendas:[]).filter(a=>agendaDate(a)===key);box.innerHTML=rows.length?rows.map(a=>`<div class="py-2 border-t border-slate-200"><strong>${String(a.namaAgenda||a.nama||'Agenda').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}</strong><div class="text-xs text-slate-500">${a.eventStartAt?new Date(a.eventStartAt).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}):'Waktu belum diatur'}${a.eventEndAt?' – '+new Date(a.eventEndAt).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}):''}</div></div>`).join(''):'<div class="text-sm text-slate-500 py-2">Tidak ada agenda</div>';}
-  $('cal-prev')?.addEventListener('click',()=>{calMonth=new Date(calMonth.getFullYear(),calMonth.getMonth()-1,1);renderCalendar();});$('cal-next')?.addEventListener('click',()=>{calMonth=new Date(calMonth.getFullYear(),calMonth.getMonth()+1,1);renderCalendar();});
-  const oldRefresh=window.refreshStaffData;
-  if(typeof oldRefresh==='function'){window.refreshStaffData=function(){const r=oldRefresh.apply(this,arguments);setTimeout(()=>{const n=new Date();$('dashboard-greeting').textContent=(n.getHours()<11?'Selamat pagi':n.getHours()<15?'Selamat siang':n.getHours()<18?'Selamat sore':'Selamat malam')+', '+((typeof currentStaff!=='undefined'&&currentStaff&&currentStaff.nama)||'Petugas');$('dashboard-date').textContent=n.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});renderCalendar();},300);return r;};}
-  const oldTab=window.switchStaffTab;
-  function preserveAnchor(id, action){const el=$(id);const before=el?el.getBoundingClientRect():null;document.querySelectorAll('#mobile-staff-nav-grid .m-staff-btn').forEach(b=>b.style.transform='');action();if(el&&before){requestAnimationFrame(()=>{const after=el.getBoundingClientRect();const dx=(before.left+before.width/2)-(after.left+after.width/2);el.style.transform=`translateX(${dx}px)`;});}}
-  if(typeof oldTab==='function'){window.switchStaffTab=function(tab){if(tab==='profile')return;const activeId=tab==='dashboard'?'m-nav-dashboard':tab==='users'||tab==='settings'?'m-nav-more':'m-nav-'+tab;const route=()=>{const v=$('staff-view-dashboard');if(v)v.classList.toggle('hidden',tab!=='dashboard');if(tab==='dashboard'){['scanner','recap','agendas','users','settings'].forEach(t=>$('staff-view-'+t)?.classList.add('hidden'));$('staff-dashboard-summary')?.classList.remove('hidden');$('staff-desktop-nav')?.classList.remove('hidden');renderCalendar();document.querySelectorAll('.staff-nav-btn').forEach(b=>b.classList.remove('is-active'));$('nav-dashboard')?.classList.add('is-active');document.querySelectorAll('.m-staff-btn').forEach(b=>b.classList.remove('is-active'));$('m-nav-dashboard')?.classList.add('is-active');window.scrollTo({top:0,behavior:'smooth'});return;}oldTab(tab);$('staff-dashboard-summary')?.classList.add('hidden');$('staff-view-dashboard')?.classList.add('hidden');$('staff-desktop-nav')?.classList.remove('hidden');document.querySelectorAll('.staff-nav-btn').forEach(b=>b.classList.toggle('is-active',b.id==='nav-'+tab));document.querySelectorAll('.m-staff-btn').forEach(b=>b.classList.toggle('is-active',b.id===activeId));$('mobile-more-menu')?.classList.add('hidden');};preserveAnchor(activeId,route);};}
-  // Mobile nav fixed-anchor active capsule: active icon stays in its original slot.
-  function navLabel(btn){return btn.querySelector('span:not(.m-active-dot)')?.textContent?.trim()||btn.getAttribute('aria-label')||'';}
-  document.querySelectorAll('.m-staff-btn,.m-pub-btn').forEach(btn=>{if(!btn.getAttribute('aria-label'))btn.setAttribute('aria-label',navLabel(btn));});
-  // Public nav labels and selected state.
-  const pubBtns=[...document.querySelectorAll('.m-pub-btn')];pubBtns.forEach(b=>{const span=b.querySelector('span:not(.m-active-dot)');if(span)span.textContent=b.id==='m-tab-register'?'Daftar':'Cek Tiket';});
-  const oldPublic=window.switchPublicTab;if(typeof oldPublic==='function'){window.switchPublicTab=function(tab){oldPublic(tab);pubBtns.forEach(b=>b.classList.toggle('is-active',b.id===(tab==='register'?'m-tab-register':'m-tab-check')));};}
-  // Timestamp formatting for check-in display: actual source timestamp, Asia/Jakarta.
-  window.formatCheckinWib=function(value){if(!value)return '-';let d=value instanceof Date?value:null;const raw=String(value).trim();if(!d){const m=raw.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})[ T](\d{1,2}):(\d{2})(?::(\d{2}))?/);if(m){d=new Date(Date.UTC(Number(m[3]),Number(m[2])-1,Number(m[1]),Number(m[4])-7,Number(m[5]),Number(m[6]||0)));}else{d=new Date(raw);}}if(isNaN(d))return raw;const day=d.toLocaleDateString('id-ID',{weekday:'long',timeZone:'Asia/Jakarta'});const parts=new Intl.DateTimeFormat('en-GB',{day:'2-digit',month:'2-digit',year:'numeric',timeZone:'Asia/Jakarta'}).formatToParts(d);const get=t=>parts.find(p=>p.type===t)?.value||'00';const date=`${get('day')}-${get('month')}-${get('year')}`;const time=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23',timeZone:'Asia/Jakarta'}).format(d);return `${day}, ${date} ${time} WIB`;};
-  // Reformat all visible check-in timestamps immediately after data render.
-  const formatExisting=()=>{document.querySelectorAll('[data-checkin-timestamp]').forEach(el=>el.textContent=window.formatCheckinWib(el.dataset.checkinTimestamp));};
-  const observer=new MutationObserver(formatExisting);observer.observe(document.body,{subtree:true,childList:true});
-  // Set dashboard as first view after successful login; avoid touching authentication flow.
-  const loginBtn=$('btn-login-submit');if(loginBtn){const obs=new MutationObserver(()=>{if(!$('staff-zone')?.classList.contains('hidden')){setTimeout(()=>{if(typeof window.switchStaffTab==='function')window.switchStaffTab('dashboard');},80);}});obs.observe($('staff-zone'),{attributes:true,attributeFilter:['class']});}
-})();
-</script>
-
 </body>
 </html>
