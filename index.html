@@ -114,6 +114,43 @@
     .profile-page-card{border-radius:24px!important}
     html[data-theme="dark"] .dashboard-calendar-day.is-selected{background:rgba(125,166,255,.18)!important;box-shadow:inset 0 0 0 1px rgba(125,166,255,.35)}
     @media print{html,body{background:#fff!important;color:#000!important}html[data-theme="dark"],html[data-theme="system"]{color-scheme:light;--ui-bg:#fff;--ui-surface:#fff;--ui-solid:#fff;--ui-text:#000;--ui-muted:#333;--ui-border:#ddd}body *{color:inherit} .preview-paper{background:#fff!important}}
+
+    /* Revisi 5.1.1: restrained glass layered + navigation and dashboard refinement */
+    #desktop-staff-navigation{background:rgba(255,255,255,.76)!important;border-color:rgba(148,163,184,.25)!important;box-shadow:0 8px 26px rgba(15,23,42,.06)!important;backdrop-filter:blur(18px) saturate(145%);-webkit-backdrop-filter:blur(18px) saturate(145%)}
+    html[data-theme="dark"] #desktop-staff-navigation{background:rgba(20,32,52,.82)!important;border-color:var(--ui-border)!important}
+    .staff-nav-btn{border-radius:999px!important;color:var(--ui-muted);white-space:nowrap}
+    .staff-nav-btn.ui-primary-active{background:#1e3a8a!important;color:#fff!important}
+    html[data-theme="dark"] .staff-nav-btn.ui-primary-active{background:#3158a8!important;color:#fff!important}
+    .dashboard-stat{position:relative;min-height:148px;overflow:hidden;justify-content:flex-end;padding:18px!important}
+    .dashboard-icon{position:absolute;right:16px;top:14px;width:32px;height:32px;display:grid;place-items:center;border-radius:12px;background:rgba(14,165,233,.10);color:#1e3a8a;font-size:18px;font-weight:700}
+    html[data-theme="dark"] .dashboard-icon{background:rgba(56,189,248,.14);color:#7dd3fc}
+    .dashboard-value-wrap{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}
+    .dashboard-stat .stat-value{font-size:clamp(3.75rem,7vw,5rem)!important;line-height:1!important;font-weight:850!important;letter-spacing:-.055em!important;margin:0!important}
+    .dashboard-stat .stat-main{font-size:inherit;font-weight:inherit}
+    .dashboard-stat .stat-tail{font-size:clamp(1rem,2vw,1.25rem);font-weight:650;letter-spacing:-.02em;color:var(--ui-muted)}
+    .dashboard-label{align-self:flex-end;text-align:right;font-size:11px;font-weight:650;color:var(--ui-muted);line-height:1.3;max-width:90%}
+    .dashboard-stat .stat-success{color:#10b981!important}.dashboard-stat .stat-warning{color:#f59e0b!important}
+    input:not([type=checkbox]):not([type=radio]):not([type=file]),select{border-radius:999px!important;min-height:44px}
+    textarea{border-radius:16px!important;min-height:88px}
+    .mobile-glass-nav{background:rgba(30,58,138,.94)!important;border:1px solid rgba(255,255,255,.18)!important;border-radius:999px!important;box-shadow:0 12px 34px rgba(30,58,138,.30)!important;backdrop-filter:blur(22px) saturate(150%)!important;-webkit-backdrop-filter:blur(22px) saturate(150%)!important;padding:6px!important;min-height:58px;align-items:center}
+    html[data-theme="dark"] .mobile-glass-nav{background:rgba(23,47,112,.96)!important;border-color:rgba(255,255,255,.16)!important}
+    .mobile-nav-items{display:flex!important;align-items:center;justify-content:space-around;width:100%;gap:4px!important}
+    .mobile-glass-nav .m-staff-btn,.mobile-glass-nav .m-pub-btn{height:44px;min-height:44px!important;width:44px;min-width:44px;flex:0 0 44px;border-radius:999px!important;color:#fff!important;background:transparent!important;padding:0 10px!important;gap:8px!important;overflow:hidden;white-space:nowrap;transition:width .24s ease,flex-basis .24s ease,background-color .24s ease,color .24s ease,transform .24s ease}
+    .mobile-glass-nav .m-staff-btn svg,.mobile-glass-nav .m-pub-btn svg{width:20px!important;height:20px!important;flex:0 0 20px;stroke:currentColor}
+    .mobile-glass-nav .m-staff-btn span:not(.m-active-dot),.mobile-glass-nav .m-pub-btn span:not(.m-active-dot){display:none;font-size:11px;font-weight:700}
+    .mobile-glass-nav .m-staff-btn.is-active,.mobile-glass-nav .m-pub-btn.is-active{width:auto;min-width:44px;flex:0 0 auto;background:#fff!important;color:#1e3a8a!important;box-shadow:0 3px 12px rgba(15,23,42,.15)!important;padding:0 14px!important}
+    .mobile-glass-nav .m-staff-btn.is-active span:not(.m-active-dot),.mobile-glass-nav .m-pub-btn.is-active span:not(.m-active-dot){display:inline}
+    .mobile-glass-nav .m-staff-btn.is-anchor-center,.mobile-glass-nav .m-pub-btn.is-anchor-center{margin-left:-20px!important;margin-right:-20px!important}
+    .mobile-glass-nav .m-staff-btn.is-anchor-left,.mobile-glass-nav .m-pub-btn.is-anchor-left{justify-content:flex-start}
+    .mobile-glass-nav .m-staff-btn.is-anchor-right,.mobile-glass-nav .m-pub-btn.is-anchor-right{justify-content:flex-end}
+    .mobile-glass-nav .m-active-dot{display:none!important}
+    #mobile-staff-bottom-nav{max-width:560px;margin-inline:auto}
+    #mobile-public-bottom-nav .grid{display:flex;justify-content:center;gap:8px;max-width:none;width:100%}
+    #mobile-public-bottom-nav .m-pub-btn{width:44px;flex:0 0 44px}
+    #mobile-public-bottom-nav .m-pub-btn.is-active{width:auto;flex:0 0 auto}
+    @media(prefers-reduced-motion:reduce){.mobile-glass-nav .m-staff-btn,.mobile-glass-nav .m-pub-btn{transition:none!important}}
+    @media(max-width:767px){.dashboard-stat{min-height:132px;padding:14px!important}.dashboard-icon{right:12px;top:12px;width:28px;height:28px}.dashboard-stat .stat-value{font-size:2.45rem!important}.dashboard-label{font-size:10px}.mobile-glass-nav{left:16px!important;right:16px!important;bottom:max(14px,env(safe-area-inset-bottom))!important;width:auto!important;max-width:560px!important;margin-inline:auto!important}main{padding-bottom:calc(104px + env(safe-area-inset-bottom))!important}}
+    @media print{.mobile-glass-nav,#desktop-staff-navigation{display:none!important}.dashboard-stat{background:#fff!important;box-shadow:none!important}}
   </style>
 
 </head>
@@ -261,19 +298,14 @@
     <!-- ==================== ZONA INTERNAL (PANITIA & ADMIN) ==================== -->
     <section id="staff-zone" class="hidden space-y-5">
       <!-- MENU NAVIGASI STAFF UNTUK DESKTOP (md ke atas) -->
-      <div class="hidden md:flex items-center justify-between gap-2 bg-white p-3 rounded-2xl border border-stone-200 no-print">
-        <div class="flex flex-wrap items-center gap-2">
-          <button type="button" id="nav-dashboard" onclick="switchStaffTab('dashboard')" class="staff-nav-btn px-3 py-2 text-xs font-semibold ui-primary-active">Dashboard</button>
-          <button type="button" id="nav-scanner" onclick="switchStaffTab('scanner')" class="staff-nav-btn px-3 py-2 text-xs font-medium">Scan</button>
-          <button type="button" id="nav-recap" onclick="switchStaffTab('recap')" class="staff-nav-btn px-3 py-2 text-xs font-medium">Rekap</button>
-          <button type="button" id="nav-agendas" onclick="switchStaffTab('agendas')" class="staff-nav-btn px-3 py-2 text-xs font-medium">Agenda</button>
-          <div class="relative">
-            <button type="button" id="desktop-more-trigger" onclick="toggleMoreMenu(event)" class="staff-nav-btn px-3 py-2 text-xs font-medium">Lainnya <span aria-hidden="true">⌄</span></button>
-            <div id="desktop-more-menu" class="desktop-more-menu hidden absolute left-0 top-full mt-2 w-48 p-2 z-40">
-              <button type="button" id="nav-users" onclick="switchStaffTab('users');closeMoreMenu()" class="hidden w-full text-left px-3 py-2 text-sm">Kelola Akun</button>
-              <button type="button" id="nav-settings" onclick="switchStaffTab('settings');closeMoreMenu()" class="hidden w-full text-left px-3 py-2 text-sm">Pengaturan Laporan</button>
-            </div>
-          </div>
+      <div id="desktop-staff-navigation" class="hidden md:flex items-center justify-between gap-3 p-2.5 rounded-full border border-slate-200/70 bg-white/75 shadow-sm backdrop-blur-xl no-print">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button type="button" id="nav-dashboard" onclick="switchStaffTab('dashboard')" class="staff-nav-btn px-4 py-2.5 text-xs font-semibold ui-primary-active">Beranda</button>
+          <button type="button" id="nav-scanner" onclick="switchStaffTab('scanner')" class="staff-nav-btn px-4 py-2.5 text-xs font-medium">Scan</button>
+          <button type="button" id="nav-recap" onclick="switchStaffTab('recap')" class="staff-nav-btn px-4 py-2.5 text-xs font-medium">Rekap</button>
+          <button type="button" id="nav-agendas" onclick="switchStaffTab('agendas')" class="staff-nav-btn px-4 py-2.5 text-xs font-medium">Agenda</button>
+          <button type="button" id="nav-users" onclick="switchStaffTab('users')" class="staff-nav-btn hidden px-4 py-2.5 text-xs font-medium">Kelola Akun</button>
+          <button type="button" id="nav-settings" onclick="switchStaffTab('settings')" class="staff-nav-btn hidden px-4 py-2.5 text-xs font-medium">Pengaturan</button>
         </div>
         <span id="staff-badge-info" class="hidden"></span>
       </div>
@@ -310,15 +342,14 @@
         </div>
       <div id="staff-dashboard-summary" class="space-y-3 no-print">
         <div class="grid grid-cols-2 xl:grid-cols-4 gap-3">
-          <div class="card-soft dashboard-stat rounded-2xl p-4"><p class="text-xs text-stone-500">Agenda Aktif / Selesai</p><p id="dash-agenda-counts" class="stat-value mt-2">0 / 0</p></div>
-          <div class="card-soft dashboard-stat rounded-2xl p-4"><p class="text-xs text-stone-500">Tiket Terbit</p><p id="dash-total-reg" class="stat-value mt-2">0</p></div>
-          <div class="card-soft dashboard-stat rounded-2xl p-4"><p class="text-xs text-stone-500">Hadir</p><p id="dash-total-hadir" class="stat-value mt-2" style="color:#10b981">0</p></div>
-          <div class="card-soft dashboard-stat rounded-2xl p-4"><p class="text-xs text-stone-500">Belum Hadir</p><p id="dash-total-belum" class="stat-value mt-2" style="color:#f59e0b">0</p></div>
+          <div class="card-soft dashboard-stat rounded-2xl p-4"><span class="dashboard-icon" aria-hidden="true">▦</span><div class="dashboard-value-wrap"><p id="dash-agenda-counts" class="stat-value"><span class="stat-main">0</span><span class="stat-tail"> / 0</span></p><p class="dashboard-label">Agenda Aktif / Selesai</p></div></div>
+          <div class="card-soft dashboard-stat rounded-2xl p-4"><span class="dashboard-icon" aria-hidden="true">▤</span><div class="dashboard-value-wrap"><p id="dash-total-reg" class="stat-value">0</p><p class="dashboard-label">Tiket Terbit</p></div></div>
+          <div class="card-soft dashboard-stat rounded-2xl p-4"><span class="dashboard-icon" aria-hidden="true">✓</span><div class="dashboard-value-wrap"><p id="dash-total-hadir" class="stat-value stat-success">0</p><p class="dashboard-label">Hadir</p></div></div>
+          <div class="card-soft dashboard-stat rounded-2xl p-4"><span class="dashboard-icon" aria-hidden="true">◷</span><div class="dashboard-value-wrap"><p id="dash-total-belum" class="stat-value stat-warning">0</p><p class="dashboard-label">Belum Hadir</p></div></div>
         </div>
-
         <div id="admin-extra-summary" class="hidden grid grid-cols-2 xl:grid-cols-2 gap-3">
-          <div class="card-soft dashboard-stat rounded-2xl p-4"><p class="text-xs text-stone-500">Petugas Aktif</p><strong id="dash-active-users" class="stat-value mt-2">0</strong></div>
-          <div class="card-soft dashboard-stat rounded-2xl p-4"><p class="text-xs text-stone-500">Scan Ganda / Tidak Valid</p><strong id="dash-rejected-scans" class="stat-value mt-2" style="color:#f59e0b">0</strong></div>
+          <div class="card-soft dashboard-stat rounded-2xl p-4"><span class="dashboard-icon" aria-hidden="true">♙</span><div class="dashboard-value-wrap"><strong id="dash-active-users" class="stat-value">0</strong><p class="dashboard-label">Petugas Aktif</p></div></div>
+          <div class="card-soft dashboard-stat rounded-2xl p-4"><span class="dashboard-icon" aria-hidden="true">⚑</span><div class="dashboard-value-wrap"><strong id="dash-rejected-scans" class="stat-value stat-warning">0</strong><p class="dashboard-label">Scan Ganda / Tidak Valid</p></div></div>
         </div>
       </div>
         <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1.2fr)_minmax(300px,.8fr)] gap-4">
@@ -813,14 +844,14 @@
         <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
         </svg>
-        <span>Formulir Daftar</span>
+        <span>Daftar</span>
         <span class="m-active-dot w-1.5 h-1.5 rounded-full bg-white mt-1 hidden" aria-hidden="true"></span>
       </button>
       <button type="button" id="m-tab-check" onclick="switchPublicTab('check')" class="m-pub-btn flex flex-col items-center justify-center gap-1 py-2 px-2 rounded-xl text-xs transition">
         <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
         </svg>
-        <span>Cek Tiket / QR</span>
+        <span>Cek Tiket</span>
         <span class="m-active-dot w-1.5 h-1.5 rounded-full bg-white mt-1 hidden" aria-hidden="true"></span>
       </button>
     </div>
@@ -828,7 +859,7 @@
 
   <nav id="mobile-staff-bottom-nav" class="mobile-glass-nav hidden md:hidden fixed z-30 no-print">
     <div id="mobile-staff-nav-grid" class="grid grid-cols-5 gap-1 max-w-xl mx-auto">
-      <button type="button" id="m-nav-dashboard" onclick="switchStaffTab('dashboard')" class="m-staff-btn flex flex-col items-center justify-center gap-1 py-1 px-1 text-xs"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg><span>Dashboard</span></button>
+      <button type="button" id="m-nav-dashboard" onclick="switchStaffTab('dashboard')" class="m-staff-btn flex flex-col items-center justify-center gap-1 py-1 px-1 text-xs"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg><span>Beranda</span></button>
       <button type="button" id="m-nav-scanner" onclick="switchStaffTab('scanner')" class="m-staff-btn flex flex-col items-center justify-center gap-1 py-1 px-1 text-xs"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M4 16v2a2 2 0 0 0 2 2h2m8-16h2a2 2 0 0 1 2 2v2m0 8v2a2 2 0 0 1-2 2h-2M7 12h10"/></svg><span>Scan</span></button>
       <button type="button" id="m-nav-recap" onclick="switchStaffTab('recap')" class="m-staff-btn flex flex-col items-center justify-center gap-1 py-1 px-1 text-xs"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h8l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M15 3v6h5M9 14h7M9 18h7"/></svg><span>Rekap</span></button>
       <button type="button" id="m-nav-agendas" onclick="switchStaffTab('agendas')" class="m-staff-btn flex flex-col items-center justify-center gap-1 py-1 px-1 text-xs"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span>Agenda</span></button>
@@ -843,7 +874,7 @@
   <!-- MODAL LOGIN -->
   <div id="login-modal" class="hidden fixed inset-0 bg-slate-950/55 z-40 flex items-center justify-center p-4 no-print">
     <div class="card-soft max-w-sm w-full p-6 sm:p-7 shadow-2xl" style="border-radius:24px">
-      <div class="flex flex-col items-center text-center mb-6"><img id="login-app-logo" src="" alt="Logo aplikasi" class="hidden w-16 h-16 object-contain mb-3"><h3 class="text-base font-bold tracking-[.18em] text-stone-800">LOGIN</h3></div>
+      <div class="flex flex-col items-center text-center mb-5"><img id="login-app-logo" src="" alt="Logo aplikasi" class="hidden w-16 h-16 object-contain mb-3"><h2 id="login-app-title" class="text-base font-bold text-stone-800 mb-3">Portal Registrasi Kegiatan</h2><h3 class="text-sm font-bold tracking-[.16em] text-stone-800">LOGIN</h3></div>
       <form onsubmit="handleStaffLogin(event)" class="space-y-4">
         <input type="text" id="login-user" required autocomplete="username" placeholder="Username" class="w-full px-4 py-3 text-sm rounded-2xl border border-stone-300">
         <div class="relative">
@@ -998,7 +1029,7 @@
 
     const MOBILE_TAB_THEMES = Object.fromEntries(["register","check","dashboard","scanner","recap","agendas","users","settings","more"].map(key => [key, {
       active: "ui-primary-active font-semibold",
-      inactive: "bg-transparent text-stone-500 hover:bg-slate-100 font-medium"
+inactive: "bg-transparent text-stone-500 hover:bg-slate-100 font-medium"
     }]));
 
     window.addEventListener("DOMContentLoaded", () => {
@@ -1019,11 +1050,24 @@
       const theme = MOBILE_TAB_THEMES[tabKey] || MOBILE_TAB_THEMES.scanner;
       const isStaffBtn = btn.classList.contains("m-staff-btn");
       const baseLayout = isStaffBtn
-        ? "m-staff-btn flex flex-col items-center justify-center gap-1 py-2 px-1 rounded-xl text-xs transition"
-        : "m-pub-btn flex flex-col items-center justify-center gap-1 py-2 px-2 rounded-xl text-xs transition";
-      btn.className = `${isHidden ? "hidden " : ""}${baseLayout} ${isActive ? theme.active : theme.inactive}`;
+        ? "m-staff-btn flex items-center justify-center gap-2 py-2 px-2 rounded-full text-xs transition"
+        : "m-pub-btn flex items-center justify-center gap-2 py-2 px-2 rounded-full text-xs transition";
+      btn.className = `${isHidden ? "hidden " : ""}${baseLayout} ${isActive ? "mobile-nav-active" : "mobile-nav-inactive"}`;
+      btn.classList.toggle("is-active", !!isActive);
+      btn.setAttribute("aria-current", isActive ? "page" : "false");
       const dot = btn.querySelector(".m-active-dot");
       if (dot) dot.classList.add("hidden");
+      const grid = btn.parentElement;
+      if (grid && grid.classList.contains("mobile-nav-items")) {
+        const visible = [...grid.querySelectorAll(".m-staff-btn:not(.hidden),.m-pub-btn:not(.hidden)")];
+        const activeIndex = visible.findIndex(el => el.classList.contains("is-active"));
+        visible.forEach((el, index) => {
+          el.style.setProperty("--nav-shift", index < activeIndex ? "0px" : "0px");
+          el.classList.toggle("is-anchor-left", index === 0 && index === activeIndex);
+          el.classList.toggle("is-anchor-right", index === visible.length - 1 && index === activeIndex);
+          el.classList.toggle("is-anchor-center", index > 0 && index < visible.length - 1 && index === activeIndex);
+        });
+      }
     }
 
     function formatNipText(nip) {
@@ -1035,6 +1079,7 @@
     function applySettingsToUI(settings) {
       appSettings = settings || {};
       document.getElementById("nav-app-title").textContent = appSettings.appName || "Portal Registrasi Kegiatan";
+      const loginTitle = document.getElementById("login-app-title"); if (loginTitle) loginTitle.textContent = appSettings.appName || "Portal Registrasi Kegiatan";
       document.getElementById("nav-app-subtitle").textContent = appSettings.appSubtitle || "Pendaftaran & E-Ticketing Resmi";
 
       const navLogo = document.getElementById("nav-app-logo");
@@ -1512,9 +1557,8 @@ document.getElementById("print-kop-address").textContent = appSettings.kopAddres
       document.getElementById("m-nav-settings").classList.toggle("hidden", !isAdmin);
       document.getElementById("admin-extra-summary").classList.toggle("hidden", !isAdmin);
 
-      document.getElementById("desktop-more-trigger").classList.toggle("hidden", !isAdmin);
       document.getElementById("m-nav-more").classList.toggle("hidden", !isAdmin);
-      document.getElementById("mobile-staff-nav-grid").className = isAdmin ? "grid grid-cols-5 gap-1 max-w-xl mx-auto" : "grid grid-cols-4 gap-1 max-w-lg mx-auto";
+      document.getElementById("mobile-staff-nav-grid").className = isAdmin ? "mobile-nav-items admin-nav grid grid-cols-5 gap-1 max-w-xl mx-auto" : "mobile-nav-items grid grid-cols-4 gap-1 max-w-lg mx-auto";
 
       document.getElementById("profile-username-label").textContent = "@" + (currentStaff.username || "");
       document.getElementById("own-profile-name").value = currentStaff.nama || "";
@@ -1688,7 +1732,6 @@ if (currentStaff && currentStaff.role === "Admin") populateSettingsForm();
       document.querySelectorAll(".staff-nav-btn").forEach(btn => btn.classList.remove("ui-primary-active"));
       const activeBtn = document.getElementById("nav-" + tabName);
       if (activeBtn && !activeBtn.classList.contains("hidden")) activeBtn.classList.add("ui-primary-active");
-      if (tabName === "users" || tabName === "settings") document.getElementById("desktop-more-trigger")?.classList.add("ui-primary-active");
       ["dashboard","scanner","recap","agendas"].forEach(t => applyMobileNavState(document.getElementById("m-nav-"+t), t === tabName, t));
       applyMobileNavState(document.getElementById("m-nav-more"), tabName === "users" || tabName === "settings", "more");
       if (tabName === "dashboard") { renderDashboardGreeting(); renderDashboardCalendar(); }
@@ -1771,7 +1814,7 @@ if (currentStaff && currentStaff.role === "Admin") populateSettingsForm();
           const totalHadir = Number(s.totalHadir || 0);
           const totalBelum = Math.max(0, totalReg - totalHadir);
 
-          document.getElementById("dash-agenda-counts").textContent = `${s.activeAgendas || 0} / ${s.finishedAgendas || 0}`;
+          document.getElementById("dash-agenda-counts").innerHTML = `<span class="stat-main">${Number(s.activeAgendas || 0).toLocaleString("id-ID")}</span><span class="stat-tail"> / ${Number(s.finishedAgendas || 0).toLocaleString("id-ID")}</span>`;
           document.getElementById("dash-total-reg").textContent = totalReg;
           document.getElementById("dash-total-hadir").textContent = totalHadir;
           document.getElementById("dash-total-belum").textContent = totalBelum;
@@ -1848,6 +1891,26 @@ if (currentStaff && currentStaff.role === "Admin") populateSettingsForm();
       renderAgendaParticipants();
     }
 
+
+    function formatCheckinTimestamp(value) {
+      if (!value) return "-";
+      let date;
+      if (value instanceof Date) date = value;
+      else {
+        const raw = String(value).trim();
+        // Data lama yang sudah berupa teks tetap dipertahankan bila tidak dapat diparse.
+        date = new Date(raw);
+        if (Number.isNaN(date.getTime())) {
+          const match = raw.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})[ ,T]+(\d{1,2}):(\d{2})(?::(\d{2}))?/);
+          if (match) date = new Date(Date.UTC(Number(match[3]), Number(match[2])-1, Number(match[1]), Number(match[4])-7, Number(match[5]), Number(match[6]||0)));
+        }
+      }
+      if (!date || Number.isNaN(date.getTime())) return String(value);
+      const parts = new Intl.DateTimeFormat("id-ID", {timeZone:"Asia/Jakarta",weekday:"long",day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).formatToParts(date);
+      const get = type => parts.find(part => part.type === type)?.value || "";
+      return `${get("weekday")}, ${get("day")}-${get("month")}-${get("year")} ${get("hour")}:${get("minute")}:${get("second")} WIB`;
+    }
+
     function renderAgendaParticipants(message) {
       document.getElementById("attendance-total").textContent = attendanceSummary.total || 0;
       document.getElementById("attendance-hadir").textContent = attendanceSummary.hadir || 0;
@@ -1868,7 +1931,7 @@ if (currentStaff && currentStaff.role === "Admin") populateSettingsForm();
         <td class="py-3 px-3 font-mono font-semibold text-teal-800">${escapeHtml(p.ticketCode)}</td>
         <td class="py-3 px-3 font-medium text-stone-800">${escapeHtml(p.nama)}</td>
         <td class="py-3 px-3 text-stone-600">${escapeHtml(p.instansi)}</td>
-        <td class="py-3 px-3 text-stone-600">${escapeHtml(p.waktuCheckin || "-")}</td>
+        <td class="py-3 px-3 text-stone-600">${escapeHtml(formatCheckinTimestamp(p.waktuCheckin))}</td>
         <td class="py-3 px-3 text-stone-500">${escapeHtml(p.scannedBy || "-")}</td>
         <td class="py-3 px-3"><span class="px-2 py-1 rounded-full text-xs font-semibold ${p.statusKehadiran === "Hadir" ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-700"}">${escapeHtml(p.statusKehadiran)}</span></td>
       </tr>`).join("");
@@ -1998,7 +2061,7 @@ if (currentStaff && currentStaff.role === "Admin") populateSettingsForm();
               const codes = await cameraDetector.detect(cameraVideo);
               if (codes.length && !isScannerBusy && !isPopupOpen) {
                 isScannerBusy = true; playShortBeep(); submitScanCode(eventId, codes[0].rawValue);
-              }
+}
             } catch (scanErr) { /* frame belum siap; lanjutkan pemindaian */ }
             if (cameraVideo && cameraStream) cameraFrameHandle = requestAnimationFrame(scanFrame);
           };
@@ -2117,7 +2180,7 @@ if (currentStaff && currentStaff.role === "Admin") populateSettingsForm();
         document.getElementById("pop-ticket").textContent = res.data.ticketCode || "-";
         document.getElementById("pop-nama").textContent = res.data.nama || "-";
         document.getElementById("pop-instansi").textContent = res.data.instansi || "-";
-        document.getElementById("pop-waktu").textContent = res.data.waktuCheckin || "-";
+        document.getElementById("pop-waktu").textContent = formatCheckinTimestamp(res.data.waktuCheckin);
         document.getElementById("pop-petugas").textContent = res.data.scannedBy || "-";
         detailBox.classList.remove("hidden");
       } else {
@@ -2140,7 +2203,7 @@ if (currentStaff && currentStaff.role === "Admin") populateSettingsForm();
       const tr = document.createElement("tr");
       tr.className = "bg-emerald-50/40";
       tr.innerHTML = `
-        <td class="py-3 px-3 font-medium text-stone-700">${escapeHtml(item.waktuCheckin)}</td>
+        <td class="py-3 px-3 font-medium text-stone-700">${escapeHtml(formatCheckinTimestamp(item.waktuCheckin))}</td>
         <td class="py-3 px-3 font-mono font-semibold text-teal-800">${escapeHtml(item.ticketCode)}</td>
         <td class="py-3 px-3 font-medium text-stone-800">${escapeHtml(item.nama)}</td>
         <td class="py-3 px-3 text-stone-600">${escapeHtml(item.instansi)}</td>
@@ -2158,7 +2221,7 @@ if (currentStaff && currentStaff.role === "Admin") populateSettingsForm();
         return;
       }
       tbody.innerHTML = items.map(item => `
-        <tr><td class="py-3 px-3 font-medium text-stone-700">${escapeHtml(item.waktuCheckin)}</td>
+        <tr><td class="py-3 px-3 font-medium text-stone-700">${escapeHtml(formatCheckinTimestamp(item.waktuCheckin))}</td>
           <td class="py-3 px-3 font-mono font-semibold text-teal-800">${escapeHtml(item.ticketCode)}</td>
           <td class="py-3 px-3 font-medium text-stone-800">${escapeHtml(item.nama)}</td>
           <td class="py-3 px-3 text-stone-600">${escapeHtml(item.instansi)}</td>
@@ -2284,7 +2347,7 @@ if (currentStaff && currentStaff.role === "Admin") populateSettingsForm();
               .join("; ");
             return `<td class="py-2 px-3 text-stone-600">${escapeHtml(summary || "-")}</td>`;
           }
-          return `<td class="py-2 px-3 text-stone-700">${escapeHtml(r[c] || "-")}</td>`;
+          return `<td class="py-2 px-3 text-stone-700">${escapeHtml(c === "waktuCheckin" ? formatCheckinTimestamp(r[c]) : (r[c] || "-"))}</td>`;
         }).join("");
 
         return `<tr><td class="py-2 px-3 text-stone-500">${idx + 1}</td>${cells}</tr>`;
@@ -2311,7 +2374,7 @@ if (currentStaff && currentStaff.role === "Admin") populateSettingsForm();
               .join("; ");
             rowObj[headerName] = summary || "-";
           } else {
-            rowObj[headerName] = r[c] || "-";
+            rowObj[headerName] = c === "waktuCheckin" ? formatCheckinTimestamp(r[c]) : (r[c] || "-");
           }
         });
         return rowObj;
