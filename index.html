@@ -227,6 +227,95 @@
     @media(max-width:767px){#mobile-staff-bottom-nav .m-staff-btn{border-radius:999px!important;}}
   </style>
 
+
+  <style id="revision-5-1-4-summary-and-dark-preview-fixes">
+    /* Summary cards: Caveat numerals, restore semantic green/amber colors, remove decorative icons. */
+    .dashboard-stat .dashboard-icon{display:none!important;}
+    .dashboard-stat .stat-value,
+    .dashboard-stat .stat-value .stat-main,
+    .dashboard-stat .stat-value .stat-tail{
+      font-family:'Caveat','Brush Script MT','Segoe Script',cursive!important;
+      font-variant-numeric:normal!important;
+      letter-spacing:0!important;
+      font-weight:600!important;
+    }
+    .dashboard-stat .stat-value{font-size:clamp(3rem,6vw,3.9rem)!important;line-height:1.02!important;color:var(--ui-text)!important;}
+    .dashboard-stat .stat-value .stat-main{font-size:inherit!important;color:var(--ui-text)!important;}
+    .dashboard-stat .stat-value .stat-tail{font-size:.72em!important;color:var(--ui-muted)!important;}
+    .dashboard-stat .stat-value.stat-success{color:#10b981!important;}
+    .dashboard-stat .stat-value.stat-warning{color:#f59e0b!important;}
+    /* Reduce the previous additional inset by 12pt while retaining a comfortable layout. */
+    .dashboard-stat{padding:calc(18px + 12pt)!important;}
+    .dashboard-stat.admin-compact{padding:12px 24px!important;}
+    @media(max-width:767px){
+      .dashboard-stat{padding:12px!important;}
+      .dashboard-stat .stat-value{font-size:clamp(2.7rem,11vw,3.4rem)!important;}
+    }
+    /* Recap paper controls: pill shape and matching control height. */
+    #staff-view-recap #print-paper-size,
+    #staff-view-recap #print-orientation,
+    #staff-view-recap button[onclick="triggerCustomPrint()"],
+    #staff-view-recap button[onclick="exportRecapToExcel()"]{
+      min-height:48px!important;height:48px!important;border-radius:999px!important;
+      padding-left:20px!important;padding-right:20px!important;
+      display:inline-flex!important;align-items:center!important;justify-content:center!important;
+      line-height:1.2!important;
+    }
+    #staff-view-recap #print-paper-size,
+    #staff-view-recap #print-orientation{
+      background:var(--ui-solid)!important;color:var(--ui-text)!important;
+      border:1px solid var(--ui-border)!important;font-weight:650!important;
+    }
+    /* Keep the preview as white paper, but make the report table header dark in dark theme. */
+    html[data-theme="dark"] #recap-preview-sheet #recap-thead th{
+      background:#111827!important;color:#fff!important;border-color:#374151!important;
+    }
+    @media(prefers-color-scheme:dark){html[data-theme="system"] #recap-preview-sheet #recap-thead th{
+      background:#111827!important;color:#fff!important;border-color:#374151!important;
+    }}
+    /* Letterhead and signature text must remain black on the white report paper in every theme. */
+    #recap-preview-sheet #print-kop-line1,
+    #recap-preview-sheet #print-kop-line2,
+    #recap-preview-sheet #print-kop-address,
+    #recap-preview-sheet #print-report-title,
+    #recap-preview-sheet #print-filter-subtitle,
+    #recap-preview-sheet #print-agenda-name,
+    #recap-preview-sheet #print-agenda-meta,
+    #recap-preview-sheet #print-agenda-stats,
+    #recap-preview-sheet #print-signature-wrapper,
+    #recap-preview-sheet #print-signature-wrapper *{color:#000!important;}
+    /* Attendance summary tiles: darken their backgrounds and keep readable foreground colors. */
+    html[data-theme="dark"] #staff-view-scanner #attendance-hadir,
+    html[data-theme="dark"] #staff-view-scanner #attendance-belum,
+    html[data-theme="dark"] #staff-view-recap #stat-hadir,
+    html[data-theme="dark"] #staff-view-recap #stat-belum{color:#f8fafc!important;}
+    html[data-theme="dark"] #staff-view-scanner #attendance-hadir,
+    html[data-theme="dark"] #staff-view-recap #stat-hadir{ text-shadow:0 0 0 transparent; }
+    html[data-theme="dark"] #staff-view-scanner .bg-emerald-50,
+    html[data-theme="dark"] #staff-view-recap .bg-emerald-50{background:#064e3b!important;border-color:#047857!important;}
+    html[data-theme="dark"] #staff-view-scanner .bg-amber-50,
+    html[data-theme="dark"] #staff-view-recap .bg-amber-50{background:#78350f!important;border-color:#b45309!important;}
+    html[data-theme="dark"] #staff-view-scanner .bg-emerald-50 p,
+    html[data-theme="dark"] #staff-view-scanner .bg-emerald-50 strong,
+    html[data-theme="dark"] #staff-view-recap .bg-emerald-50 p,
+    html[data-theme="dark"] #staff-view-recap .bg-emerald-50 strong,
+    html[data-theme="dark"] #staff-view-scanner .bg-amber-50 p,
+    html[data-theme="dark"] #staff-view-scanner .bg-amber-50 strong,
+    html[data-theme="dark"] #staff-view-recap .bg-amber-50 p,
+    html[data-theme="dark"] #staff-view-recap .bg-amber-50 strong{color:#fff!important;}
+    @media(prefers-color-scheme:dark){
+      html[data-theme="system"] #staff-view-scanner .bg-emerald-50,
+      html[data-theme="system"] #staff-view-recap .bg-emerald-50{background:#064e3b!important;border-color:#047857!important;}
+      html[data-theme="system"] #staff-view-scanner .bg-amber-50,
+      html[data-theme="system"] #staff-view-recap .bg-amber-50{background:#78350f!important;border-color:#b45309!important;}
+      html[data-theme="system"] #staff-view-scanner .bg-emerald-50 *,
+      html[data-theme="system"] #staff-view-recap .bg-emerald-50 *,
+      html[data-theme="system"] #staff-view-scanner .bg-amber-50 *,
+      html[data-theme="system"] #staff-view-recap .bg-amber-50 *{color:#fff!important;}
+      html[data-theme="system"] #recap-preview-sheet #recap-thead th{background:#111827!important;color:#fff!important;border-color:#374151!important;}
+    }
+  </style>
+
 </head>
 <body class="min-h-screen flex flex-col">
   <div id="app-toast" aria-live="polite" role="status"><div id="app-toast-card"><div id="app-toast-title" class="font-bold text-sm mb-1">Informasi</div><div id="app-toast-message" class="text-sm text-stone-600"></div></div></div>
