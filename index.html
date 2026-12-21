@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sistem Registrasi & Kehadiran Kegiatan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Arvo:wght@400;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
@@ -67,7 +70,7 @@
     .ui-primary-active{background:#1e3a8a!important;color:#fff!important;border-color:#1e3a8a!important;box-shadow:0 3px 10px rgba(30,58,138,.16)!important}
     html[data-theme="dark"] .ui-primary-active{background:#3158a8!important;border-color:#3158a8!important}
     .ui-page-title{font-size:clamp(1.15rem,2vw,1.45rem);font-weight:750;letter-spacing:-.025em;color:var(--ui-text)}
-    .ui-greeting{font-family:Georgia,'Times New Roman',serif;font-size:clamp(1.45rem,3vw,2rem);font-weight:600;letter-spacing:-.025em;line-height:1.2;color:var(--ui-text)}
+    .ui-greeting{font-size:clamp(1.45rem,3vw,2rem);font-weight:600;letter-spacing:-.025em;line-height:1.2;color:var(--ui-text)}.ui-greeting .greeting-prefix{font-family:'Arvo',Georgia,serif;font-weight:700;color:#D97757}.ui-greeting .greeting-name{font-family:'Caveat',cursive;font-size:1.08em;font-weight:700;color:#D97757}
     .dashboard-stat{min-height:112px;display:flex;flex-direction:column;justify-content:space-between}
     .dashboard-stat .stat-value{font-size:clamp(1.55rem,3vw,2rem);line-height:1.1;font-weight:750;letter-spacing:-.04em;color:var(--ui-text);font-variant-numeric:tabular-nums}
     .dashboard-calendar-day{min-height:40px;border-radius:999px!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;color:var(--ui-text);background:transparent}
@@ -100,7 +103,7 @@
     .theme-switch-label{font-size:11px;font-weight:600;white-space:nowrap}
     @media(max-width:420px){.theme-switch{gap:5px;padding:7px}.theme-switch-label{display:none}.theme-switch-track{width:31px}.theme-switch-thumb{width:13px;height:13px}html[data-theme="dark"] .theme-switch-thumb{transform:translateX(14px)}}
     #staff-zone.profile-page-active > div.hidden.md\:flex{display:none!important}
-    .profile-page-active #staff-view-dashboard,.profile-page-active #staff-dashboard-summary,.profile-page-active #staff-view-scanner,.profile-page-active #staff-view-recap,.profile-page-active #staff-view-agendas,.profile-page-active #staff-view-users,.profile-page-active #staff-view-settings,.profile-page-active .staff-nav-btn{display:none!important}
+    .profile-page-active #staff-view-dashboard,.profile-page-active #staff-dashboard-summary,.profile-page-active #staff-view-scanner,.profile-page-active #staff-view-recap,.profile-page-active #staff-view-agendas,.profile-page-active #staff-view-archive,.profile-page-active #staff-view-users,.profile-page-active #staff-view-settings,.profile-page-active .staff-nav-btn{display:none!important}
     .profile-page-card{min-height:min(68vh,620px);max-width:880px;margin:clamp(18px,5vh,52px) auto 30px;padding:clamp(18px,4vw,32px)!important}
     .profile-back-btn{background:rgba(14,165,233,.10);color:var(--ui-primary);border:1px solid rgba(14,165,233,.18)}
     .profile-back-btn:hover{background:rgba(14,165,233,.18)}
@@ -115,13 +118,15 @@
     html[data-theme="dark"] .dashboard-calendar-day.is-selected{background:rgba(125,166,255,.18)!important;box-shadow:inset 0 0 0 1px rgba(125,166,255,.35)}
     @media print{html,body{background:#fff!important;color:#000!important}html[data-theme="dark"],html[data-theme="system"]{color-scheme:light;--ui-bg:#fff;--ui-surface:#fff;--ui-solid:#fff;--ui-text:#000;--ui-muted:#333;--ui-border:#ddd}body *{color:inherit} .preview-paper{background:#fff!important}}
 
+    #public-agenda-select{background:#1e3a8a!important;color:#fff!important;border-color:#1e3a8a!important}
+    #public-agenda-select option{background:#fff;color:#1e293b}
     /* Revisi 5.1.1: restrained glass layered + navigation and dashboard refinement */
-    #desktop-staff-navigation{background:rgba(255,255,255,.76)!important;border-color:rgba(148,163,184,.25)!important;box-shadow:0 8px 26px rgba(15,23,42,.06)!important;backdrop-filter:blur(18px) saturate(145%);-webkit-backdrop-filter:blur(18px) saturate(145%)}
+    #desktop-staff-navigation{position:sticky;top:76px;z-index:25;background:rgba(255,255,255,.76)!important;border-color:rgba(148,163,184,.25)!important;box-shadow:0 8px 26px rgba(15,23,42,.06)!important;backdrop-filter:blur(18px) saturate(145%);-webkit-backdrop-filter:blur(18px) saturate(145%)}
     html[data-theme="dark"] #desktop-staff-navigation{background:rgba(20,32,52,.82)!important;border-color:var(--ui-border)!important}
     .staff-nav-btn{border-radius:999px!important;color:var(--ui-muted);white-space:nowrap}
     .staff-nav-btn.ui-primary-active{background:#1e3a8a!important;color:#fff!important}
     html[data-theme="dark"] .staff-nav-btn.ui-primary-active{background:#3158a8!important;color:#fff!important}
-    .dashboard-stat{position:relative;min-height:148px;overflow:hidden;justify-content:flex-end;padding:24px!important}
+    .dashboard-stat{position:relative;min-height:148px;overflow:hidden;justify-content:flex-end;padding:18px!important}
     .dashboard-icon{display:none!important}
     .dashboard-value-wrap{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}
     .dashboard-stat .stat-value{font-size:clamp(3.1rem,6vw,4rem)!important;line-height:1!important;font-weight:400!important;letter-spacing:-.04em!important;margin:0!important}
@@ -148,7 +153,7 @@
     #mobile-public-bottom-nav .m-pub-btn{width:44px;flex:0 0 44px}
     #mobile-public-bottom-nav .m-pub-btn.is-active{width:auto;flex:0 0 auto}
     @media(prefers-reduced-motion:reduce){.mobile-glass-nav .m-staff-btn,.mobile-glass-nav .m-pub-btn{transition:none!important}}
-    @media(max-width:767px){.dashboard-stat{min-height:112px;padding:20px!important}.dashboard-icon{display:none!important}.dashboard-stat .stat-value{font-size:clamp(3.1rem,6vw,4rem)!important}.dashboard-label{font-size:10px}.mobile-glass-nav{left:16px!important;right:16px!important;bottom:max(14px,env(safe-area-inset-bottom))!important;width:auto!important;max-width:560px!important;margin-inline:auto!important}main{padding-bottom:calc(104px + env(safe-area-inset-bottom))!important}}
+    @media(max-width:767px){.dashboard-stat{min-height:112px;padding:14px!important}.dashboard-icon{display:none!important}.dashboard-stat .stat-value{font-size:clamp(3.1rem,6vw,4rem)!important}.dashboard-label{font-size:10px}.mobile-glass-nav{left:16px!important;right:16px!important;bottom:max(14px,env(safe-area-inset-bottom))!important;width:auto!important;max-width:560px!important;margin-inline:auto!important}main{padding-bottom:calc(104px + env(safe-area-inset-bottom))!important}}
     @media print{.mobile-glass-nav,#desktop-staff-navigation{display:none!important}.dashboard-stat{background:#fff!important;box-shadow:none!important}}
   </style>
 
@@ -200,8 +205,8 @@
       <!-- TAB 1: FORMULIR PENDAFTARAN (LINK STATIS + DROPDOWN AGENDA OTOMATIS) -->
       <div id="view-register" class="card-soft rounded-2xl p-5 sm:p-6">
         <div class="mb-4">
-          <label class="block text-xs font-semibold text-stone-700 mb-1">Pilih Agenda Kegiatan <span class="text-rose-500">*</span></label>
-          <select id="public-agenda-select" onchange="handlePublicAgendaDropdownChange()" class="w-full px-4 py-3 text-sm rounded-xl border border-stone-300 bg-stone-50 focus:bg-white focus:outline-none focus:border-teal-600">
+          <label class="block text-xs font-semibold text-stone-700 mb-1">Daftar Agenda Kegiatan <span class="text-rose-500">*</span></label>
+          <select id="public-agenda-select" onchange="handlePublicAgendaDropdownChange()" class="w-full px-4 py-3 text-sm rounded-xl border border-[#1E3A8A] bg-[#1E3A8A] text-white focus:outline-none focus:ring-2 focus:ring-blue-300">
             <option value="">Memuat daftar agenda...</option>
           </select>
         </div>
@@ -303,6 +308,7 @@
           <button type="button" id="nav-scanner" onclick="switchStaffTab('scanner')" class="staff-nav-btn px-4 py-2.5 text-xs font-medium">Scan</button>
           <button type="button" id="nav-recap" onclick="switchStaffTab('recap')" class="staff-nav-btn px-4 py-2.5 text-xs font-medium">Rekap</button>
           <button type="button" id="nav-agendas" onclick="switchStaffTab('agendas')" class="staff-nav-btn px-4 py-2.5 text-xs font-medium">Agenda</button>
+          <button type="button" id="nav-archive" onclick="switchStaffTab('archive')" class="staff-nav-btn px-4 py-2.5 text-xs font-medium">Arsip</button>
           <button type="button" id="nav-users" onclick="switchStaffTab('users')" class="staff-nav-btn hidden px-4 py-2.5 text-xs font-medium">Kelola Akun</button>
           <button type="button" id="nav-settings" onclick="switchStaffTab('settings')" class="staff-nav-btn hidden px-4 py-2.5 text-xs font-medium">Pengaturan</button>
         </div>
@@ -362,7 +368,7 @@
           <div class="mb-4">
             <label class="block text-xs font-medium text-stone-700 mb-1">Pilih Agenda Kegiatan Aktif</label>
             <select id="scanner-agenda-select" onchange="onScannerAgendaChange()" class="w-full px-4 py-3 text-sm rounded-xl border border-stone-300 bg-white">
-              <option value="">-- Pilih Agenda Kegiatan --</option>
+              <option value="">-Pilih Agenda Kegiatan-</option>
             </select>
           </div>
 
@@ -647,6 +653,17 @@
         <div id="admin-agenda-list" class="space-y-3"></div>
       </div>
 
+      <!-- SUB-VIEW ARSIP AGENDA -->
+      <div id="staff-view-archive" class="hidden space-y-4 no-print">
+        <div class="card-soft rounded-2xl p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div><h2 class="text-base font-bold text-stone-800">Arsip Agenda Kegiatan</h2><p class="text-xs text-stone-500 mt-1">Agenda yang diarsipkan tetap tersimpan. Data peserta, tiket QR, dan riwayat check-in tidak dihapus.</p></div>
+            <button type="button" onclick="loadArchivedAgendas()" class="px-3 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold">Muat Ulang</button>
+          </div>
+        </div>
+        <div id="archived-agenda-list" class="space-y-3"><div class="card-soft rounded-2xl p-5 text-xs text-stone-500">Memuat arsip...</div></div>
+      </div>
+
       <!-- SUB-VIEW 4: KELOLA AKUN ADMIN & PANITIA (ADMIN ONLY) -->
       <div id="staff-view-users" class="hidden space-y-5 no-print">
         <div class="card-soft rounded-2xl p-5 sm:p-6">
@@ -859,6 +876,7 @@
       <button type="button" id="m-nav-more" onclick="toggleMoreMenu(event)" class="m-staff-btn flex flex-col items-center justify-center gap-1 py-1 px-1 text-xs"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg><span>Lainnya</span></button>
     </div>
     <div id="mobile-more-menu" class="mobile-more-menu hidden absolute bottom-full right-2 mb-2 w-52 p-2 z-40">
+      <button type="button" id="m-nav-archive" onclick="switchStaffTab('archive');closeMoreMenu()" class="w-full text-left px-3 py-2 text-sm">Arsip</button>
       <button type="button" id="m-nav-users" onclick="switchStaffTab('users');closeMoreMenu()" class="hidden w-full text-left px-3 py-2 text-sm">Kelola Akun</button>
       <button type="button" id="m-nav-settings" onclick="switchStaffTab('settings');closeMoreMenu()" class="hidden w-full text-left px-3 py-2 text-sm">Pengaturan Laporan</button>
     </div>
@@ -1144,7 +1162,7 @@ document.getElementById("print-kop-address").textContent = appSettings.kopAddres
             return;
           }
 
-          sel.innerHTML = `<option value="">-- Pilih Agenda Kegiatan --</option>` +
+          sel.innerHTML = `<option value="">-Pilih Agenda Kegiatan-</option>` +
             publicAgendasList.map(a => `<option value="${escapeAttr(a.eventId)}">${escapeHtml(a.namaAgenda)} (${escapeHtml(a.tanggal || "-")})</option>`).join("");
 
           const targetId = res.selectedEventId || publicAgendasList[0].eventId;
@@ -1549,8 +1567,8 @@ document.getElementById("print-kop-address").textContent = appSettings.kopAddres
       document.getElementById("m-nav-settings").classList.toggle("hidden", !isAdmin);
       document.getElementById("admin-extra-summary").classList.toggle("hidden", !isAdmin);
 
-      document.getElementById("m-nav-more").classList.toggle("hidden", !isAdmin);
-      document.getElementById("mobile-staff-nav-grid").className = isAdmin ? "mobile-nav-items admin-nav grid grid-cols-5 gap-1 max-w-xl mx-auto" : "mobile-nav-items grid grid-cols-4 gap-1 max-w-lg mx-auto";
+      document.getElementById("m-nav-more").classList.remove("hidden");
+      document.getElementById("mobile-staff-nav-grid").className = "mobile-nav-items grid grid-cols-5 gap-1 max-w-xl mx-auto";
 
       document.getElementById("profile-username-label").textContent = "@" + (currentStaff.username || "");
       document.getElementById("own-profile-name").value = currentStaff.nama || "";
@@ -1709,7 +1727,7 @@ if (currentStaff && currentStaff.role === "Admin") populateSettingsForm();
     document.addEventListener("click", event => { if (!event.target.closest("#desktop-more-trigger,#desktop-more-menu,#m-nav-more,#mobile-more-menu")) closeMoreMenu(); });
 
     function switchStaffTab(tabName) {
-      const allowedTabs = ["dashboard","scanner","recap","agendas","users","settings"];
+      const allowedTabs = ["dashboard","scanner","recap","agendas","archive","users","settings"];
       if (!allowedTabs.includes(tabName)) tabName = "dashboard";
       if ((tabName === "users" || tabName === "settings") && (!currentStaff || currentStaff.role !== "Admin")) tabName = "dashboard";
       if (tabName !== "scanner") stopQrScanner();
@@ -1724,9 +1742,10 @@ if (currentStaff && currentStaff.role === "Admin") populateSettingsForm();
       const activeBtn = document.getElementById("nav-" + tabName);
       if (activeBtn && !activeBtn.classList.contains("hidden")) activeBtn.classList.add("ui-primary-active");
       ["dashboard","scanner","recap","agendas"].forEach(t => applyMobileNavState(document.getElementById("m-nav-"+t), t === tabName, t));
-      applyMobileNavState(document.getElementById("m-nav-more"), tabName === "users" || tabName === "settings", "more");
+      applyMobileNavState(document.getElementById("m-nav-more"), tabName === "archive" || tabName === "users" || tabName === "settings", "more");
       if (tabName === "dashboard") { renderDashboardGreeting(); renderDashboardCalendar(); }
       else if (tabName === "agendas") renderAdminAgendasList();
+      else if (tabName === "archive") loadArchivedAgendas();
       else if (tabName === "recap") { updatePreviewLayoutMeta(); loadRecapTable(); }
       else if (tabName === "users") loadStaffUsers();
       else if (tabName === "settings") populateSettingsForm();
@@ -1737,7 +1756,7 @@ if (currentStaff && currentStaff.role === "Admin") populateSettingsForm();
       const now = new Date(), hour = now.getHours();
       const greeting = hour < 11 ? "Selamat pagi" : hour < 15 ? "Selamat siang" : hour < 18 ? "Selamat sore" : "Selamat malam";
       const name = currentStaff?.nama || currentStaff?.username || "Pengguna";
-      document.getElementById("dashboard-greeting").textContent = `${greeting}, ${name}`;
+      document.getElementById("dashboard-greeting").innerHTML = `<span class="greeting-prefix">${escapeHtml(greeting)}, </span><span class="greeting-name">${escapeHtml(name)}</span>`;
       document.getElementById("dashboard-greeting-date").textContent = now.toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
     }
     let dashboardCalendarMonth = new Date(new Date().getFullYear(),new Date().getMonth(),1);
@@ -1817,11 +1836,11 @@ if (currentStaff && currentStaff.role === "Admin") populateSettingsForm();
           const prevScan = scanSel.value;
           const prevRecap = recapSel.value;
 
-          const scannerAgendas = staffAgendas.filter(a => !a.isFinished);
+          const scannerAgendas = staffAgendas.filter(a => !a.isFinished && !a.isArchived);
           const scanOptsHtml = `<option value="">-- Pilih Agenda Kegiatan --</option>` +
             scannerAgendas.map(a => `<option value="${escapeAttr(a.eventId)}">${escapeHtml(a.eventId)} - ${escapeHtml(a.namaAgenda)}</option>`).join("");
           const recapOptsHtml = `<option value="">-- Pilih Agenda Kegiatan --</option>` +
-            staffAgendas.map(a => `<option value="${escapeAttr(a.eventId)}">${escapeHtml(a.eventId)} - ${escapeHtml(a.namaAgenda)}${a.isFinished ? " [Selesai]" : ""}</option>`).join("");
+            staffAgendas.map(a => `<option value="${escapeAttr(a.eventId)}">${escapeHtml(a.eventId)} - ${escapeHtml(a.namaAgenda)}${a.isArchived ? " [Arsip]" : (a.isFinished ? " [Selesai]" : "")}</option>`).join("");
           scanSel.innerHTML = scanOptsHtml;
           recapSel.innerHTML = recapOptsHtml;
           if (prevScan && scannerAgendas.some(a => a.eventId === prevScan)) scanSel.value = prevScan;
@@ -1996,8 +2015,7 @@ if (currentStaff && currentStaff.role === "Admin") populateSettingsForm();
           " | Atribut iframe sandbox: " + frameSandbox;
 
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-          throw new Error("API kamera getUserMedia tidak tersedia. " + contextSummary);
-        }
+          throw new Error("API kamera getUserMedia tidak tersedia. " + contextSummary);}
 
         stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
         const tracks = stream.getVideoTracks();
@@ -2395,7 +2413,8 @@ if (currentStaff && currentStaff.role === "Admin") populateSettingsForm();
 
     function renderAdminAgendasList() {
       const container = document.getElementById("admin-agenda-list");
-      if (!staffAgendas.length) {
+      const mainAgendas = staffAgendas.filter(a => !a.isArchived);
+      if (!mainAgendas.length) {
         container.innerHTML = `<div class="card-soft rounded-2xl p-5 text-xs text-stone-500">Belum ada agenda terdaftar.</div>`;
         return;
       }
@@ -2403,7 +2422,7 @@ if (currentStaff && currentStaff.role === "Admin") populateSettingsForm();
       const isAdmin = currentStaff && currentStaff.role === "Admin";
       const mainUrl = getMainStaticWebAppUrl();
 
-      container.innerHTML = staffAgendas.map((ag, idx) => {
+      container.innerHTML = mainAgendas.map((ag, idx) => {
         const stateBadge = ag.isFinished
           ? `<span class="text-xs font-semibold px-2 py-1 rounded bg-stone-200 text-stone-700">Selesai (Hilang dari Form Publik)</span>`
           : `<span class="text-xs font-semibold px-2 py-1 rounded bg-emerald-100 text-emerald-800">Aktif di Form Publik</span>`;
@@ -2422,10 +2441,54 @@ if (currentStaff && currentStaff.role === "Admin") populateSettingsForm();
             </div>
             <div class="flex gap-2 shrink-0">
               <button type="button" onclick="copyMainStaticLink()" class="px-3 py-2 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs font-medium">Salin Link</button>
-              ${isAdmin ? `<button type="button" onclick="openAgendaEditor(staffAgendas[${idx}])" class="px-3 py-2 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-medium">Edit</button>` : ""}
+              ${isAdmin ? `<button type="button" onclick="openAgendaEditor(staffAgendas.find(a => a.eventId === '${escapeAttr(ag.eventId)}'))" class="px-3 py-2 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-medium">Edit</button><button type="button" onclick="changeAgendaArchive('${escapeAttr(ag.eventId)}',true)" class="px-3 py-2 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-medium">Arsipkan</button>` : ""}
             </div>
           </div>`;
       }).join("");
+    }
+
+    function loadArchivedAgendas() {
+      const box = document.getElementById("archived-agenda-list");
+      if (!box || !currentStaffToken) return;
+      box.innerHTML = '<div class="card-soft rounded-2xl p-5 text-xs text-stone-500">Memuat arsip...</div>';
+      google.script.run.withSuccessHandler(res => {
+        if (!res || !res.ok) { box.innerHTML = `<div class="card-soft rounded-2xl p-5 text-xs text-rose-600">${escapeHtml(res?.message || "Gagal memuat arsip.")}</div>`; return; }
+        const items = res.agendas || [];
+        if (!items.length) { box.innerHTML = '<div class="card-soft rounded-2xl p-5 text-xs text-stone-500">Belum ada agenda yang diarsipkan.</div>'; return; }
+        const isAdmin = currentStaff && currentStaff.role === "Admin";
+        box.innerHTML = items.map((a, i) => `<article class="card-soft rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center gap-2"><span class="text-xs font-mono rounded-lg bg-slate-100 px-2 py-1">${escapeHtml(a.eventId)}</span><h3 class="text-sm font-bold text-stone-800">${escapeHtml(a.namaAgenda)}</h3><span class="text-[10px] font-semibold rounded-full bg-amber-100 text-amber-800 px-2 py-1">Diarsipkan</span></div>
+          <p class="text-xs text-stone-500">Tanggal: ${escapeHtml(a.tanggal || "-")} · Lokasi: ${escapeHtml(a.lokasi || "-")} · Pendaftar: ${Number(a.registeredCount||0)} · Hadir: ${Number(a.hadirCount||0)}</p>
+          <p class="text-xs text-stone-500">Diarsipkan oleh ${escapeHtml(a.archivedBy || "-")} · ${escapeHtml(a.archivedAt ? new Date(a.archivedAt).toLocaleString("id-ID") : "waktu tidak tersedia")}</p>
+          ${a.archiveNote ? `<p class="text-xs text-slate-600">Catatan: ${escapeHtml(a.archiveNote)}</p>` : ""}
+          <div class="flex flex-wrap gap-2"><button type="button" onclick="openArchivedRecap('${escapeAttr(a.eventId)}')" class="px-3 py-2 rounded-xl bg-blue-50 text-blue-800 text-xs font-semibold">Lihat Rekap / Laporan</button>${isAdmin ? `<button type="button" onclick="changeAgendaArchive('${escapeAttr(a.eventId)}',false)" class="px-3 py-2 rounded-xl bg-amber-50 text-amber-800 text-xs font-semibold">Keluarkan dari Arsip</button><button type="button" onclick="showArchiveHistory('${escapeAttr(a.eventId)}')" class="px-3 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold">Riwayat</button>` : ""}</div>
+        </article>`).join("");
+      }).withFailureHandler(err => { box.innerHTML = `<div class="card-soft rounded-2xl p-5 text-xs text-rose-600">${escapeHtml(err?.message || "Gagal memuat arsip.")}</div>`; }).getArchivedAgendasForStaff(currentStaffToken);
+    }
+
+    function changeAgendaArchive(eventId, archived) {
+      if (!currentStaff || currentStaff.role !== "Admin") return;
+      const verb = archived ? "mengarsipkan" : "mengeluarkan dari Arsip";
+      if (!confirm(`Yakin ${verb} agenda ${eventId}? Data peserta dan tiket tidak dihapus.`)) return;
+      const note = prompt("Catatan arsip (opsional):", "") || "";
+      google.script.run.withSuccessHandler(res => {
+        showAppToast(res?.message || (res?.ok ? "Status arsip diperbarui." : "Perubahan gagal."), res?.ok ? "success" : "error");
+        if (res?.ok) { refreshStaffData(); loadArchivedAgendas(); }
+      }).withFailureHandler(err => showAppToast(err?.message || "Gagal memperbarui arsip.", "error"))
+        .setAgendaArchiveStatus(eventId, archived, note, currentStaffToken);
+    }
+
+    function openArchivedRecap(eventId) {
+      switchStaffTab("recap");
+      const sel = document.getElementById("recap-agenda-select");
+      if (sel) { sel.value = eventId; loadRecapTable(); }
+    }
+
+    function showArchiveHistory(eventId) {
+      google.script.run.withSuccessHandler(res => {
+        const lines = (res?.items || []).map(x => `${x.action} · ${x.timestamp} · ${x.nama || x.username}${x.note ? " · " + x.note : ""}`);
+        alert(lines.length ? lines.join("\n") : "Belum ada riwayat.");
+      }).getAgendaArchiveLog(currentStaffToken, eventId);
     }
 
     function toggleAgendaCloseReason() {
