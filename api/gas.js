@@ -38,7 +38,7 @@ async function handler(req, res) {
     catch (_) { throw new Error("Backend GAS tidak mengembalikan JSON. Pastikan URL Web App dan deployment doPost benar."); }
     return res.status(upstream.ok ? 200 : 502).json(data);
   } catch (error) {
-    return res.status(502).json({ ok: false, message: "Gagal menghubungi backend GAS. Periksa konfigurasi dan log server." });
+    return res.status(502).json({ ok: false, message: error.message || "Gagal menghubungi backend GAS UJI." });
   }
 }
 
