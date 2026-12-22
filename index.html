@@ -1585,7 +1585,7 @@ document.getElementById("print-kop-address").textContent = appSettings.kopAddres
           }
           ctx.fillStyle = "#ffffff"; ctx.textAlign = "center";
           ctx.font = "bold 24px sans-serif"; ctx.fillText("E-TICKET PENDAFTARAN KEGIATAN", 300, 120);
-          ctx.font = "16px sans-serif"; ctx.fillText(String(ticket.agendaName || "").slice(0, 48), 300, 144);
+          ctx.font = "18px sans-serif"; ctx.fillText(String(ticket.agendaName || "").slice(0, 48), 300, 152);
           if (qrCanvas) ctx.drawImage(qrCanvas, 188, 200, 224, 224);
           ctx.fillStyle = "#1e3a8a"; ctx.font = "bold 32px monospace"; ctx.fillText(ticket.ticketCode, 300, 472);
           ctx.fillStyle = "#374151"; ctx.font = "bold 16px sans-serif"; ctx.fillText("WAKTU KEGIATAN", 300, 512);
