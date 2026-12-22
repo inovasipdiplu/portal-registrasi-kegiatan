@@ -1580,7 +1580,7 @@ document.getElementById("print-kop-address").textContent = appSettings.kopAddres
               const scale = Math.min(maxLogo / logoImage.width, maxLogo / logoImage.height, 1);
               const logoWidth = logoImage.width * scale;
               const logoHeight = logoImage.height * scale;
-              ctx.drawImage(logoImage, (600 - logoWidth) / 2, 24 + (64 - logoHeight) / 2, logoWidth, logoHeight);
+              ctx.drawImage(logoImage, (600 - logoWidth) / 2, 16 + (64 - logoHeight) / 2, logoWidth, logoHeight);
             } catch (_) {}
           }
           ctx.fillStyle = "#ffffff"; ctx.textAlign = "center";
@@ -1596,12 +1596,12 @@ document.getElementById("print-kop-address").textContent = appSettings.kopAddres
           ctx.font = "16px sans-serif"; ctx.fillText(String(ticket.lokasi || "-").slice(0, 70), 300, 628);
           ctx.strokeStyle = "#e5e7eb"; ctx.beginPath(); ctx.moveTo(64, 656); ctx.lineTo(536, 656); ctx.stroke();
           ctx.fillStyle = "#1f2937"; ctx.font = "bold 24px sans-serif"; ctx.fillText(String(ticket.nama || "").slice(0, 38), 300, 704);
-          ctx.fillStyle = "#4b5563"; ctx.font = "16px sans-serif"; ctx.fillText(String(ticket.instansi || "").slice(0, 44), 300, 368);
+          ctx.fillStyle = "#4b5563"; ctx.font = "16px sans-serif"; ctx.fillText(String(ticket.instansi || "").slice(0, 44), 300, 724);
           ctx.fillStyle = "#374151"; ctx.font = "16px sans-serif";
-          ctx.fillText("Simpan QR-Code ini dan gunakan saat check-in", 300, 416);
-          ctx.fillText("agenda kegiatan sebagai bukti kehadiran.", 300, 856);
+          ctx.fillText("Simpan QR-Code ini dan gunakan saat check-in", 300, 748);
+          ctx.fillText("agenda kegiatan sebagai bukti kehadiran.", 300, 772);
           ctx.fillStyle = "#6b7280"; ctx.font = "12px sans-serif";
-          ctx.fillText("(Hanya berlaku untuk 1 kali pemindaian)", 300, 880);
+          ctx.fillText("(Hanya berlaku untuk 1 kali pemindaian)", 300, 796);
           currentTicketDataUrl = card.toDataURL("image/jpeg", 0.92);
           const safeName = String(ticket.nama || "Peserta").replace(/[^\w\s-]/g, "").trim().replace(/\s+/g, "_");
           currentTicketFilename = `QR_${ticket.ticketCode}_${safeName}.jpg`;
