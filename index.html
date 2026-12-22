@@ -8,6 +8,35 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
   <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+  <style id="revision-5-1-7-spacing-and-dashboard">
+    :root{--rhythm-1:4px;--rhythm-2:8px;--rhythm-3:12px;--rhythm-4:16px;--rhythm-6:24px;--rhythm-8:32px;--control-height:40px}
+    #staff-zone{padding-top:0!important}
+    #desktop-staff-navigation{padding:4px!important;gap:8px!important;min-height:48px}
+    #desktop-staff-navigation>div{gap:4px!important}
+    #desktop-staff-navigation .staff-nav-btn{min-height:40px;padding:0 16px!important;display:inline-flex;align-items:center;justify-content:center;line-height:1.25}
+    #staff-zone input:not([type=checkbox]):not([type=radio]):not([type=file]),#staff-zone select,#staff-zone textarea{min-height:40px}
+    #staff-zone button:not(.theme-switch):not(.dashboard-calendar-day){min-height:40px}
+    #theme-mode-switch{height:40px;min-height:40px;padding-top:0;padding-bottom:0}
+    #staff-dashboard-summary{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);grid-template-rows:auto auto;gap:16px}
+    .dashboard-summary-stats{min-width:0;display:grid;grid-template-rows:1fr 1fr .72fr;gap:8px}
+    .dashboard-summary-stat-grid,.dashboard-summary-admin-grid{min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:1fr 1fr;gap:8px}
+    .dashboard-summary-admin-grid{grid-template-rows:1fr}
+    .dashboard-summary-admin-grid.hidden{display:none!important}
+    .dashboard-stat{min-height:0!important;padding:16px!important;border-radius:16px!important}
+    .dashboard-stat.admin-compact{padding:8px 16px!important}
+    .dashboard-stat .stat-value{font-size:clamp(24px,3vw,40px)!important;line-height:1.1!important}
+    .dashboard-stat .dashboard-label{font-size:12px!important;right:16px!important;bottom:12px!important}
+    .dashboard-summary-stats>.dashboard-summary-stat-grid{grid-row:1 / span 2}
+    .dashboard-calendar-card{grid-column:2;grid-row:1;min-width:0;display:flex;flex-direction:column}
+    .dashboard-calendar-card #dashboard-calendar-grid{flex:1;align-content:space-around;grid-auto-rows:minmax(32px,1fr)}
+    .dashboard-selected-card{grid-column:1 / -1;grid-row:2;min-height:104px!important;padding:16px!important}
+    .dashboard-selected-card #dashboard-selected-agendas{display:flex;flex-wrap:wrap;gap:8px!important}
+    .recap-print-button{background:#1E3A8A!important;border-color:#1E3A8A!important;color:#fff!important}
+    .recap-print-button:hover{background:#172554!important;border-color:#172554!important}
+    @media(max-width:1023px){#staff-dashboard-summary{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto}.dashboard-summary-stats{grid-template-rows:auto}.dashboard-summary-stat-grid{grid-template-rows:auto auto}.dashboard-calendar-card{grid-column:1;grid-row:2;min-height:280px}.dashboard-selected-card{grid-row:3}}
+    @media(max-width:639px){.dashboard-summary-stat-grid{gap:8px}.dashboard-stat{padding:12px!important}.dashboard-stat.admin-compact{padding:8px 12px!important}.dashboard-stat .stat-value{font-size:clamp(24px,9vw,36px)!important}.dashboard-stat .dashboard-label{font-size:10px!important;right:12px!important;bottom:8px!important}.dashboard-calendar-card{min-height:256px}.dashboard-selected-card{min-height:96px!important;padding:12px!important}}
+    @media print{#staff-zone{padding-top:initial!important}}
+  </style>
   <style id="dynamic-print-page-style">
     @page { size: A4 portrait; margin: 12mm; }
   </style>
@@ -375,7 +404,7 @@
       <!-- TAB 1: FORMULIR PENDAFTARAN (LINK STATIS + DROPDOWN AGENDA OTOMATIS) -->
       <div id="view-register" class="card-soft rounded-2xl p-5 sm:p-6">
         <div class="mb-4">
-          <label class="block text-xs font-semibold text-stone-700 mb-2">Daftar Agenda Kegiatan <span class="text-rose-500">*</span></label>
+          <label class="block text-xs font-semibold text-stone-700 mb-1">Daftar Agenda Kegiatan <span class="text-rose-500">*</span></label>
           <select id="public-agenda-select" onchange="handlePublicAgendaDropdownChange()" class="w-full px-4 py-3 text-sm rounded-xl border border-stone-300 bg-stone-50 focus:bg-white focus:outline-none focus:border-teal-600">
             <option value="">Memuat daftar agenda...</option>
           </select>
@@ -480,7 +509,7 @@
           <button type="button" id="nav-agendas" onclick="switchStaffTab('agendas')" class="staff-nav-btn px-4 py-2.5 text-xs font-medium">Agenda</button>
           <button type="button" id="nav-archive" onclick="switchStaffTab('archive')" class="staff-nav-btn px-4 py-2.5 text-xs font-medium">Arsip</button>
           <button type="button" id="nav-users" onclick="switchStaffTab('users')" class="staff-nav-btn hidden px-4 py-2.5 text-xs font-medium">Kelola Akun</button>
-          <button type="button" id="nav-settings" onclick="switchStaffTab('settings')" class="staff-nav-btn hidden px-4 py-2.5 text-xs font-medium">Pengaturan Laporan</button>
+          <button type="button" id="nav-settings" onclick="switchStaffTab('settings')" class="staff-nav-btn hidden px-4 py-2.5 text-xs font-medium">Pengaturan</button>
         </div>
         <span id="staff-badge-info" class="hidden"></span>
       </div>
@@ -509,26 +538,26 @@
         <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 px-1">
           <div><p id="dashboard-greeting-date" class="text-xs font-medium text-stone-500 mb-1"></p><h2 id="dashboard-greeting" class="ui-greeting"><span id="dashboard-greeting-text">Selamat datang</span><span id="dashboard-greeting-name" class="greeting-name"></span></h2></div>
         </div>
-      <div id="staff-dashboard-summary" class="space-y-3 no-print">
-        <div class="grid grid-cols-2 xl:grid-cols-4 gap-3">
+      <div id="staff-dashboard-summary" class="dashboard-summary-layout no-print">
+        <div class="dashboard-summary-stats">
+          <div class="dashboard-summary-stat-grid">
           <div class="card-soft dashboard-stat rounded-2xl p-4"><svg class="dashboard-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><div class="dashboard-value-wrap"><p id="dash-agenda-counts" class="stat-value"><span class="stat-main">0</span><span class="stat-tail"> / 0</span></p><p class="dashboard-label">Agenda Aktif / Selesai</p></div></div>
           <div class="card-soft dashboard-stat rounded-2xl p-4"><svg class="dashboard-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 3h8l5 5v13H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M16 3v6h5M10 14h7"/></svg><div class="dashboard-value-wrap"><p id="dash-total-reg" class="stat-value">0</p><p class="dashboard-label">Tiket Terbit</p></div></div>
           <div class="card-soft dashboard-stat rounded-2xl p-4"><svg class="dashboard-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m5 12 4 4L19 6"/></svg><div class="dashboard-value-wrap"><p id="dash-total-hadir" class="stat-value stat-success">0</p><p class="dashboard-label">Hadir</p></div></div>
           <div class="card-soft dashboard-stat rounded-2xl p-4"><svg class="dashboard-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div class="dashboard-value-wrap"><p id="dash-total-belum" class="stat-value stat-warning">0</p><p class="dashboard-label">Belum Hadir</p></div></div>
         </div>
-        <div id="admin-extra-summary" class="hidden grid grid-cols-2 xl:grid-cols-2 gap-3">
+          <div id="admin-extra-summary" class="hidden dashboard-summary-admin-grid">
           <div class="card-soft dashboard-stat admin-compact rounded-2xl p-4"><svg class="dashboard-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM20 8v6m3-3h-6"/></svg><div class="dashboard-value-wrap"><strong id="dash-active-users" class="stat-value">0</strong><p class="dashboard-label">Petugas Aktif</p></div></div>
           <div class="card-soft dashboard-stat admin-compact rounded-2xl p-4"><svg class="dashboard-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 9v4m0 4h.01M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg><div class="dashboard-value-wrap"><strong id="dash-rejected-scans" class="stat-value stat-warning">0</strong><p class="dashboard-label">Scan Gagal</p></div></div>
         </div>
-      </div>
-        <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1.2fr)_minmax(300px,.8fr)] gap-4">
-          <div class="card-soft rounded-2xl p-4 sm:p-5">
+          </div>
+          <div class="card-soft dashboard-calendar-card rounded-2xl p-4 sm:p-5">
             <div class="flex items-center justify-between gap-3 mb-4"><h3 class="font-semibold text-sm">Kalender Kegiatan</h3><div class="flex items-center gap-2"><button type="button" onclick="changeDashboardMonth(-1)" class="w-8 h-8 text-lg" aria-label="Bulan sebelumnya">‹</button><strong id="dashboard-calendar-month" class="text-sm min-w-28 text-center"></strong><button type="button" onclick="changeDashboardMonth(1)" class="w-8 h-8 text-lg" aria-label="Bulan berikutnya">›</button></div></div>
             <div class="grid grid-cols-7 text-center text-xs font-semibold text-stone-500 mb-2"><span>Min</span><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span></div>
             <div id="dashboard-calendar-grid" class="grid grid-cols-7 gap-1"></div>
             <div class="flex flex-wrap gap-x-4 gap-y-2 mt-4 text-xs text-stone-500"><span class="inline-flex items-center gap-2"><i class="calendar-dot done"></i>Selesai</span><span class="inline-flex items-center gap-2"><i class="calendar-dot live"></i>Berlangsung</span><span class="inline-flex items-center gap-2"><i class="calendar-dot upcoming"></i>Akan datang</span></div>
           </div>
-          <div class="card-soft rounded-2xl p-4 sm:p-5"><h3 class="font-semibold text-sm mb-1">Agenda pada Tanggal Terpilih</h3><p id="dashboard-selected-date" class="text-xs text-stone-500 mb-3"></p><div id="dashboard-selected-agendas" class="space-y-2 text-sm"><p class="text-xs text-stone-500">Pilih tanggal pada kalender.</p></div></div>
+          <div class="card-soft dashboard-selected-card rounded-2xl p-4 sm:p-5"><h3 class="font-semibold text-sm mb-1">Agenda Pada Tanggal Terpilih</h3><p id="dashboard-selected-date" class="text-xs text-stone-500 mb-3"></p><div id="dashboard-selected-agendas" class="space-y-2 text-sm"><p class="text-xs text-stone-500">Pilih tanggal pada kalender.</p></div></div>
         </div>
       </section>
 
@@ -604,6 +633,7 @@
             <button type="button" onclick="triggerCustomPrint()" class="recap-export-control recap-print-button">Cetak / Simpan PDF</button>
             <button type="button" onclick="exportRecapToExcel()" class="recap-export-control recap-excel-button">Download Excel (.xlsx)</button>
           </div>
+          <p class="text-xs text-stone-500 mb-4">Saring status kehadiran, periksa preview laporan, atur kertas/orientasi cetak PDF, atau unduh Excel (.xlsx).</p>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
             <div>
