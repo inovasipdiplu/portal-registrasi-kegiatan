@@ -1584,7 +1584,7 @@ document.getElementById("print-kop-address").textContent = appSettings.kopAddres
             } catch (_) {}
           }
           ctx.fillStyle = "#ffffff"; ctx.textAlign = "center";
-          ctx.font = "bold 24px sans-serif"; ctx.fillText("E-TICKET PENDAFTARAN KEGIATAN", 300, 108);
+          ctx.font = "bold 24px sans-serif"; ctx.fillText("E-TICKET PENDAFTARAN KEGIATAN", 300, 120);
           ctx.font = "16px sans-serif"; ctx.fillText(String(ticket.agendaName || "").slice(0, 48), 300, 144);
           if (qrCanvas) ctx.drawImage(qrCanvas, 188, 200, 224, 224);
           ctx.fillStyle = "#1e3a8a"; ctx.font = "bold 32px monospace"; ctx.fillText(ticket.ticketCode, 300, 472);
@@ -1598,10 +1598,10 @@ document.getElementById("print-kop-address").textContent = appSettings.kopAddres
           ctx.fillStyle = "#1f2937"; ctx.font = "bold 24px sans-serif"; ctx.fillText(String(ticket.nama || "").slice(0, 38), 300, 704);
           ctx.fillStyle = "#4b5563"; ctx.font = "16px sans-serif"; ctx.fillText(String(ticket.instansi || "").slice(0, 44), 300, 724);
           ctx.fillStyle = "#374151"; ctx.font = "16px sans-serif";
-          ctx.fillText("Simpan QR-Code ini dan gunakan saat check-in", 300, 748);
-          ctx.fillText("agenda kegiatan sebagai bukti kehadiran.", 300, 772);
+          ctx.fillText("Simpan QR-Code ini dan gunakan saat check-in", 300, 784);
+          ctx.fillText("agenda kegiatan sebagai bukti kehadiran.", 300, 808);
           ctx.fillStyle = "#6b7280"; ctx.font = "12px sans-serif";
-          ctx.fillText("(Hanya berlaku untuk 1 kali pemindaian)", 300, 796);
+          ctx.fillText("(Hanya berlaku untuk 1 kali pemindaian)", 300, 832);
           currentTicketDataUrl = card.toDataURL("image/jpeg", 0.92);
           const safeName = String(ticket.nama || "Peserta").replace(/[^\w\s-]/g, "").trim().replace(/\s+/g, "_");
           currentTicketFilename = `QR_${ticket.ticketCode}_${safeName}.jpg`;
