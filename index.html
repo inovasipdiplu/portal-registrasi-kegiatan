@@ -356,175 +356,26 @@
     @media(max-width:767px){#staff-view-recap .recap-export-controls{grid-template-columns:repeat(2,minmax(0,1fr))!important;}#staff-view-recap .recap-export-control{padding-left:8px!important;padding-right:8px!important;font-size:11px!important;}}
   </style>
 
-  <style id="revision-5-1-8-unified-control-heights">
-    /* Revisi 5.1.8: satu standar tinggi kontrol untuk desktop, mobile, dan publik. */
-    :root { --control-height: 40px !important; }
 
-    /* Semua tombol aksi menggunakan tinggi tetap 40px. */
-    html body button:not(.dashboard-calendar-day) {
-      box-sizing: border-box !important;
-      height: 40px !important;
-      min-height: 40px !important;
-      max-height: 40px !important;
-      padding-top: 0 !important;
-      padding-bottom: 0 !important;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      line-height: 1.2;
-    }
-
-    /* Tombol tanggal kalender juga diseragamkan, tanpa mengubah grid kalender. */
-    html body button.dashboard-calendar-day,
-    html body #staff-dashboard-summary .dashboard-calendar-card button[aria-label="Bulan sebelumnya"],
-    html body #staff-dashboard-summary .dashboard-calendar-card button[aria-label="Bulan berikutnya"] {
-      box-sizing: border-box !important;
-      width: 40px !important;
-      min-width: 40px !important;
-      height: 40px !important;
-      min-height: 40px !important;
-      max-height: 40px !important;
-      padding: 0 !important;
-    }
-
-    /* Seluruh kolom input satu baris dan dropdown, termasuk formulir publik. */
-    html body input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
-    html body select {
-      box-sizing: border-box !important;
-      height: 40px !important;
-      min-height: 40px !important;
-      max-height: 40px !important;
-      padding-top: 0 !important;
-      padding-bottom: 0 !important;
-      line-height: 1.2 !important;
-    }
-
-    /* Textarea tetap dapat diubah ukurannya, tetapi tinggi awalnya 40px. */
-    html body textarea {
-      box-sizing: border-box !important;
-      height: 40px !important;
-      min-height: 40px !important;
-      max-height: none !important;
-      padding-top: 8px !important;
-      padding-bottom: 8px !important;
-      line-height: 1.2 !important;
-      resize: vertical;
-    }
-
-    /* Navigasi desktop: tombol 40px + padding vertikal 2px = kontainer minimum 44px. */
-    html body #desktop-staff-navigation {
-      box-sizing: border-box !important;
-      min-height: 44px !important;
-      height: auto !important;
-      padding: 2px !important;
-      align-items: center !important;
-    }
-    html body #desktop-staff-navigation .staff-nav-btn {
-      box-sizing: border-box !important;
-      height: 40px !important;
-      min-height: 40px !important;
-      max-height: 40px !important;
-      padding-top: 0 !important;
-      padding-bottom: 0 !important;
-    }
-
-    /* Navigasi mobile staf dan publik: kontainer minimum 44px, padding 2px. */
-    html body .mobile-glass-nav {
-      box-sizing: border-box !important;
-      min-height: 44px !important;
-      height: auto !important;
-      padding: 2px !important;
-      align-items: center !important;
-    }
-    html body .mobile-glass-nav .m-staff-btn,
-    html body .mobile-glass-nav .m-pub-btn {
-      box-sizing: border-box !important;
-      height: 40px !important;
-      min-height: 40px !important;
-      max-height: 40px !important;
-      padding-top: 0 !important;
-      padding-bottom: 0 !important;
-    }
-
-    /* Formulir publik dua tombol bawah: tetap dua kolom, tetapi tinggi tombol 40px. */
-    html body #mobile-public-bottom-nav .m-pub-btn {
-      height: 40px !important;
-      min-height: 40px !important;
-      max-height: 40px !important;
-      padding-top: 0 !important;
-      padding-bottom: 0 !important;
-      gap: 2px !important;
-    }
-
-    /* Kontrol rekap yang sebelumnya 48px ikut standar 40px. */
-    html body #staff-view-recap input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
-    html body #staff-view-recap select,
-    html body #staff-view-recap textarea {
-      height: 40px !important;
-      min-height: 40px !important;
-      max-height: none !important;
-      padding-top: 0 !important;
-      padding-bottom: 0 !important;
-    }
-
-    /* Login dan kontrol profil ikut standar yang sama. */
-    html body #login-modal input,
-    html body .profile-page-card input,
-    html body .card-soft input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
-    html body .card-soft select,
-    html body .card-soft textarea {
-      height: 40px !important;
-      min-height: 40px !important;
-      max-height: none !important;
-    }
-
-    @media print {
-      html body button:not(.dashboard-calendar-day) {
-        height: auto !important;
-        min-height: 0 !important;
-        max-height: none !important;
-      }
-    }
-  </style>
-
-  <style id="revision-5-1-9-navigation-padding-and-limit">
-    /* Revisi 5.1.9: padding seluruh kontainer navigasi menjadi 4px. */
-    html body #desktop-staff-navigation,
-    html body #mobile-public-bottom-nav,
-    html body #mobile-staff-bottom-nav {
-      box-sizing: border-box !important;
-      padding: 4px !important;
-    }
-
-    /* Tombol navigasi tetap 40px; kontainer menjadi minimum 48px. */
-    html body #desktop-staff-navigation,
-    html body #mobile-public-bottom-nav,
-    html body #mobile-staff-bottom-nav {
-      min-height: 48px !important;
-      height: auto !important;
-    }
-
-    /* Navigasi staf/admin mobile dibatasi maksimal lima slot sejajar.
-       Menu tambahan tetap berada di dalam menu Lainnya. */
+<style id="revision-5-1-10-mobile-nav-cap-and-padding">
+  /* Nav desktop dan seluruh nav mobile: padding 4px. */
+  html body #desktop-staff-navigation,
+  html body .mobile-glass-nav {
+    box-sizing: border-box !important;
+    padding: 4px !important;
+  }
+  html body #desktop-staff-navigation { min-height: 48px !important; }
+  html body .mobile-glass-nav:not(#mobile-public-bottom-nav) { min-height: 48px !important; }
+  /* Baris staf/admin selalu 4 menu utama + Lainnya (maksimal 5). */
+  @media (max-width: 767px) {
     html body #mobile-staff-nav-grid {
       display: grid !important;
       grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
-      width: 100% !important;
-      max-width: 560px !important;
-      min-width: 0 !important;
+      gap: 4px !important;
     }
-    html body #mobile-staff-nav-grid > .m-staff-btn {
-      min-width: 0 !important;
-      max-width: 100% !important;
-    }
-
-    /* Navigasi publik tetap dua menu, tidak melebihi batas lima menu. */
-    html body #mobile-public-bottom-nav > .grid {
-      display: grid !important;
-      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-      width: 100% !important;
-    }
-  </style>
+    html body #m-nav-archive-bottom { display: none !important; }
+  }
+</style>
 </head>
 <body class="min-h-screen flex flex-col">
   <div id="app-toast" aria-live="polite" role="status"><div id="app-toast-card"><div id="app-toast-title" class="font-bold text-sm mb-1">Informasi</div><div id="app-toast-message" class="text-sm text-stone-600"></div></div></div>
@@ -1922,9 +1773,11 @@ document.getElementById("print-kop-address").textContent = appSettings.kopAddres
       document.getElementById("m-nav-settings").classList.toggle("hidden", !isAdmin);
       document.getElementById("admin-extra-summary").classList.toggle("hidden", !isAdmin);
 
-      document.getElementById("m-nav-more").classList.toggle("hidden", !isAdmin);
-      document.getElementById("m-nav-archive-bottom").classList.toggle("hidden", isAdmin);
-      document.getElementById("mobile-staff-nav-grid").className = isAdmin ? "mobile-nav-items admin-nav grid grid-cols-5 gap-1 max-w-xl mx-auto" : "mobile-nav-items grid grid-cols-5 gap-1 max-w-xl mx-auto";
+      // Navigasi mobile dibatasi 5 tombol: 4 menu utama + Lainnya.
+      // Arsip selalu berada di dalam Lainnya agar tidak muncul ganda.
+      document.getElementById("m-nav-more").classList.remove("hidden");
+      document.getElementById("m-nav-archive-bottom").classList.add("hidden");
+      document.getElementById("mobile-staff-nav-grid").className = "mobile-nav-items grid grid-cols-5 gap-1 max-w-xl mx-auto";
 
       document.getElementById("profile-username-label").textContent = "@" + (currentStaff.username || "");
       document.getElementById("own-profile-name").value = currentStaff.nama || "";
@@ -2137,8 +1990,10 @@ if (currentStaff && currentStaff.role === "Admin") populateSettingsForm();
       const activeBtn = document.getElementById("nav-" + tabName);
       if (activeBtn && !activeBtn.classList.contains("hidden")) activeBtn.classList.add("ui-primary-active");
       ["dashboard","scanner","recap","agendas"].forEach(t => applyMobileNavState(document.getElementById("m-nav-"+t), t === tabName, t));
-      applyMobileNavState(document.getElementById("m-nav-more"), tabName === "users" || tabName === "settings" || (tabName === "archive" && currentStaff?.role === "Admin"), "more");
-      applyMobileNavState(document.getElementById("m-nav-archive-bottom"), tabName === "archive", "archive");
+      // Menu Lainnya menjadi satu-satunya akses Arsip/Kelola Akun/Pengaturan.
+      // Tombol Arsip langsung di baris utama selalu disembunyikan.
+      document.getElementById("m-nav-archive-bottom")?.classList.add("hidden");
+      applyMobileNavState(document.getElementById("m-nav-more"), tabName === "users" || tabName === "settings" || tabName === "archive", "more");
       if (tabName === "dashboard") { renderDashboardGreeting(); renderDashboardCalendar(); }
       else if (tabName === "agendas") renderAdminAgendasList();
       else if (tabName === "archive") loadArchivedAgendas();
