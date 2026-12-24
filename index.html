@@ -1,9 +1,10 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
+<!DOCTYPE html><html lang="id"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sistem Registrasi & Kehadiran Kegiatan</title>
+  <title>Sistem Registrasi &amp; Kehadiran Kegiatan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Mulish:wght@600;700;800&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
   <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js" defer></script>
@@ -77,7 +78,106 @@
     }
   </style>
 
-  <style id="mum-modern-ui">
+  <style id="mum-modern-ui" data-stitch-css-vh="44947cab9a42da62===
+    :root{color-scheme:light;--ui-bg:#f8fafc;--ui-surface:rgba(255,255,255,.88);--ui-solid:#fff;--ui-text:#0f172a;--ui-muted:#64748b;--ui-border:rgba(148,163,184,.25);--ui-primary:#1e3a8a;--ui-accent:#0ea5e9;--ui-success:#10b981;--ui-warning:#f59e0b;--ui-danger:#ef4444;--ui-shadow:0 12px 32px rgba(15,23,42,.055);--ui-space-1:4px;--ui-space-2:8px;--ui-space-3:12px;--ui-space-4:16px;--ui-space-6:24px;--ui-space-8:32px}
+    html[data-theme=&#34;dark&#34;]{color-scheme:dark;--ui-bg:#0b1220;--ui-surface:rgba(20,32,52,.88);--ui-solid:#142033;--ui-text:#e5edf8;--ui-muted:#9aabc2;--ui-border:rgba(148,163,184,.18);--ui-primary:#7da6ff;--ui-accent:#38bdf8;--ui-shadow:0 14px 36px rgba(0,0,0,.22)}
+    @media(prefers-color-scheme:dark){html[data-theme=&#34;system&#34;]{color-scheme:dark;--ui-bg:#0b1220;--ui-surface:rgba(20,32,52,.88);--ui-solid:#142033;--ui-text:#e5edf8;--ui-muted:#9aabc2;--ui-border:rgba(148,163,184,.18);--ui-primary:#7da6ff;--ui-accent:#38bdf8;--ui-shadow:0 14px 36px rgba(0,0,0,.22)}}
+    html[data-theme=&#34;system&#34;]{color-scheme:light}
+    @media(prefers-color-scheme:dark){html[data-theme=&#34;system&#34;]{color-scheme:dark}}
+    body{background:var(--ui-bg)!important;color:var(--ui-text)!important;transition:background .2s ease,color .2s ease}
+    header{background:var(--ui-surface)!important;border-color:var(--ui-border)!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+    #nav-app-title,.text-stone-800,.text-gray-800{color:var(--ui-text)!important}
+    .text-stone-700,.text-stone-600,.text-gray-700,.text-gray-600{color:var(--ui-muted)!important}
+    .text-stone-500,.text-stone-400,.text-gray-500,.text-gray-400{color:var(--ui-muted)!important}
+    .card-soft{background:var(--ui-surface)!important;border:1px solid var(--ui-border)!important;box-shadow:var(--ui-shadow)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+    input,select,textarea{background-color:var(--ui-solid)!important;color:var(--ui-text)!important;border-color:var(--ui-border)!important}
+    input::placeholder,textarea::placeholder{color:var(--ui-muted)!important;opacity:.8}
+    button{border-radius:999px!important;transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+    button:disabled{cursor:not-allowed;opacity:.58}
+    .ui-primary-active{background:#1e3a8a!important;color:#fff!important;border-color:#1e3a8a!important;box-shadow:0 3px 10px rgba(30,58,138,.16)!important}
+    html[data-theme=&#34;dark&#34;] .ui-primary-active{background:#3158a8!important;border-color:#3158a8!important}
+    .ui-page-title{font-size:clamp(1.15rem,2vw,1.45rem);font-weight:750;letter-spacing:-.025em;color:var(--ui-text)}
+    .ui-greeting{font-family:Georgia,&#39;Times New Roman&#39;,serif;font-size:clamp(1.45rem,3vw,2rem);font-weight:600;letter-spacing:-.025em;line-height:1.2;color:var(--ui-text)}
+    .dashboard-stat{min-height:112px;display:flex;flex-direction:column;justify-content:space-between}
+    .dashboard-stat .stat-value{font-size:clamp(1.55rem,3vw,2rem);line-height:1.1;font-weight:750;letter-spacing:-.04em;color:var(--ui-text);font-variant-numeric:tabular-nums}
+    .dashboard-calendar-day{min-width:44px;min-height:44px;border-radius:999px!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;color:var(--ui-text);background:transparent}
+    .dashboard-calendar-day.is-selected{background:rgba(30,58,138,.12)!important;box-shadow:inset 0 0 0 1px rgba(30,58,138,.25)}
+    .dashboard-calendar-day.is-today{font-weight:800}
+    .calendar-dot{width:4px;height:4px;border-radius:50%;display:block;background:#0ea5e9}
+    .calendar-dot.done{background:#10b981}.calendar-dot.live{background:#f59e0b}.calendar-dot.upcoming{background:#0ea5e9}
+    .desktop-more-menu,.mobile-more-menu{background:var(--ui-solid)!important;border:1px solid var(--ui-border)!important;box-shadow:var(--ui-shadow)!important;border-radius:16px!important}
+    .mobile-glass-nav{padding:6px!important;border-radius:20px!important}
+    .mobile-glass-nav button{min-height:42px}
+    .mobile-glass-nav .m-active-dot{display:none!important}
+    button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(14,165,233,.28);outline-offset:2px}
+    .bg-white{background-color:var(--ui-solid)!important}
+    .border-stone-100,.border-stone-200,.border-stone-300,.border-gray-100,.border-gray-200,.border-gray-300{border-color:var(--ui-border)!important}
+    .bg-stone-50,.bg-stone-100,.bg-stone-200\/80{background-color:color-mix(in srgb,var(--ui-solid) 88%,var(--ui-bg))!important}
+    .bg-teal-700,.bg-teal-600,.bg-indigo-700,.bg-indigo-600,.bg-blue-700{background-color:#1e3a8a!important}
+    .hover\:bg-teal-800:hover,.hover\:bg-teal-700:hover,.hover\:bg-indigo-800:hover,.hover\:bg-blue-800:hover{background-color:#172f70!important}
+    .text-teal-800,.text-teal-700,.text-teal-600,.text-indigo-700{color:var(--ui-primary)!important}
+    .bg-teal-50,.bg-indigo-50{background:rgba(14,165,233,.09)!important}
+    .mobile-glass-nav{position:fixed!important;left:12px!important;right:12px!important;bottom:max(12px,env(safe-area-inset-bottom))!important;width:auto!important;max-width:560px!important;margin-inline:auto!important;border:1px solid rgba(148,163,184,.28)!important;border-radius:22px!important;background:var(--ui-surface)!important;box-shadow:0 14px 40px rgba(15,23,42,.16)!important;backdrop-filter:blur(22px) saturate(150%)!important;-webkit-backdrop-filter:blur(22px) saturate(150%)!important;padding:8px!important}
+    .mobile-glass-nav button{min-height:48px}
+    main{padding-bottom:calc(104px + env(safe-area-inset-bottom))!important}
+    #mobile-profile-menu{background:var(--ui-solid)!important;border-color:var(--ui-border)!important;box-shadow:var(--ui-shadow)!important;border-radius:18px!important}
+    .theme-switch{color:var(--ui-muted);background:var(--ui-surface);border:1px solid var(--ui-border);box-shadow:0 2px 8px rgba(15,23,42,.05);min-height:38px;flex-shrink:0}
+    .theme-switch:hover{border-color:rgba(14,165,233,.48);color:var(--ui-primary)}
+    .theme-switch-track{width:34px;height:19px;border-radius:999px;background:#cbd5e1;padding:2px;display:inline-flex;align-items:center;transition:background .2s ease}
+    .theme-switch-thumb{width:15px;height:15px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(15,23,42,.25);transform:translateX(0);transition:transform .2s ease}
+    html[data-theme=&#34;dark&#34;] .theme-switch-track{background:#2563eb}
+    html[data-theme=&#34;dark&#34;] .theme-switch-thumb{transform:translateX(15px)}
+    .theme-switch-label{font-size:11px;font-weight:600;white-space:nowrap}
+    @media(max-width:420px){.theme-switch{gap:5px;padding:7px}.theme-switch-label{display:none}.theme-switch-track{width:31px}.theme-switch-thumb{width:13px;height:13px}html[data-theme=&#34;dark&#34;] .theme-switch-thumb{transform:translateX(14px)}}
+    #staff-zone.profile-page-active &gt; div.hidden.md\:flex{display:none!important}
+    .profile-page-active #staff-view-dashboard,.profile-page-active #staff-dashboard-summary,.profile-page-active #staff-view-scanner,.profile-page-active #staff-view-recap,.profile-page-active #staff-view-agendas,.profile-page-active #staff-view-archive,.profile-page-active #staff-view-users,.profile-page-active #staff-view-settings,.profile-page-active .staff-nav-btn{display:none!important}
+    .profile-page-card{min-height:min(68vh,620px);max-width:880px;margin:clamp(18px,5vh,52px) auto 30px;padding:clamp(18px,4vw,32px)!important}
+    .profile-back-btn{background:rgba(14,165,233,.10);color:var(--ui-primary);border:1px solid rgba(14,165,233,.18)}
+    .profile-back-btn:hover{background:rgba(14,165,233,.18)}
+    .profile-page-card form{margin-top:28px}
+    .profile-page-card input{min-height:44px}
+    @media(max-width:767px){.mobile-glass-nav{padding:6px!important}.mobile-glass-nav button{min-height:40px!important}header .max-w-5xl{padding-top:10px!important;padding-bottom:10px!important}#nav-app-title{font-size:14px!important}.mobile-glass-nav{max-width:calc(100% - 24px)}.profile-page-card{min-height:60vh;margin-top:12px}}
+    .mobile-glass-nav{padding:6px!important;border-radius:20px!important}
+    .mobile-glass-nav button{min-height:42px!important}
+    .mobile-glass-nav .m-active-dot{display:none!important}
+    .card-soft input,.card-soft select,.card-soft textarea{min-height:44px;border-radius:14px}
+    .profile-page-card{border-radius:24px!important}
+    html[data-theme=&#34;dark&#34;] .dashboard-calendar-day.is-selected{background:rgba(125,166,255,.18)!important;box-shadow:inset 0 0 0 1px rgba(125,166,255,.35)}
+    @media print{html,body{background:#fff!important;color:#000!important}html[data-theme=&#34;dark&#34;],html[data-theme=&#34;system&#34;]{color-scheme:light;--ui-bg:#fff;--ui-surface:#fff;--ui-solid:#fff;--ui-text:#000;--ui-muted:#333;--ui-border:#ddd}body *{color:inherit} .preview-paper{background:#fff!important}}
+
+    /* Revisi 5.1.1: restrained glass layered + navigation and dashboard refinement */
+    #desktop-staff-navigation{background:rgba(255,255,255,.76)!important;border-color:rgba(148,163,184,.25)!important;box-shadow:0 8px 26px rgba(15,23,42,.06)!important;backdrop-filter:blur(18px) saturate(145%);-webkit-backdrop-filter:blur(18px) saturate(145%)}
+    html[data-theme=&#34;dark&#34;] #desktop-staff-navigation{background:rgba(20,32,52,.82)!important;border-color:var(--ui-border)!important}
+    .staff-nav-btn{border-radius:999px!important;color:var(--ui-muted);white-space:nowrap}
+    .staff-nav-btn.ui-primary-active{background:#1e3a8a!important;color:#fff!important}
+    html[data-theme=&#34;dark&#34;] .staff-nav-btn.ui-primary-active{background:#3158a8!important;color:#fff!important}
+    .dashboard-stat{position:relative;min-height:148px;overflow:hidden;justify-content:flex-end;padding:18px!important}
+    .dashboard-icon{display:none!important}
+    .dashboard-value-wrap{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}
+    .dashboard-stat .stat-value{font-size:clamp(3.1rem,6vw,4rem)!important;line-height:1!important;font-weight:400!important;letter-spacing:-.04em!important;margin:0!important}
+    .dashboard-stat .stat-main{font-size:inherit;font-weight:400}
+    .dashboard-stat .stat-tail{font-size:clamp(1rem,2vw,1.25rem);font-weight:650;letter-spacing:-.02em;color:var(--ui-muted)}
+    .dashboard-label{align-self:flex-end;text-align:right;font-size:11px;font-weight:650;color:var(--ui-muted);line-height:1.3;max-width:90%}
+    .dashboard-stat .stat-success{color:#10b981!important}.dashboard-stat .stat-warning{color:#f59e0b!important}
+    input:not([type=checkbox]):not([type=radio]):not([type=file]),select{border-radius:999px!important;min-height:44px}
+    textarea{border-radius:16px!important;min-height:88px}
+    .mobile-glass-nav{background:rgba(30,58,138,.94)!important;border:1px solid rgba(255,255,255,.18)!important;border-radius:999px!important;box-shadow:0 12px 34px rgba(30,58,138,.30)!important;backdrop-filter:blur(22px) saturate(150%)!important;-webkit-backdrop-filter:blur(22px) saturate(150%)!important;padding:6px!important;min-height:58px;align-items:center}
+    html[data-theme=&#34;dark&#34;] .mobile-glass-nav{background:rgba(23,47,112,.96)!important;border-color:rgba(255,255,255,.16)!important}
+    .mobile-nav-items{display:flex!important;align-items:center;justify-content:space-around;width:100%;gap:4px!important}
+    .mobile-glass-nav .m-staff-btn,.mobile-glass-nav .m-pub-btn{height:44px;min-height:44px!important;width:44px;min-width:44px;flex:0 0 44px;border-radius:999px!important;color:#fff!important;background:transparent!important;padding:0 10px!important;gap:8px!important;overflow:hidden;white-space:nowrap;transition:width .24s ease,flex-basis .24s ease,background-color .24s ease,color .24s ease,transform .24s ease}
+    .mobile-glass-nav .m-staff-btn svg,.mobile-glass-nav .m-pub-btn svg{width:20px!important;height:20px!important;flex:0 0 20px;stroke:currentColor}
+    .mobile-glass-nav .m-staff-btn span:not(.m-active-dot),.mobile-glass-nav .m-pub-btn span:not(.m-active-dot){display:none;font-size:11px;font-weight:700}
+    .mobile-glass-nav .m-staff-btn.is-active,.mobile-glass-nav .m-pub-btn.is-active{width:auto;min-width:44px;flex:0 0 auto;background:#fff!important;color:#1e3a8a!important;box-shadow:0 3px 12px rgba(15,23,42,.15)!important;padding:0 14px!important}
+    .mobile-glass-nav .m-staff-btn.is-active span:not(.m-active-dot),.mobile-glass-nav .m-pub-btn.is-active span:not(.m-active-dot){display:inline}
+    .mobile-glass-nav .m-active-dot{display:none!important}
+    #mobile-staff-bottom-nav{max-width:560px;margin-inline:auto}
+    #mobile-public-bottom-nav .grid{display:flex;justify-content:center;gap:8px;max-width:none;width:100%}
+    #mobile-public-bottom-nav .m-pub-btn{width:44px;flex:0 0 44px}
+    #mobile-public-bottom-nav .m-pub-btn.is-active{width:auto;flex:0 0 auto}
+    @media(prefers-reduced-motion:reduce){.mobile-glass-nav .m-staff-btn,.mobile-glass-nav .m-pub-btn{transition:none!important}}
+    @media(max-width:767px){.dashboard-stat{min-height:112px;padding:14px!important}.dashboard-icon{display:none!important}.dashboard-stat .stat-value{font-size:clamp(3.1rem,6vw,4rem)!important}.dashboard-label{font-size:10px}.mobile-glass-nav{left:16px!important;right:16px!important;bottom:max(14px,env(safe-area-inset-bottom))!important;width:auto!important;max-width:560px!important;margin-inline:auto!important}main{padding-bottom:calc(104px + env(safe-area-inset-bottom))!important}}
+    @media print{.mobile-glass-nav,#desktop-staff-navigation{display:none!important}.dashboard-stat{background:#fff!important;box-shadow:none!important}}
+  ">
     :root{color-scheme:light;--ui-bg:#f8fafc;--ui-surface:rgba(255,255,255,.88);--ui-solid:#fff;--ui-text:#0f172a;--ui-muted:#64748b;--ui-border:rgba(148,163,184,.25);--ui-primary:#1e3a8a;--ui-accent:#0ea5e9;--ui-success:#10b981;--ui-warning:#f59e0b;--ui-danger:#ef4444;--ui-shadow:0 12px 32px rgba(15,23,42,.055);--ui-space-1:4px;--ui-space-2:8px;--ui-space-3:12px;--ui-space-4:16px;--ui-space-6:24px;--ui-space-8:32px}
     html[data-theme="dark"]{color-scheme:dark;--ui-bg:#0b1220;--ui-surface:rgba(20,32,52,.88);--ui-solid:#142033;--ui-text:#e5edf8;--ui-muted:#9aabc2;--ui-border:rgba(148,163,184,.18);--ui-primary:#7da6ff;--ui-accent:#38bdf8;--ui-shadow:0 14px 36px rgba(0,0,0,.22)}
     @media(prefers-color-scheme:dark){html[data-theme="system"]{color-scheme:dark;--ui-bg:#0b1220;--ui-surface:rgba(20,32,52,.88);--ui-solid:#142033;--ui-text:#e5edf8;--ui-muted:#9aabc2;--ui-border:rgba(148,163,184,.18);--ui-primary:#7da6ff;--ui-accent:#38bdf8;--ui-shadow:0 14px 36px rgba(0,0,0,.22)}}
@@ -130,12 +230,12 @@
     @media(max-width:420px){.theme-switch{gap:5px;padding:7px}.theme-switch-label{display:none}.theme-switch-track{width:31px}.theme-switch-thumb{width:13px;height:13px}html[data-theme="dark"] .theme-switch-thumb{transform:translateX(14px)}}
     #staff-zone.profile-page-active > div.hidden.md\:flex{display:none!important}
     .profile-page-active #staff-view-dashboard,.profile-page-active #staff-dashboard-summary,.profile-page-active #staff-view-scanner,.profile-page-active #staff-view-recap,.profile-page-active #staff-view-agendas,.profile-page-active #staff-view-archive,.profile-page-active #staff-view-users,.profile-page-active #staff-view-settings,.profile-page-active .staff-nav-btn{display:none!important}
-    .profile-page-card{min-height:min(68vh,620px);max-width:880px;margin:clamp(18px,5vh,52px) auto 30px;padding:clamp(18px,4vw,32px)!important}
+    .profile-page-card{min-height:min(696px,620px);max-width:880px;margin:clamp(18px,51px,52px) auto 30px;padding:clamp(18px,4vw,32px)!important}
     .profile-back-btn{background:rgba(14,165,233,.10);color:var(--ui-primary);border:1px solid rgba(14,165,233,.18)}
     .profile-back-btn:hover{background:rgba(14,165,233,.18)}
     .profile-page-card form{margin-top:28px}
     .profile-page-card input{min-height:44px}
-    @media(max-width:767px){.mobile-glass-nav{padding:6px!important}.mobile-glass-nav button{min-height:40px!important}header .max-w-5xl{padding-top:10px!important;padding-bottom:10px!important}#nav-app-title{font-size:14px!important}.mobile-glass-nav{max-width:calc(100% - 24px)}.profile-page-card{min-height:60vh;margin-top:12px}}
+    @media(max-width:767px){.mobile-glass-nav{padding:6px!important}.mobile-glass-nav button{min-height:40px!important}header .max-w-5xl{padding-top:10px!important;padding-bottom:10px!important}#nav-app-title{font-size:14px!important}.mobile-glass-nav{max-width:calc(100% - 24px)}.profile-page-card{min-height:614px;margin-top:12px}}
     .mobile-glass-nav{padding:6px!important;border-radius:20px!important}
     .mobile-glass-nav button{min-height:42px!important}
     .mobile-glass-nav .m-active-dot{display:none!important}
@@ -180,8 +280,7 @@
 
 
   <style id="revision-5-1-2-uiux-final">
-    @import url('https://fonts.googleapis.com/css2?family=Arvo:wght@400;700&family=Caveat:wght@400;600&display=swap');
-    .ui-greeting{font-family:'Arvo',Georgia,serif!important;font-weight:400!important;font-size:clamp(1.45rem,3vw,2rem)!important;line-height:1.2!important;letter-spacing:0!important}
+    .ui-greeting{font-family:'Mulish',sans-serif!important;font-weight:700!important;font-size:clamp(1.45rem,3vw,1.85rem)!important;line-height:1.2!important;letter-spacing:-0.02em!important}
     .ui-greeting .greeting-name{font-family:'Caveat','Brush Script MT',cursive!important;color:#D97757!important;font-size:inherit!important;font-weight:inherit!important}
     .dashboard-stat{min-height:148px!important;position:relative!important;justify-content:flex-end!important;padding:18px!important}
     .dashboard-stat .stat-value{font-weight:600!important}
@@ -203,8 +302,8 @@
   </style>
 
   <style id="public-agenda-dropdown-style">
-    #public-agenda-select{background:#1E3A8A!important;color:#fff!important;border-color:#1E3A8A!important}
-    #public-agenda-select option{background:#1E3A8A!important;color:#fff!important}
+    #public-agenda-select{background-color:var(--ui-solid)!important;color:var(--ui-text)!important;border:1px solid var(--ui-border)!important;border-radius:12px!important}
+    #public-agenda-select option{background-color:var(--ui-solid)!important;color:var(--ui-text)!important}
   </style>
 
   <style id="revision-5-1-3-layout-accessibility-fixes">
@@ -403,25 +502,315 @@
     }
   }
 </style>
+
+<style id="redesign-ui-ux-2026">
+  /* === DESIGN.md Unified Tokens (Light & Dark) === */
+  :root {
+    --ui-bg: #F4F5FA !important;
+    --ui-surface: #FFFFFF !important;
+    --ui-solid: #FFFFFF !important;
+    --ui-surface-low: #F4F3FA !important;
+    --ui-surface-container: #EEEDF4 !important;
+    --ui-text: #1A1B21 !important;
+    --ui-muted: #444651 !important;
+    --ui-border: #C5C5D3 !important;
+    --ui-primary: #00236F !important;
+    --ui-primary-hover: #1E3A8A !important;
+    --ui-success: #15803D !important;
+    --ui-warning: #B45309 !important;
+    --ui-danger: #BA1A1A !important;
+    --ui-shadow: 0 2px 10px rgba(0, 35, 111, 0.05) !important;
+  }
+  html[data-theme="dark"] {
+    --ui-bg: #121318 !important;
+    --ui-surface: #1A1B21 !important;
+    --ui-solid: #1E1F25 !important;
+    --ui-surface-low: #1A1B21 !important;
+    --ui-surface-container: #292A2F !important;
+    --ui-text: #E3E1E9 !important;
+    --ui-muted: #C5C5D3 !important;
+    --ui-border: #444651 !important;
+    --ui-primary: #B6C4FF !important;
+    --ui-primary-hover: #8FA7FE !important;
+    --ui-shadow: 0 6px 20px rgba(0, 0, 0, 0.28) !important;
+  }
+  @media (prefers-color-scheme: dark) {
+    html[data-theme="system"] {
+      --ui-bg: #121318 !important;
+      --ui-surface: #1A1B21 !important;
+      --ui-solid: #1E1F25 !important;
+      --ui-surface-low: #1A1B21 !important;
+      --ui-surface-container: #292A2F !important;
+      --ui-text: #E3E1E9 !important;
+      --ui-muted: #C5C5D3 !important;
+      --ui-border: #444651 !important;
+      --ui-primary: #B6C4FF !important;
+      --ui-primary-hover: #8FA7FE !important;
+      --ui-shadow: 0 6px 20px rgba(0, 0, 0, 0.28) !important;
+    }
+  }
+
+  /* === Typography (Mulish + Instrument Sans + Spline Sans Mono) === */
+  body {
+    font-family: 'Instrument Sans', system-ui, -apple-system, sans-serif !important;
+    background: var(--ui-bg) !important;
+    color: var(--ui-text) !important;
+  }
+  h1, h2, h3, h4, #nav-app-title, #agenda-title, .ui-greeting, .ui-page-title {
+    font-family: 'Mulish', 'Instrument Sans', system-ui, sans-serif !important;
+  }
+  .ui-greeting {
+    font-weight: 700 !important;
+    letter-spacing: -0.02em !important;
+    color: var(--ui-text) !important;
+  }
+  .ui-greeting .greeting-name {
+    font-family: 'Mulish', sans-serif !important;
+    font-size: inherit !important;
+    font-weight: 800 !important;
+    color: var(--ui-primary) !important;
+    vertical-align: baseline !important;
+  }
+  .font-mono, #agenda-id-chip, #profile-username-label {
+    font-family: 'Spline Sans Mono', monospace !important;
+  }
+
+  /* === Shapes & Cards (DESIGN.md: 20px cards, 12px inputs, 9999px buttons/pills) === */
+  .card-soft,
+  #login-modal > div,
+  #scan-confirm-modal > div,
+  #app-toast-card {
+    background: var(--ui-surface) !important;
+    border: 1px solid color-mix(in srgb, var(--ui-border) 65%, transparent) !important;
+    border-radius: 20px !important;
+    box-shadow: var(--ui-shadow) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  input:not([type=checkbox]):not([type=radio]):not([type=file]),
+  select,
+  textarea {
+    border-radius: 12px !important;
+    background-color: var(--ui-solid) !important;
+    color: var(--ui-text) !important;
+    border: 1px solid var(--ui-border) !important;
+    min-height: 44px !important;
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+    transition: border-color 150ms ease-out, box-shadow 150ms ease-out !important;
+  }
+  textarea {
+    min-height: 88px !important;
+    padding-top: 10px !important;
+    padding-bottom: 10px !important;
+  }
+  select {
+    padding-right: 40px !important;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--ui-primary) !important;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ui-primary) 18%, transparent) !important;
+    outline: none !important;
+  }
+
+  /* === Header === */
+  header {
+    background: var(--ui-surface) !important;
+    border-bottom: 1px solid color-mix(in srgb, var(--ui-border) 65%, transparent) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  #auth-nav-area button {
+    border: 1px solid var(--ui-border) !important;
+    background: var(--ui-solid) !important;
+    color: var(--ui-text) !important;
+    padding: 8px 16px !important;
+    border-radius: 9999px !important;
+    font-weight: 600 !important;
+  }
+  #auth-nav-area button:hover {
+    border-color: var(--ui-primary) !important;
+    color: var(--ui-primary) !important;
+  }
+
+  /* === Public Tabs & Agenda Summary === */
+  #public-zone > .hidden.md\:grid {
+    background: var(--ui-surface-container) !important;
+    border: 1px solid var(--ui-border) !important;
+    border-radius: 9999px !important;
+    padding: 4px !important;
+  }
+  #public-zone > .hidden.md\:grid > button {
+    border-radius: 9999px !important;
+    min-height: 40px !important;
+    font-weight: 600 !important;
+  }
+  #public-agenda-info-box {
+    background: var(--ui-surface-low) !important;
+    border: 1px solid color-mix(in srgb, var(--ui-border) 60%, transparent) !important;
+    border-radius: 16px !important;
+    padding: 16px !important;
+    margin-bottom: 20px !important;
+  }
+
+  /* === Primary & Secondary Buttons Across All Pages === */
+  #btn-submit-reg,
+  #btn-check-ticket,
+  .bg-teal-700,
+  .bg-indigo-700,
+  .ui-primary-active,
+  .staff-nav-btn.ui-primary-active,
+  .recap-print-button {
+    background-color: #00236F !important;
+    border-color: #00236F !important;
+    color: #FFFFFF !important;
+    border-radius: 9999px !important;
+    font-weight: 600 !important;
+  }
+  #btn-submit-reg:hover:not(:disabled),
+  #btn-check-ticket:hover:not(:disabled),
+  .bg-teal-700:hover:not(:disabled),
+  .bg-indigo-700:hover:not(:disabled),
+  .recap-print-button:hover:not(:disabled) {
+    background-color: #1E3A8A !important;
+    border-color: #1E3A8A !important;
+  }
+  button:disabled {
+    background-color: var(--ui-surface-container) !important;
+    border-color: var(--ui-border) !important;
+    color: var(--ui-muted) !important;
+    opacity: 0.72 !important;
+  }
+
+  /* === Staff Navigation (Desktop Pill & Mobile Floating Pill) === */
+  #desktop-staff-navigation {
+    background: var(--ui-surface) !important;
+    border: 1px solid color-mix(in srgb, var(--ui-border) 70%, transparent) !important;
+    border-radius: 9999px !important;
+    box-shadow: var(--ui-shadow) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    padding: 4px !important;
+    margin-top: 0 !important;
+    margin-bottom: 20px !important;
+  }
+  #desktop-staff-navigation > div:first-child {
+    display: flex !important;
+    width: 100% !important;
+    gap: 4px !important;
+  }
+  .staff-nav-btn {
+    border-radius: 9999px !important;
+    color: var(--ui-muted) !important;
+    font-weight: 600 !important;
+    flex: 1 1 0 !important;
+    min-height: 40px !important;
+    padding: 8px 12px !important;
+    justify-content: center !important;
+  }
+  .staff-nav-btn:hover:not(.ui-primary-active) {
+    color: var(--ui-text) !important;
+    background: var(--ui-surface-low) !important;
+  }
+  html[data-theme="dark"] .staff-nav-btn.ui-primary-active {
+    background: #1E3A8A !important;
+    border-color: #1E3A8A !important;
+    color: #FFFFFF !important;
+  }
+  .mobile-glass-nav {
+    background: #1E3A8A !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    border-radius: 9999px !important;
+    box-shadow: 0 10px 30px rgba(0, 35, 111, 0.25) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  /* === Staff Dashboard Stats & Calendar (Clean Mulish + tabular-nums, no Caveat) === */
+  .dashboard-stat {
+    background: var(--ui-surface) !important;
+    border: 1px solid color-mix(in srgb, var(--ui-border) 65%, transparent) !important;
+    border-radius: 20px !important;
+    padding: 20px !important;
+    min-height: 128px !important;
+    justify-content: space-between !important;
+    align-items: flex-start !important;
+  }
+  .dashboard-stat.admin-compact {
+    min-height: 76px !important;
+    padding: 14px 20px !important;
+  }
+  .dashboard-stat .dashboard-icon {
+    color: var(--ui-primary) !important;
+    opacity: 0.85 !important;
+    right: 20px !important;
+    top: 18px !important;
+  }
+  .dashboard-stat .dashboard-label {
+    position: static !important;
+    text-align: left !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    color: var(--ui-muted) !important;
+    margin-top: 6px !important;
+  }
+  .dashboard-stat .stat-value,
+  .dashboard-stat .stat-value .stat-main,
+  .dashboard-stat .stat-value .stat-tail {
+    font-family: 'Mulish', sans-serif !important;
+    font-variant-numeric: tabular-nums !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.02em !important;
+    font-size: clamp(1.75rem, 3vw, 2.25rem) !important;
+    line-height: 1.15 !important;
+  }
+  .dashboard-stat .stat-value .stat-tail {
+    font-size: 1.1rem !important;
+    font-weight: 500 !important;
+    color: var(--ui-muted) !important;
+  }
+  .dashboard-stat .stat-value.stat-success { color: #15803D !important; }
+  .dashboard-stat .stat-value.stat-warning { color: #B45309 !important; }
+  html[data-theme="dark"] .dashboard-stat .stat-value.stat-success { color: #4ADE80 !important; }
+  html[data-theme="dark"] .dashboard-stat .stat-value.stat-warning { color: #FBBF24 !important; }
+  .dashboard-calendar-day.is-selected {
+    background: color-mix(in srgb, var(--ui-primary) 14%, transparent) !important;
+    box-shadow: inset 0 0 0 1.5px var(--ui-primary) !important;
+  }
+
+  /* === Print & Recap Paper Preservation === */
+  @media print {
+    body, .card-soft, #recap-preview-sheet {
+      background: #FFFFFF !important;
+      color: #000000 !important;
+      box-shadow: none !important;
+      border: none !important;
+    }
+  }
+</style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
   <div id="app-toast" aria-live="polite" role="status"><div id="app-toast-card"><div id="app-toast-title" class="font-bold text-sm mb-1">Informasi</div><div id="app-toast-message" class="text-sm text-stone-600"></div></div></div>
 
   <!-- NAVBAR ATAS -->
   <header class="bg-white border-b border-stone-200 sticky top-0 z-30 no-print">
     <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <img id="nav-app-logo" src="" alt="Logo" class="hidden w-10 h-10 object-contain rounded-lg border border-stone-100 bg-white p-1">
-        <div>
-          <h1 id="nav-app-title" class="text-base font-bold text-stone-800">Portal Registrasi Kegiatan</h1>
-          <p id="nav-app-subtitle" class="text-xs text-stone-500">Pendaftaran & E-Ticketing Resmi</p>
+      <div class="flex items-center gap-3 min-w-0">
+        <div id="nav-app-fallback-icon" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#1E3A8A] text-white flex items-center justify-center shrink-0 shadow-sm">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path><path d="M13 5v2m0 10v2m0-8v2"></path></svg>
+        </div>
+        <img id="nav-app-logo" src alt="Logo" class="hidden w-10 h-10 object-contain rounded-xl border border-stone-100 bg-white p-1 shrink-0">
+        <div class="min-w-0">
+          <h1 id="nav-app-title" class="text-[13px] sm:text-base font-bold text-stone-800 leading-tight">Portal Registrasi Kegiatan</h1>
+          <p id="nav-app-subtitle" class="text-[11px] sm:text-xs text-stone-500 leading-tight">Pendaftaran &amp; E-Ticketing Resmi</p>
         </div>
       </div>
       <div class="flex items-center gap-2 sm:gap-3 ml-auto">
         <button type="button" id="theme-mode-switch" role="switch" aria-checked="false" aria-label="Ganti ke mode gelap" title="Ganti tema terang/gelap" onclick="toggleThemeMode()" class="theme-switch inline-flex items-center gap-2 rounded-full px-3 py-2">
-          <svg class="theme-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+          <svg class="theme-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
           <span class="theme-switch-track" aria-hidden="true"><span class="theme-switch-thumb"></span></span>
-          <svg class="theme-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></svg>
+          <svg class="theme-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"></path></svg>
           <span class="theme-switch-label">Tema</span>
         </button>
         <div id="auth-nav-area" class="flex items-center gap-2">
@@ -434,16 +823,16 @@
   </header>
 
   <!-- MAIN CONTAINER (pb-24 di mobile agar tidak tertutup bottom bar) -->
-  <main class="flex-1 max-w-5xl w-full mx-auto px-4 pt-0 pb-24 md:pb-6">
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 pt-6 pb-24 md:pb-8">
 
     <!-- ==================== ZONA PUBLIK (PESERTA) ==================== -->
     <section id="public-zone" class="max-w-3xl mx-auto no-print">
       <!-- Tab Publik untuk Desktop (md ke atas) -->
       <div class="hidden md:grid grid-cols-2 gap-2 p-1 bg-stone-200/80 rounded-xl mb-5">
-        <button type="button" id="tab-btn-register" onclick="switchPublicTab('register')" class="py-2 text-xs sm:text-sm font-medium rounded-lg bg-white text-teal-800 shadow-sm transition">
+        <button type="button" id="tab-btn-register" onclick="switchPublicTab(&#39;register&#39;)" class="py-2 text-xs sm:text-sm font-medium rounded-lg bg-white text-teal-800 shadow-sm transition">
           Formulir Pendaftaran
         </button>
-        <button type="button" id="tab-btn-check" onclick="switchPublicTab('check')" class="py-2 text-xs sm:text-sm font-medium rounded-lg text-stone-600 hover:text-stone-800 transition">
+        <button type="button" id="tab-btn-check" onclick="switchPublicTab(&#39;check&#39;)" class="py-2 text-xs sm:text-sm font-medium rounded-lg text-stone-600 hover:text-stone-800 transition">
           Cek Tiket / Unduh QR
         </button>
       </div>
@@ -453,22 +842,21 @@
         <div class="mb-4">
           <label class="block text-xs font-semibold text-stone-700 mb-1">Daftar Agenda Kegiatan <span class="text-rose-500">*</span></label>
           <select id="public-agenda-select" onchange="handlePublicAgendaDropdownChange()" class="w-full px-4 py-3 text-sm rounded-xl border border-stone-300 bg-stone-50 focus:bg-white focus:outline-none focus:border-teal-600">
-            <option value="">Memuat daftar agenda...</option>
+            <option value>Memuat daftar agenda...</option>
           </select>
         </div>
 
-        <div id="public-agenda-info-box" class="border-b border-stone-100 pb-4 mb-5">
+        <div id="public-agenda-info-box" class="mb-5">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <span id="agenda-badge" class="inline-block px-3 py-1 text-xs font-semibold rounded-full bg-teal-50 text-teal-700">Memuat...</span>
+            <span id="agenda-badge" class="inline-flex items-center px-3 py-1 text-xs font-semibold rounded-full bg-emerald-50 text-emerald-700">Memuat...</span>
             <span id="agenda-id-chip" class="text-xs font-mono text-stone-400"></span>
           </div>
-          <h2 id="agenda-title" class="text-lg sm:text-xl font-bold text-stone-800">Pilih agenda kegiatan di atas</h2>
-          <div class="mt-3 grid grid-cols-[112px_1fr] gap-x-3 gap-y-2 text-xs sm:text-sm">
-            <span class="text-stone-500">Tanggal Kegiatan</span><span id="agenda-date" class="font-medium text-stone-700">-</span>
-            <span class="text-stone-500">Waktu Mulai</span><span id="agenda-start-time" class="font-medium text-stone-700">-</span>
-            <span class="text-stone-500">Waktu Selesai</span><span id="agenda-end-time" class="font-medium text-stone-700">-</span>
-            <span class="text-stone-500">Lokasi</span><span id="agenda-location" class="font-medium text-stone-700">-</span>
-            <span class="text-stone-500">Kuota</span><span id="agenda-quota" class="font-semibold text-sky-700">-</span>
+          <h2 id="agenda-title" class="text-base sm:text-lg font-bold text-stone-800">Pilih agenda kegiatan di atas</h2>
+          <div class="mt-3 pt-3 border-t border-stone-200/70 grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-3 text-xs sm:text-sm">
+            <div class="flex flex-col gap-0.5"><span class="text-[11px] text-stone-500">Tanggal</span><span id="agenda-date" class="font-semibold text-stone-700">-</span></div>
+            <div class="flex flex-col gap-0.5"><span class="text-[11px] text-stone-500">Waktu</span><span class="font-semibold text-stone-700"><span id="agenda-start-time">-</span> – <span id="agenda-end-time">-</span></span></div>
+            <div class="flex flex-col gap-0.5 col-span-2 sm:col-span-1"><span class="text-[11px] text-stone-500">Lokasi</span><span id="agenda-location" class="font-semibold text-stone-700">-</span></div>
+            <div class="flex flex-col gap-0.5 col-span-2 sm:col-span-3"><span class="text-[11px] text-stone-500">Kuota Tersedia</span><span id="agenda-quota" class="font-semibold text-sky-700">-</span></div>
           </div>
         </div>
 
@@ -502,7 +890,7 @@
           <div id="dynamic-fields-container" class="space-y-4"></div>
 
           <button type="submit" id="btn-submit-reg" class="w-full py-3 rounded-xl bg-teal-700 hover:bg-teal-800 disabled:bg-stone-300 text-white font-medium text-sm transition shadow-sm">
-            Daftar & Terbitkan QR-Code
+            Daftar &amp; Terbitkan QR-Code
           </button>
         </form>
       </div>
@@ -550,13 +938,13 @@
       <!-- MENU NAVIGASI STAFF UNTUK DESKTOP (md ke atas) -->
       <div id="desktop-staff-navigation" class="hidden md:flex items-center justify-between gap-3 p-2.5 rounded-full border border-slate-200/70 bg-white/75 shadow-sm backdrop-blur-xl no-print">
         <div class="flex flex-wrap items-center gap-1.5">
-          <button type="button" id="nav-dashboard" onclick="switchStaffTab('dashboard')" class="staff-nav-btn px-4 py-2.5 text-xs font-semibold ui-primary-active">Beranda</button>
-          <button type="button" id="nav-scanner" onclick="switchStaffTab('scanner')" class="staff-nav-btn px-4 py-2.5 text-xs font-medium">Scan</button>
-          <button type="button" id="nav-recap" onclick="switchStaffTab('recap')" class="staff-nav-btn px-4 py-2.5 text-xs font-medium">Rekap</button>
-          <button type="button" id="nav-agendas" onclick="switchStaffTab('agendas')" class="staff-nav-btn px-4 py-2.5 text-xs font-medium">Agenda</button>
-          <button type="button" id="nav-archive" onclick="switchStaffTab('archive')" class="staff-nav-btn px-4 py-2.5 text-xs font-medium">Arsip</button>
-          <button type="button" id="nav-users" onclick="switchStaffTab('users')" class="staff-nav-btn hidden px-4 py-2.5 text-xs font-medium">Kelola Akun</button>
-          <button type="button" id="nav-settings" onclick="switchStaffTab('settings')" class="staff-nav-btn hidden px-4 py-2.5 text-xs font-medium">Pengaturan</button>
+          <button type="button" id="nav-dashboard" onclick="switchStaffTab(&#39;dashboard&#39;)" class="staff-nav-btn px-4 py-2.5 text-xs font-semibold ui-primary-active">Beranda</button>
+          <button type="button" id="nav-scanner" onclick="switchStaffTab(&#39;scanner&#39;)" class="staff-nav-btn px-4 py-2.5 text-xs font-medium">Scan</button>
+          <button type="button" id="nav-recap" onclick="switchStaffTab(&#39;recap&#39;)" class="staff-nav-btn px-4 py-2.5 text-xs font-medium">Rekap</button>
+          <button type="button" id="nav-agendas" onclick="switchStaffTab(&#39;agendas&#39;)" class="staff-nav-btn px-4 py-2.5 text-xs font-medium">Agenda</button>
+          <button type="button" id="nav-archive" onclick="switchStaffTab(&#39;archive&#39;)" class="staff-nav-btn px-4 py-2.5 text-xs font-medium">Arsip</button>
+          <button type="button" id="nav-users" onclick="switchStaffTab(&#39;users&#39;)" class="staff-nav-btn hidden px-4 py-2.5 text-xs font-medium">Kelola Akun</button>
+          <button type="button" id="nav-settings" onclick="switchStaffTab(&#39;settings&#39;)" class="staff-nav-btn hidden px-4 py-2.5 text-xs font-medium">Pengaturan</button>
         </div>
         <span id="staff-badge-info" class="hidden"></span>
       </div>
@@ -566,7 +954,7 @@
         <div class="flex items-center justify-between gap-3 mb-5">
           <div class="flex items-center gap-3">
             <button type="button" onclick="closeOwnProfilePage()" class="profile-back-btn inline-flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold" aria-label="Kembali ke halaman sebelumnya">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6M9 12h12"/></svg><span>Kembali</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6M9 12h12"></path></svg><span>Kembali</span>
             </button>
             <div><h2 class="text-base font-bold text-stone-800">Profil Akun</h2></div>
           </div>
@@ -574,7 +962,7 @@
         </div>
         <form id="own-profile-form" onsubmit="handleSaveOwnProfile(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div><label class="block text-xs text-stone-600 mb-1">Nama Pengguna</label><input id="own-profile-name" required class="w-full px-3 py-2 text-sm rounded-lg border border-stone-300"></div>
-          <div><label class="block text-xs text-stone-600 mb-1">Password Baru (kosongkan jika tidak diubah)</label><div class="relative"><input id="own-profile-password" type="password" autocomplete="new-password" placeholder="Minimal 6 karakter" class="w-full px-3 py-2 pr-11 text-sm rounded-lg border border-stone-300"><button type="button" onclick="togglePasswordVisibility('own-profile-password', this)" class="absolute inset-y-0 right-2 flex items-center text-stone-500" aria-label="Tampilkan password"></button></div></div>
+          <div><label class="block text-xs text-stone-600 mb-1">Password Baru (kosongkan jika tidak diubah)</label><div class="relative"><input id="own-profile-password" type="password" autocomplete="new-password" placeholder="Minimal 6 karakter" class="w-full px-3 py-2 pr-11 text-sm rounded-lg border border-stone-300"><button type="button" onclick="togglePasswordVisibility(&#39;own-profile-password&#39;, this)" class="absolute inset-y-0 right-2 flex items-center text-stone-500" aria-label="Tampilkan password"></button></div></div>
           <div class="flex items-end"><button id="btn-save-own-profile" type="submit" class="w-full px-4 py-2 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-sm">Simpan Profil</button></div>
         </form>
         <p id="own-profile-message" class="hidden mt-2 text-xs" role="status" aria-live="polite"></p>
@@ -588,14 +976,14 @@
       <div id="staff-dashboard-summary" class="dashboard-summary-layout no-print">
         <div class="dashboard-summary-stats">
           <div class="dashboard-summary-stat-grid">
-          <div class="card-soft dashboard-stat rounded-2xl p-4"><svg class="dashboard-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><div class="dashboard-value-wrap"><p id="dash-agenda-counts" class="stat-value"><span class="stat-main">0</span><span class="stat-tail"> / 0</span></p><p class="dashboard-label">Agenda Aktif / Selesai</p></div></div>
-          <div class="card-soft dashboard-stat rounded-2xl p-4"><svg class="dashboard-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 3h8l5 5v13H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M16 3v6h5M10 14h7"/></svg><div class="dashboard-value-wrap"><p id="dash-total-reg" class="stat-value">0</p><p class="dashboard-label">Tiket Terbit</p></div></div>
-          <div class="card-soft dashboard-stat rounded-2xl p-4"><svg class="dashboard-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m5 12 4 4L19 6"/></svg><div class="dashboard-value-wrap"><p id="dash-total-hadir" class="stat-value stat-success">0</p><p class="dashboard-label">Hadir</p></div></div>
-          <div class="card-soft dashboard-stat rounded-2xl p-4"><svg class="dashboard-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div class="dashboard-value-wrap"><p id="dash-total-belum" class="stat-value stat-warning">0</p><p class="dashboard-label">Belum Hadir</p></div></div>
+          <div class="card-soft dashboard-stat rounded-2xl p-4"><svg class="dashboard-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18"></path></svg><div class="dashboard-value-wrap"><p id="dash-agenda-counts" class="stat-value"><span class="stat-main">0</span><span class="stat-tail"> / 0</span></p><p class="dashboard-label">Agenda Aktif / Selesai</p></div></div>
+          <div class="card-soft dashboard-stat rounded-2xl p-4"><svg class="dashboard-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 3h8l5 5v13H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"></path><path d="M16 3v6h5M10 14h7"></path></svg><div class="dashboard-value-wrap"><p id="dash-total-reg" class="stat-value">0</p><p class="dashboard-label">Tiket Terbit</p></div></div>
+          <div class="card-soft dashboard-stat rounded-2xl p-4"><svg class="dashboard-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m5 12 4 4L19 6"></path></svg><div class="dashboard-value-wrap"><p id="dash-total-hadir" class="stat-value stat-success">0</p><p class="dashboard-label">Hadir</p></div></div>
+          <div class="card-soft dashboard-stat rounded-2xl p-4"><svg class="dashboard-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><div class="dashboard-value-wrap"><p id="dash-total-belum" class="stat-value stat-warning">0</p><p class="dashboard-label">Belum Hadir</p></div></div>
         </div>
           <div id="admin-extra-summary" class="hidden dashboard-summary-admin-grid">
-          <div class="card-soft dashboard-stat admin-compact rounded-2xl p-4"><svg class="dashboard-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM20 8v6m3-3h-6"/></svg><div class="dashboard-value-wrap"><strong id="dash-active-users" class="stat-value">0</strong><p class="dashboard-label">Petugas Aktif</p></div></div>
-          <div class="card-soft dashboard-stat admin-compact rounded-2xl p-4"><svg class="dashboard-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 9v4m0 4h.01M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg><div class="dashboard-value-wrap"><strong id="dash-rejected-scans" class="stat-value stat-warning">0</strong><p class="dashboard-label">Scan Gagal</p></div></div>
+          <div class="card-soft dashboard-stat admin-compact rounded-2xl p-4"><svg class="dashboard-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM20 8v6m3-3h-6"></path></svg><div class="dashboard-value-wrap"><strong id="dash-active-users" class="stat-value">0</strong><p class="dashboard-label">Petugas Aktif</p></div></div>
+          <div class="card-soft dashboard-stat admin-compact rounded-2xl p-4"><svg class="dashboard-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 9v4m0 4h.01M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"></path></svg><div class="dashboard-value-wrap"><strong id="dash-rejected-scans" class="stat-value stat-warning">0</strong><p class="dashboard-label">Scan Gagal</p></div></div>
         </div>
           </div>
           <div class="card-soft dashboard-calendar-card rounded-2xl p-4 sm:p-5">
@@ -614,7 +1002,7 @@
           <div class="mb-4">
             <label class="block text-xs font-medium text-stone-700 mb-1">Pilih Agenda Kegiatan Aktif</label>
             <select id="scanner-agenda-select" onchange="onScannerAgendaChange()" class="w-full px-4 py-3 text-sm rounded-xl border border-stone-300 bg-white">
-              <option value="">-- Pilih Agenda Kegiatan --</option>
+              <option value>-- Pilih Agenda Kegiatan --</option>
             </select>
           </div>
 
@@ -648,9 +1036,9 @@
             <div><h3 class="text-sm font-bold text-stone-800">Daftar Seluruh Peserta</h3><p class="text-xs text-stone-500">Status kehadiran diperbarui setelah proses check-in.</p></div>
             <button type="button" onclick="onScannerAgendaChange()" class="px-3 py-2 rounded-lg bg-stone-100 text-stone-700 text-xs">Muat Ulang Peserta</button>
             <div class="flex flex-wrap gap-2" role="group" aria-label="Filter status kehadiran">
-              <button type="button" onclick="setAttendanceFilter('Semua')" id="filter-attendance-all" class="px-3 py-2 rounded-lg text-xs bg-teal-700 text-white">Semua</button>
-              <button type="button" onclick="setAttendanceFilter('Hadir')" id="filter-attendance-hadir" class="px-3 py-2 rounded-lg text-xs bg-stone-100 text-stone-700">Hadir</button>
-              <button type="button" onclick="setAttendanceFilter('Belum Hadir')" id="filter-attendance-belum" class="px-3 py-2 rounded-lg text-xs bg-stone-100 text-stone-700">Belum Hadir</button>
+              <button type="button" onclick="setAttendanceFilter(&#39;Semua&#39;)" id="filter-attendance-all" class="px-3 py-2 rounded-lg text-xs bg-teal-700 text-white">Semua</button>
+              <button type="button" onclick="setAttendanceFilter(&#39;Hadir&#39;)" id="filter-attendance-hadir" class="px-3 py-2 rounded-lg text-xs bg-stone-100 text-stone-700">Hadir</button>
+              <button type="button" onclick="setAttendanceFilter(&#39;Belum Hadir&#39;)" id="filter-attendance-belum" class="px-3 py-2 rounded-lg text-xs bg-stone-100 text-stone-700">Belum Hadir</button>
             </div>
           </div>
           <div class="overflow-x-auto">
@@ -668,7 +1056,7 @@
       <div id="staff-view-recap" class="hidden space-y-4 print-only-area">
         <div class="card-soft rounded-2xl p-5 sm:p-6 no-print">
           <div class="mb-3">
-            <h2 class="text-base font-bold text-stone-800">Rekapitulasi Pendaftaran & Kehadiran</h2>
+            <h2 class="text-base font-bold text-stone-800">Rekapitulasi Pendaftaran &amp; Kehadiran</h2>
           </div>
           <div class="recap-export-controls grid grid-cols-2 lg:grid-cols-4 gap-2.5 mb-3">
             <select id="print-paper-size" onchange="updatePreviewLayoutMeta()" title="Ukuran Kertas" class="recap-export-control">
@@ -686,7 +1074,7 @@
             <div>
               <label class="block text-xs font-medium text-stone-700 mb-1">Agenda Kegiatan</label>
               <select id="recap-agenda-select" onchange="loadRecapTable()" class="w-full px-3 py-2 text-xs rounded-xl border border-stone-300 bg-white">
-                <option value="">-- Pilih Agenda --</option>
+                <option value>-- Pilih Agenda --</option>
               </select>
             </div>
             <div>
@@ -725,7 +1113,7 @@
           <div id="recap-preview-sheet" class="preview-paper portrait-mode">
             <div class="mb-5">
               <div class="flex items-center gap-4 border-b-2 border-black pb-3 mb-4">
-                <img id="print-kop-logo" src="" alt="Logo Instansi" class="hidden w-16 h-16 object-contain">
+                <img id="print-kop-logo" src alt="Logo Instansi" class="hidden w-16 h-16 object-contain">
                 <div class="flex-1 text-center">
                   <p id="print-kop-line1" class="text-sm font-bold uppercase tracking-wide"></p>
                   <p id="print-kop-line2" class="text-base font-extrabold uppercase"></p>
@@ -738,7 +1126,7 @@
               </div>
               <div class="text-xs space-y-0.5 mb-3 bg-stone-50/70 p-3 rounded-lg border border-stone-200">
                 <p><strong>Agenda Kegiatan:</strong> <span id="print-agenda-name">-</span></p>
-                <p><strong>Tanggal & Lokasi:</strong> <span id="print-agenda-meta">-</span></p>
+                <p><strong>Tanggal &amp; Lokasi:</strong> <span id="print-agenda-meta">-</span></p>
                 <p><strong>Ringkasan Kehadiran:</strong> <span id="print-agenda-stats">-</span></p>
               </div>
             </div>
@@ -764,7 +1152,7 @@
               </div>
               <div id="print-sig-2-block" class="hidden grid grid-cols-2 gap-8">
                 <div class="text-center">
-                  <p class="mb-1">&nbsp;</p>
+                  <p class="mb-1"> </p>
                   <p id="sig2-left-title" class="whitespace-pre-line font-semibold"></p>
                   <div class="h-16"></div>
                   <p id="sig2-left-name" class="font-bold underline"></p>
@@ -787,11 +1175,11 @@
       <div id="staff-view-agendas" class="hidden space-y-5 no-print">
         <div class="card-soft rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
-            <h2 class="text-base font-bold text-stone-800">Agenda Kegiatan & Link Pendaftaran</h2>
+            <h2 class="text-base font-bold text-stone-800">Agenda Kegiatan &amp; Link Pendaftaran</h2>
             <p class="text-xs text-stone-500">Bagikan link utama statis agar peserta memilih agenda dari dropdown. Agenda otomatis hilang dari pilihan pendaftaran setelah tanggal kegiatan selesai.</p>
           </div>
           <div class="flex flex-wrap gap-2">
-            <button type="button" onclick="switchStaffTab('archive')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-medium">Arsip Agenda</button>
+            <button type="button" onclick="switchStaffTab(&#39;archive&#39;)" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-medium">Arsip Agenda</button>
             <button type="button" onclick="copyMainStaticLink()" class="px-4 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs font-medium">
               Salin Link Utama Statis
             </button>
@@ -859,7 +1247,7 @@
               <div>
                 <label class="block text-xs text-stone-600 mb-1">Status Pendaftaran</label>
                 <select id="ag-status-manual" onchange="toggleAgendaCloseReason()" class="w-full px-3 py-2 text-xs rounded-xl border border-stone-300 bg-white">
-                  <option value="AUTO">Otomatis (Jadwal, Tanggal & Kuota)</option>
+                  <option value="AUTO">Otomatis (Jadwal, Tanggal &amp; Kuota)</option>
                   <option value="OPEN">Paksa Buka</option>
                   <option value="CLOSED">Paksa Tutup</option>
                 </select>
@@ -895,7 +1283,7 @@
       <!-- SUB-VIEW 4: KELOLA AKUN ADMIN & PANITIA (ADMIN ONLY) -->
       <div id="staff-view-users" class="hidden space-y-5 no-print">
         <div class="card-soft rounded-2xl p-5 sm:p-6">
-          <h2 class="text-base font-bold text-stone-800 mb-1">Kelola Akun Admin & Panitia</h2>
+          <h2 class="text-base font-bold text-stone-800 mb-1">Kelola Akun Admin &amp; Panitia</h2>
           <p class="text-xs text-stone-500 mb-4">Buat akun terpisah untuk setiap petugas panitia agar riwayat pemindaian tercatat per petugas.</p>
 
           <form id="user-form" onsubmit="handleSaveUser(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-3 bg-stone-50 p-4 rounded-xl border border-stone-200 mb-5">
@@ -908,7 +1296,7 @@
               <label class="block text-xs font-medium text-stone-600 mb-1">Password / PIN <span class="text-rose-500">*</span></label>
               <div class="relative sm:col-span-3">
                 <input type="password" id="usr-password" placeholder="Password akun" class="w-full px-3 py-2 pr-16 text-xs rounded-lg border border-stone-300 bg-white">
-                <button type="button" onclick="togglePasswordVisibility('usr-password', this)" class="absolute inset-y-0 right-2 flex items-center text-stone-500" aria-label="Tampilkan password"></button>
+                <button type="button" onclick="togglePasswordVisibility(&#39;usr-password&#39;, this)" class="absolute inset-y-0 right-2 flex items-center text-stone-500" aria-label="Tampilkan password"></button>
               </div>
             </div>
             <div class="sm:col-span-3">
@@ -962,8 +1350,8 @@
       <div id="staff-view-settings" class="hidden space-y-5 no-print">
         <form onsubmit="handleSaveSettings(event)" class="card-soft rounded-2xl p-5 sm:p-6 space-y-6">
           <div>
-            <h2 class="text-base font-bold text-stone-800">Pengaturan Identitas Aplikasi, Kop Surat & Laporan PDF</h2>
-            <p class="text-xs text-stone-500">Logo yang diunggah akan tampil di header aplikasi sekaligus di kop dokumen preview & cetak PDF.</p>
+            <h2 class="text-base font-bold text-stone-800">Pengaturan Identitas Aplikasi, Kop Surat &amp; Laporan PDF</h2>
+            <p class="text-xs text-stone-500">Logo yang diunggah akan tampil di header aplikasi sekaligus di kop dokumen preview &amp; cetak PDF.</p>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 border-t border-stone-100 pt-4">
@@ -976,9 +1364,9 @@
               <input type="text" id="set-app-subtitle" class="w-full px-3 py-2 text-xs rounded-xl border border-stone-300">
             </div>
             <div class="sm:col-span-2">
-              <label class="block text-xs font-medium text-stone-700 mb-1">Unggah Logo Aplikasi & Kop Instansi (PNG / JPG)</label>
+              <label class="block text-xs font-medium text-stone-700 mb-1">Unggah Logo Aplikasi &amp; Kop Instansi (PNG / JPG)</label>
               <div class="flex flex-wrap items-center gap-4">
-                <img id="set-logo-preview" src="" alt="Preview Logo" class="hidden w-14 h-14 object-contain rounded-xl border border-stone-200 p-1 bg-white">
+                <img id="set-logo-preview" src alt="Preview Logo" class="hidden w-14 h-14 object-contain rounded-xl border border-stone-200 p-1 bg-white">
                 <input type="file" id="set-logo-file" accept="image/png,image/jpeg" onchange="handleLogoUploadPreview(event)" class="text-xs text-stone-600">
                 <button type="button" onclick="clearAppLogo()" class="text-xs text-rose-600 hover:underline">Hapus Logo</button>
               </div>
@@ -1008,7 +1396,7 @@
           </div>
 
           <div class="space-y-2 border-t border-stone-100 pt-4">
-            <h3 class="text-xs font-bold text-stone-800 uppercase">Pilihan Kolom pada Tabel Rekapitulasi & PDF</h3>
+            <h3 class="text-xs font-bold text-stone-800 uppercase">Pilihan Kolom pada Tabel Rekapitulasi &amp; PDF</h3>
             <p class="text-xs text-stone-500">Centang kolom yang ingin ditampilkan pada preview, tabel rekapitulasi, cetak PDF, dan ekspor Excel.</p>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1 text-xs">
               <label class="flex items-center gap-2"><input type="checkbox" class="rep-col-chk" value="ticketCode"> Kode Unik</label>
@@ -1029,7 +1417,7 @@
               <h3 class="text-xs font-bold text-stone-800 uppercase">Blok Tanda Tangan Cetak PDF</h3>
               <select id="set-sig-mode" onchange="toggleSignatureSettingsFields()" class="px-3 py-2 text-xs rounded-xl border border-stone-300 bg-white">
                 <option value="1">1 Blok Penandatangan (Kanan Bawah)</option>
-                <option value="2">2 Blok Penandatangan (Kiri & Kanan)</option>
+                <option value="2">2 Blok Penandatangan (Kiri &amp; Kanan)</option>
               </select>
             </div>
 
@@ -1044,7 +1432,7 @@
               </div>
               <div>
                 <label class="block text-xs text-stone-600 mb-1">Nama Penandatangan (Kanan)</label>
-                <input type="text" id="set-sig-right-name" placeholder="Nama lengkap & gelar" class="w-full px-3 py-2 text-xs rounded-xl border border-stone-300">
+                <input type="text" id="set-sig-right-name" placeholder="Nama lengkap &amp; gelar" class="w-full px-3 py-2 text-xs rounded-xl border border-stone-300">
               </div>
               <div>
                 <label class="block text-xs text-stone-600 mb-1">NIP Pejabat Penandatangan (Kanan)</label>
@@ -1059,7 +1447,7 @@
               </div>
               <div>
                 <label class="block text-xs text-stone-600 mb-1">Nama Penandatangan (Kiri)</label>
-                <input type="text" id="set-sig-left-name" placeholder="Nama lengkap & gelar" class="w-full px-3 py-2 text-xs rounded-xl border border-stone-300 bg-white">
+                <input type="text" id="set-sig-left-name" placeholder="Nama lengkap &amp; gelar" class="w-full px-3 py-2 text-xs rounded-xl border border-stone-300 bg-white">
               </div>
               <div>
                 <label class="block text-xs text-stone-600 mb-1">NIP Pejabat Penandatangan (Kiri)</label>
@@ -1082,16 +1470,16 @@
   <!-- ==================== BOTTOM NAV MOBILE (PUBLIK & STAFF) ==================== -->
   <nav id="mobile-public-bottom-nav" class="mobile-glass-nav md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur border-t border-stone-200 px-2 py-2 shadow-[0_-4px_16px_rgba(15,23,42,0.06)] no-print">
     <div class="grid grid-cols-2 gap-2 max-w-md mx-auto">
-      <button type="button" id="m-tab-register" onclick="switchPublicTab('register')" class="m-pub-btn flex flex-col items-center justify-center gap-1 py-2 px-2 rounded-xl text-xs transition">
+      <button type="button" id="m-tab-register" onclick="switchPublicTab(&#39;register&#39;)" class="m-pub-btn flex flex-col items-center justify-center gap-1 py-2 px-2 rounded-xl text-xs transition">
         <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
         </svg>
         <span>Daftar</span>
         <span class="m-active-dot w-1.5 h-1.5 rounded-full bg-white mt-1 hidden" aria-hidden="true"></span>
       </button>
-      <button type="button" id="m-tab-check" onclick="switchPublicTab('check')" class="m-pub-btn flex flex-col items-center justify-center gap-1 py-2 px-2 rounded-xl text-xs transition">
+      <button type="button" id="m-tab-check" onclick="switchPublicTab(&#39;check&#39;)" class="m-pub-btn flex flex-col items-center justify-center gap-1 py-2 px-2 rounded-xl text-xs transition">
         <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"></path>
         </svg>
         <span>Cek Tiket</span>
         <span class="m-active-dot w-1.5 h-1.5 rounded-full bg-white mt-1 hidden" aria-hidden="true"></span>
@@ -1101,28 +1489,28 @@
 
   <nav id="mobile-staff-bottom-nav" class="mobile-glass-nav hidden md:hidden fixed z-30 no-print">
     <div id="mobile-staff-nav-grid" class="grid grid-cols-5 gap-1 max-w-xl mx-auto">
-      <button type="button" id="m-nav-dashboard" onclick="switchStaffTab('dashboard')" class="m-staff-btn flex flex-col items-center justify-center gap-1 py-1 px-1 text-xs"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg><span>Beranda</span></button>
-      <button type="button" id="m-nav-scanner" onclick="switchStaffTab('scanner')" class="m-staff-btn flex flex-col items-center justify-center gap-1 py-1 px-1 text-xs"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M4 16v2a2 2 0 0 0 2 2h2m8-16h2a2 2 0 0 1 2 2v2m0 8v2a2 2 0 0 1-2 2h-2M7 12h10"/></svg><span>Scan</span></button>
-      <button type="button" id="m-nav-recap" onclick="switchStaffTab('recap')" class="m-staff-btn flex flex-col items-center justify-center gap-1 py-1 px-1 text-xs"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h8l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M15 3v6h5M9 14h7M9 18h7"/></svg><span>Rekap</span></button>
-      <button type="button" id="m-nav-agendas" onclick="switchStaffTab('agendas')" class="m-staff-btn flex flex-col items-center justify-center gap-1 py-1 px-1 text-xs"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span>Agenda</span></button>
-      <button type="button" id="m-nav-more" onclick="toggleMoreMenu(event)" class="m-staff-btn flex flex-col items-center justify-center gap-1 py-1 px-1 text-xs"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg><span>Lainnya</span></button>
+      <button type="button" id="m-nav-dashboard" onclick="switchStaffTab(&#39;dashboard&#39;)" class="m-staff-btn flex flex-col items-center justify-center gap-1 py-1 px-1 text-xs"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"></rect><rect x="13" y="3" width="8" height="5" rx="2"></rect><rect x="13" y="10" width="8" height="11" rx="2"></rect><rect x="3" y="13" width="8" height="8" rx="2"></rect></svg><span>Beranda</span></button>
+      <button type="button" id="m-nav-scanner" onclick="switchStaffTab(&#39;scanner&#39;)" class="m-staff-btn flex flex-col items-center justify-center gap-1 py-1 px-1 text-xs"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M4 16v2a2 2 0 0 0 2 2h2m8-16h2a2 2 0 0 1 2 2v2m0 8v2a2 2 0 0 1-2 2h-2M7 12h10"></path></svg><span>Scan</span></button>
+      <button type="button" id="m-nav-recap" onclick="switchStaffTab(&#39;recap&#39;)" class="m-staff-btn flex flex-col items-center justify-center gap-1 py-1 px-1 text-xs"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h8l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"></path><path d="M15 3v6h5M9 14h7M9 18h7"></path></svg><span>Rekap</span></button>
+      <button type="button" id="m-nav-agendas" onclick="switchStaffTab(&#39;agendas&#39;)" class="m-staff-btn flex flex-col items-center justify-center gap-1 py-1 px-1 text-xs"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18"></path></svg><span>Agenda</span></button>
+      <button type="button" id="m-nav-more" onclick="toggleMoreMenu(event)" class="m-staff-btn flex flex-col items-center justify-center gap-1 py-1 px-1 text-xs"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1"></circle><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle></svg><span>Lainnya</span></button>
     </div>
     <div id="mobile-more-menu" class="mobile-more-menu hidden absolute bottom-full right-2 mb-2 w-52 p-2 z-40">
-      <button type="button" id="m-nav-archive-menu" onclick="switchStaffTab('archive');closeMoreMenu()" class="mobile-more-action w-full text-left px-3 py-2 text-sm"><span>Arsip</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v4H3zM5 8v12h14V8M9 12h6"/></svg></button>
-      <button type="button" id="m-nav-users" onclick="switchStaffTab('users');closeMoreMenu()" class="mobile-more-action hidden w-full text-left px-3 py-2 text-sm"><span>Kelola Akun</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M18 8v6m3-3h-6"/></svg></button>
-      <button type="button" id="m-nav-settings" onclick="switchStaffTab('settings');closeMoreMenu()" class="mobile-more-action hidden w-full text-left px-3 py-2 text-sm"><span>Pengaturan</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.8 1.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5v.1h-2.6v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1-1.8-1.8.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H6.4v-2.6h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1 1.8-1.8.1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.5v-.1H15v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1 1.8 1.8-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.5 1h.1V14h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></button>
+      <button type="button" id="m-nav-archive-menu" onclick="switchStaffTab(&#39;archive&#39;);closeMoreMenu()" class="mobile-more-action w-full text-left px-3 py-2 text-sm"><span>Arsip</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v4H3zM5 8v12h14V8M9 12h6"></path></svg></button>
+      <button type="button" id="m-nav-users" onclick="switchStaffTab(&#39;users&#39;);closeMoreMenu()" class="mobile-more-action hidden w-full text-left px-3 py-2 text-sm"><span>Kelola Akun</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"></circle><path d="M3 20v-1a6 6 0 0 1 12 0v1M18 8v6m3-3h-6"></path></svg></button>
+      <button type="button" id="m-nav-settings" onclick="switchStaffTab(&#39;settings&#39;);closeMoreMenu()" class="mobile-more-action hidden w-full text-left px-3 py-2 text-sm"><span>Pengaturan</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.8 1.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5v.1h-2.6v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1-1.8-1.8.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H6.4v-2.6h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1 1.8-1.8.1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.5v-.1H15v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1 1.8 1.8-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.5 1h.1V14h-.1a1.7 1.7 0 0 0-1.5 1Z"></path></svg></button>
     </div>
   </nav>
 
   <!-- MODAL LOGIN -->
   <div id="login-modal" class="hidden fixed inset-0 bg-slate-950/55 z-40 flex items-center justify-center p-4 no-print">
     <div class="card-soft max-w-sm w-full p-6 sm:p-7 shadow-2xl" style="border-radius:24px">
-      <div class="flex flex-col items-center text-center mb-5"><img id="login-app-logo" src="" alt="Logo aplikasi" class="hidden w-16 h-16 object-contain mb-3"><h2 id="login-app-title" class="text-base font-bold text-stone-800 mb-3">Portal Registrasi Kegiatan</h2><h3 class="text-sm font-bold tracking-[.16em] text-stone-800">LOGIN</h3></div>
+      <div class="flex flex-col items-center text-center mb-5"><img id="login-app-logo" src alt="Logo aplikasi" class="hidden w-16 h-16 object-contain mb-3"><h2 id="login-app-title" class="text-base font-bold text-stone-800 mb-3">Portal Registrasi Kegiatan</h2><h3 class="text-sm font-bold tracking-[.16em] text-stone-800">LOGIN</h3></div>
       <form onsubmit="handleStaffLogin(event)" class="space-y-4">
         <input type="text" id="login-user" required autocomplete="username" placeholder="Username" class="w-full px-4 py-3 text-sm rounded-2xl border border-stone-300">
         <div class="relative">
           <input type="password" id="login-pass" required autocomplete="current-password" placeholder="Password / PIN" class="w-full px-4 py-3 pr-16 text-sm rounded-2xl border border-stone-300">
-          <button type="button" onclick="togglePasswordVisibility('login-pass', this)" class="absolute inset-y-0 right-3 flex items-center text-stone-500" aria-label="Tampilkan password"></button>
+          <button type="button" onclick="togglePasswordVisibility(&#39;login-pass&#39;, this)" class="absolute inset-y-0 right-3 flex items-center text-stone-500" aria-label="Tampilkan password"></button>
         </div>
         <p id="login-error" class="hidden text-xs text-rose-600"></p>
         <div class="grid grid-cols-2 gap-2 pt-1">
@@ -1149,7 +1537,7 @@
       </div>
 
       <button type="button" id="btn-confirm-scan-popup" onclick="confirmAndCloseScanPopup()" class="mt-5 w-full py-3 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-semibold transition">
-        Konfirmasi & Lanjut Scan
+        Konfirmasi &amp; Lanjut Scan
       </button>
     </div>
   </div>
@@ -3102,5 +3490,6 @@ logoPrev.classList.remove("hidden");
       return String(str || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     }
   </script>
-</body>
-</html>
+
+
+</body></html>
