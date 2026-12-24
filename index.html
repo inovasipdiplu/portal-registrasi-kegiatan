@@ -486,6 +486,45 @@
       }
     }
   </style>
+
+  <style id="revision-5-1-9-navigation-padding-and-limit">
+    /* Revisi 5.1.9: padding seluruh kontainer navigasi menjadi 4px. */
+    html body #desktop-staff-navigation,
+    html body #mobile-public-bottom-nav,
+    html body #mobile-staff-bottom-nav {
+      box-sizing: border-box !important;
+      padding: 4px !important;
+    }
+
+    /* Tombol navigasi tetap 40px; kontainer menjadi minimum 48px. */
+    html body #desktop-staff-navigation,
+    html body #mobile-public-bottom-nav,
+    html body #mobile-staff-bottom-nav {
+      min-height: 48px !important;
+      height: auto !important;
+    }
+
+    /* Navigasi staf/admin mobile dibatasi maksimal lima slot sejajar.
+       Menu tambahan tetap berada di dalam menu Lainnya. */
+    html body #mobile-staff-nav-grid {
+      display: grid !important;
+      grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+      width: 100% !important;
+      max-width: 560px !important;
+      min-width: 0 !important;
+    }
+    html body #mobile-staff-nav-grid > .m-staff-btn {
+      min-width: 0 !important;
+      max-width: 100% !important;
+    }
+
+    /* Navigasi publik tetap dua menu, tidak melebihi batas lima menu. */
+    html body #mobile-public-bottom-nav > .grid {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      width: 100% !important;
+    }
+  </style>
 </head>
 <body class="min-h-screen flex flex-col">
   <div id="app-toast" aria-live="polite" role="status"><div id="app-toast-card"><div id="app-toast-title" class="font-bold text-sm mb-1">Informasi</div><div id="app-toast-message" class="text-sm text-stone-600"></div></div></div>
