@@ -553,6 +553,7 @@
   .card-soft,
   #login-modal > div,
   #scan-confirm-modal > div,
+  #app-action-modal > div,
   #app-toast-card {
     background: var(--ui-surface) !important;
     border: 1px solid color-mix(in srgb, var(--ui-border) 65%, transparent) !important;
@@ -1291,8 +1292,9 @@
           <article class="lg:col-span-5 card-soft rounded-2xl p-5 flex flex-col gap-4">
             <div class="flex items-center justify-between gap-2">
               <h2 class="text-sm sm:text-base font-bold text-stone-800">Pemindai QR-Code</h2>
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 text-[11px] font-semibold">
-                <span class="w-2 h-2 rounded-full bg-emerald-600"></span>Kamera Siap
+              <span id="scanner-camera-status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[11px] font-semibold">
+                <span id="scanner-camera-status-dot" class="w-2 h-2 rounded-full bg-slate-400"></span>
+                <span id="scanner-camera-status-text">Kamera Siap</span>
               </span>
             </div>
 
@@ -1301,9 +1303,9 @@
             </div>
 
             <div class="flex flex-wrap justify-center gap-2">
-              <button type="button" onclick="startQrScanner()" class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-5 py-2.5 text-xs font-semibold rounded-xl bg-[#00236F] hover:bg-[#1E3A8A] text-white transition shadow-sm">
-                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">videocam</span>
-                <span>Aktifkan Kamera</span>
+              <button type="button" id="btn-toggle-qr-camera" onclick="toggleQrScanner()" aria-pressed="false" class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-5 py-2.5 text-xs font-semibold rounded-xl bg-[#00236F] hover:bg-[#1E3A8A] text-white transition shadow-sm">
+                <span id="btn-toggle-qr-camera-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">videocam</span>
+                <span id="btn-toggle-qr-camera-label">Aktifkan Kamera</span>
               </button>
             </div>
             <div id="camera-diagnostic-result" class="hidden rounded-xl border border-stone-200 bg-stone-50 p-3 text-xs text-stone-700" role="status" aria-live="polite"></div>
@@ -1654,7 +1656,7 @@
               </div>
             </div>
             <div class="sm:col-span-12 flex flex-wrap items-center justify-end gap-2.5 pt-2 border-t border-stone-200/70">
-              <button type="button" onclick="resetUserForm()" class="px-4 py-2.5 rounded-xl bg-white text-[#1A1B21] border border-[#C5C5D3] text-xs font-semibold transition">Reset</button>
+              <button type="button" onclick="confirmResetUserForm()" class="px-4 py-2.5 rounded-xl bg-white text-[#1A1B21] border border-[#C5C5D3] text-xs font-semibold transition">Reset</button>
               <button type="submit" id="btn-save-user" class="px-5 py-2.5 rounded-xl bg-[#00236F] hover:bg-[#1E3A8A] text-white text-xs font-semibold transition shadow-sm">Simpan Akun</button>
             </div>
           </form>
@@ -1880,6 +1882,33 @@
       <button type="button" id="btn-confirm-scan-popup" onclick="confirmAndCloseScanPopup()" class="mt-5 w-full py-3 rounded-xl bg-[#00236F] hover:bg-[#1E3A8A] text-white text-sm font-semibold transition">
         Konfirmasi &amp; Lanjut Scan
       </button>
+    </div>
+  </div>
+
+  <!-- DIALOG KONFIRMASI AKSI APLIKASI (ARSIP & KELOLA AKUN) -->
+  <div id="app-action-modal" class="hidden fixed inset-0 bg-slate-950/60 backdrop-blur-[2px] z-[60] flex items-center justify-center p-4 no-print" role="dialog" aria-modal="true" aria-labelledby="app-action-title" onclick="if(event.target===this)resolveActionConfirmDialog(false)">
+    <div id="app-action-card" class="max-w-md w-full p-6 shadow-2xl space-y-4 text-left">
+      <div class="flex items-start gap-3">
+        <div id="app-action-icon-wrap" class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 bg-indigo-100 text-[#00236F]">
+          <span id="app-action-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">help</span>
+        </div>
+        <div class="min-w-0 flex-1">
+          <h3 id="app-action-title" class="text-base font-bold text-stone-800 leading-snug">Konfirmasi Aksi</h3>
+          <p id="app-action-subtitle" class="text-xs text-stone-500 mt-0.5 hidden"></p>
+        </div>
+      </div>
+
+      <p id="app-action-message" class="text-xs sm:text-sm text-stone-700 leading-relaxed whitespace-pre-line"></p>
+
+      <div id="app-action-note-wrap" class="hidden space-y-1.5">
+        <label id="app-action-note-label" for="app-action-note-input" class="block text-xs font-semibold text-stone-700">Catatan (opsional)</label>
+        <textarea id="app-action-note-input" rows="2" placeholder="Tambahkan catatan jika diperlukan..." class="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-stone-300"></textarea>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5 pt-1">
+        <button type="button" id="app-action-cancel" onclick="resolveActionConfirmDialog(false)" class="w-full px-4 py-2.5 rounded-xl bg-white text-[#1A1B21] border border-[#C5C5D3] text-xs sm:text-sm font-semibold transition">Batal</button>
+        <button type="button" id="app-action-confirm" onclick="resolveActionConfirmDialog(true)" class="w-full px-4 py-2.5 rounded-xl bg-[#00236F] hover:bg-[#1E3A8A] text-white text-xs sm:text-sm font-semibold transition shadow-sm">Lanjutkan</button>
+      </div>
     </div>
   </div>
 
@@ -2908,23 +2937,127 @@ if (currentStaff && currentStaff.role === "Admin") populateSettingsForm();
         target.innerHTML = list.map(ag => `<article class="archive-list-card"><div class="flex flex-wrap items-center gap-2"><span class="text-xs font-mono">${escapeHtml(ag.eventId)}</span><strong class="text-sm">${escapeHtml(ag.namaAgenda)}</strong><span class="archive-status-badge">Diarsipkan</span></div><p class="text-xs text-stone-500 mt-2">${escapeHtml(ag.tanggal || "-")} • ${escapeHtml(ag.lokasi || "-")} • Pendaftar ${Number(ag.registeredCount || 0)} • Hadir ${Number(ag.hadirCount || 0)}</p><p class="text-xs text-stone-500 mt-1">Diarsipkan: ${escapeHtml(ag.archivedAt || "-")} oleh ${escapeHtml(ag.archivedBy || "-")}</p><div class="flex flex-wrap gap-2 mt-3"><button class="archive-action bg-[#00236F] text-white hover:bg-[#1E3A8A]" onclick="openArchivedRecap('${escapeHtml(ag.eventId)}')">Lihat Detail & Rekap</button>${currentStaff?.role === "Admin" ? `<button class="archive-action bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200 border border-emerald-200/80 dark:border-emerald-800" onclick="restoreAgenda('${escapeHtml(ag.eventId)}')">Keluarkan dari Arsip</button><button class="archive-action bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700" onclick="showArchiveLog('${escapeHtml(ag.eventId)}')">Riwayat Arsip</button>` : ""}</div></article>`).join("");
       }).withFailureHandler(err => { target.textContent = err?.message || "Gagal memuat arsip."; }).getArchivedAgendasForStaff(currentStaffToken);
     }
-    function archiveAgenda(eventId) {
+    let actionDialogResolver = null;
+    function openActionConfirmDialog(options) {
+      const opts = options || {};
+      const modal = document.getElementById("app-action-modal");
+      const titleEl = document.getElementById("app-action-title");
+      const subEl = document.getElementById("app-action-subtitle");
+      const msgEl = document.getElementById("app-action-message");
+      const iconWrap = document.getElementById("app-action-icon-wrap");
+      const iconEl = document.getElementById("app-action-icon");
+      const noteWrap = document.getElementById("app-action-note-wrap");
+      const noteLabel = document.getElementById("app-action-note-label");
+      const noteInput = document.getElementById("app-action-note-input");
+      const cancelBtn = document.getElementById("app-action-cancel");
+      const confirmBtn = document.getElementById("app-action-confirm");
+
+      if (!modal) return Promise.resolve({ confirmed: false, note: "" });
+      if (actionDialogResolver) resolveActionConfirmDialog(false);
+
+      titleEl.textContent = opts.title || "Konfirmasi Aksi";
+      if (opts.subtitle) {
+        subEl.textContent = opts.subtitle;
+        subEl.classList.remove("hidden");
+      } else {
+        subEl.textContent = "";
+        subEl.classList.add("hidden");
+      }
+      msgEl.textContent = opts.message || "";
+      iconEl.textContent = opts.icon || "help";
+
+      const tone = opts.tone || "primary";
+      const iconTones = {
+        primary: "w-10 h-10 rounded-xl flex items-center justify-center shrink-0 bg-indigo-100 text-[#00236F]",
+        warning: "w-10 h-10 rounded-xl flex items-center justify-center shrink-0 bg-amber-100 text-amber-800",
+        success: "w-10 h-10 rounded-xl flex items-center justify-center shrink-0 bg-emerald-100 text-emerald-800",
+        danger: "w-10 h-10 rounded-xl flex items-center justify-center shrink-0 bg-red-50 text-rose-600"
+      };
+      iconWrap.className = iconTones[tone] || iconTones.primary;
+
+      const btnTones = {
+        primary: "w-full px-4 py-2.5 rounded-xl bg-[#00236F] hover:bg-[#1E3A8A] text-white text-xs sm:text-sm font-semibold transition shadow-sm",
+        warning: "w-full px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-semibold transition shadow-sm",
+        success: "w-full px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-semibold transition shadow-sm",
+        danger: "w-full px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-semibold transition shadow-sm"
+      };
+      confirmBtn.className = btnTones[tone] || btnTones.primary;
+      confirmBtn.textContent = opts.confirmText || "Lanjutkan";
+      cancelBtn.textContent = opts.cancelText || "Batal";
+
+      if (opts.showNote) {
+        noteWrap.classList.remove("hidden");
+        noteLabel.textContent = opts.noteLabel || "Catatan (opsional)";
+        noteInput.placeholder = opts.notePlaceholder || "Tambahkan catatan jika diperlukan...";
+        noteInput.value = opts.defaultNote || "";
+      } else {
+        noteWrap.classList.add("hidden");
+        noteInput.value = "";
+      }
+
+      modal.classList.remove("hidden");
+      setTimeout(() => (opts.showNote ? noteInput : confirmBtn).focus(), 20);
+
+      return new Promise((resolve) => {
+        actionDialogResolver = resolve;
+      });
+    }
+
+    function resolveActionConfirmDialog(confirmed) {
+      const modal = document.getElementById("app-action-modal");
+      const noteInput = document.getElementById("app-action-note-input");
+      const note = noteInput ? noteInput.value.trim() : "";
+      if (modal) modal.classList.add("hidden");
+      const resolver = actionDialogResolver;
+      actionDialogResolver = null;
+      if (resolver) resolver({ confirmed: Boolean(confirmed), note });
+    }
+
+    window.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && actionDialogResolver) {
+        event.preventDefault();
+        resolveActionConfirmDialog(false);
+      }
+    });
+
+    async function archiveAgenda(eventId) {
       if (currentStaff?.role !== "Admin") return;
-      const note = prompt("Catatan pengarsipan (opsional):", "") || "";
-      if (!confirm("Arsipkan agenda " + eventId + "? Data peserta dan riwayat tidak akan dihapus.")) return;
+      const ag = (staffAgendas || []).find(a => a.eventId === eventId);
+      const result = await openActionConfirmDialog({
+        title: "Arsipkan Agenda",
+        subtitle: ag ? `${eventId} • ${ag.namaAgenda}` : eventId,
+        message: "Agenda akan dipindahkan ke daftar Arsip. Data peserta, tiket, dan riwayat check-in tetap tersimpan aman.",
+        icon: "archive",
+        tone: "warning",
+        confirmText: "Ya, Arsipkan",
+        showNote: true,
+        noteLabel: "Catatan pengarsipan (opsional)",
+        notePlaceholder: "Contoh: Kegiatan telah selesai dilaksanakan"
+      });
+      if (!result.confirmed) return;
       google.script.run.withSuccessHandler(res => {
         if (!res?.ok) { showAppToast(res?.message || "Gagal mengarsipkan agenda.", "error"); return; }
         refreshStaffData(); loadArchivedAgendas(); showAppToast("Agenda berhasil diarsipkan.", "success");
-      }).withFailureHandler(err => showAppToast(err?.message || "Gagal mengarsipkan agenda.", "error")).setAgendaArchiveStatus(eventId, true, note, currentStaffToken);
+      }).withFailureHandler(err => showAppToast(err?.message || "Gagal mengarsipkan agenda.", "error")).setAgendaArchiveStatus(eventId, true, result.note, currentStaffToken);
     }
-    function restoreAgenda(eventId) {
+    async function restoreAgenda(eventId) {
       if (currentStaff?.role !== "Admin") return;
-      const note = prompt("Catatan pengembalian (opsional):", "") || "";
-      if (!confirm("Keluarkan agenda " + eventId + " dari arsip?")) return;
+      const result = await openActionConfirmDialog({
+        title: "Keluarkan dari Arsip",
+        subtitle: `Kode Agenda: ${eventId}`,
+        message: "Agenda akan dikembalikan ke daftar agenda aktif agar dapat dikelola dan diakses kembali.",
+        icon: "unarchive",
+        tone: "success",
+        confirmText: "Ya, Keluarkan",
+        showNote: true,
+        noteLabel: "Catatan pengembalian (opsional)",
+        notePlaceholder: "Contoh: Dibuka kembali untuk rekap atau lanjutan"
+      });
+      if (!result.confirmed) return;
       google.script.run.withSuccessHandler(res => {
         if (!res?.ok) { showAppToast(res?.message || "Gagal mengembalikan agenda.", "error"); return; }
         loadArchivedAgendas(); refreshStaffData(); showAppToast("Agenda berhasil dikembalikan dari arsip.", "success");
-      }).withFailureHandler(err => showAppToast(err?.message || "Gagal mengembalikan agenda.", "error")).setAgendaArchiveStatus(eventId, false, note, currentStaffToken);
+      }).withFailureHandler(err => showAppToast(err?.message || "Gagal mengembalikan agenda.", "error")).setAgendaArchiveStatus(eventId, false, result.note, currentStaffToken);
     }
     function openArchivedRecap(eventId) {
       switchStaffTab("recap");
@@ -3312,6 +3445,48 @@ if (currentStaff && currentStaff.role === "Admin") populateSettingsForm();
       }
     }
 
+    let isCameraActive = false;
+
+    function updateCameraToggleUI(active) {
+      isCameraActive = Boolean(active);
+      const btn = document.getElementById("btn-toggle-qr-camera");
+      const icon = document.getElementById("btn-toggle-qr-camera-icon");
+      const label = document.getElementById("btn-toggle-qr-camera-label");
+      const badge = document.getElementById("scanner-camera-status-badge");
+      const dot = document.getElementById("scanner-camera-status-dot");
+      const statusText = document.getElementById("scanner-camera-status-text");
+
+      if (btn) {
+        btn.setAttribute("aria-pressed", isCameraActive ? "true" : "false");
+        btn.className = isCameraActive
+          ? "w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-5 py-2.5 text-xs font-semibold rounded-xl bg-rose-600 hover:bg-rose-700 text-white transition shadow-sm"
+          : "w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-5 py-2.5 text-xs font-semibold rounded-xl bg-[#00236F] hover:bg-[#1E3A8A] text-white transition shadow-sm";
+      }
+      if (icon) icon.textContent = isCameraActive ? "videocam_off" : "videocam";
+      if (label) label.textContent = isCameraActive ? "Nonaktifkan Kamera" : "Aktifkan Kamera";
+
+      if (badge) {
+        badge.className = isCameraActive
+          ? "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200 text-[11px] font-semibold"
+          : "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[11px] font-semibold";
+      }
+      if (dot) {
+        dot.className = isCameraActive
+          ? "w-2 h-2 rounded-full bg-emerald-600 animate-pulse"
+          : "w-2 h-2 rounded-full bg-slate-400";
+      }
+      if (statusText) statusText.textContent = isCameraActive ? "Kamera Aktif" : "Kamera Siap";
+    }
+
+    async function toggleQrScanner() {
+      if (isCameraActive || cameraStream || (html5QrCode && html5QrCode.isScanning)) {
+        await stopQrScanner();
+        setCameraDiagnosticMessage("Kamera dinonaktifkan.", false);
+        return;
+      }
+      await startQrScanner();
+    }
+
     async function startQrScanner() {
       const eventId = document.getElementById("scanner-agenda-select").value;
       if (!eventId) { setCameraDiagnosticMessage("Pilih Agenda Kegiatan terlebih dahulu.", true); return; }
@@ -3334,6 +3509,7 @@ if (currentStaff && currentStaff.role === "Admin") populateSettingsForm();
 
         if ("BarcodeDetector" in window) {
           cameraDetector = new BarcodeDetector({ formats: ["qr_code"] });
+          updateCameraToggleUI(true);
           setCameraDiagnosticMessage("Kamera aktif. Arahkan QR Code ke kamera.", false);
           const scanFrame = async () => {
             if (!cameraVideo || !cameraStream || cameraStream.getVideoTracks().every(t => t.readyState !== "live")) return;
@@ -3355,6 +3531,7 @@ if (currentStaff && currentStaff.role === "Admin") populateSettingsForm();
             if (isScannerBusy || isPopupOpen) return;
             isScannerBusy = true; playShortBeep(); submitScanCode(eventId, decoded);
           }, () => {});
+          updateCameraToggleUI(true);
           setCameraDiagnosticMessage("Kamera aktif. Arahkan QR Code ke kamera.", false);
         }
       } catch (err) {
@@ -3379,7 +3556,10 @@ if (currentStaff && currentStaff.role === "Admin") populateSettingsForm();
         try { html5QrCode.clear(); } catch (e) {}
         html5QrCode = null;
       }
+      const reader = document.getElementById("qr-reader");
+      if (reader) reader.innerHTML = "";
       isScannerBusy = false;
+      updateCameraToggleUI(false);
     }
 
     function submitManualScan() {
@@ -3905,9 +4085,18 @@ if (currentStaff && currentStaff.role === "Admin") populateSettingsForm();
       }).join("");
     }
 
-    function editStaffUser(idx) {
+    async function editStaffUser(idx) {
       const u = staffUsersCache[idx];
       if (!u) return;
+      const result = await openActionConfirmDialog({
+        title: "Edit Akun Petugas",
+        subtitle: `${u.username} • ${u.role}`,
+        message: `Muat data akun "${u.nama}" ke formulir untuk diperbarui?`,
+        icon: "edit",
+        tone: "primary",
+        confirmText: "Muat ke Formulir"
+      });
+      if (!result.confirmed) return;
       document.getElementById("usr-mode").value = "edit";
       document.getElementById("usr-username").value = u.username;
       document.getElementById("usr-username").readOnly = true;
@@ -3919,6 +4108,23 @@ if (currentStaff && currentStaff.role === "Admin") populateSettingsForm();
       document.getElementById("usr-nama").value = u.nama;
       document.getElementById("usr-role").value = u.role;
       document.getElementById("usr-status").value = u.status;
+      document.getElementById("usr-nama").focus();
+      showAppToast(`Akun ${u.username} dimuat ke formulir edit.`, "success");
+    }
+
+    async function confirmResetUserForm() {
+      const isEdit = document.getElementById("usr-mode").value === "edit";
+      const result = await openActionConfirmDialog({
+        title: "Reset Formulir Akun",
+        subtitle: isEdit ? "Mode Edit Akun" : "Mode Tambah Akun",
+        message: "Kosongkan seluruh isian formulir dan kembalikan ke mode tambah akun baru?",
+        icon: "restart_alt",
+        tone: "warning",
+        confirmText: "Ya, Reset"
+      });
+      if (!result.confirmed) return;
+      resetUserForm();
+      showAppToast("Formulir akun telah direset.", "success");
     }
 
     function resetUserForm() {
@@ -3932,7 +4138,7 @@ if (currentStaff && currentStaff.role === "Admin") populateSettingsForm();
       if (toggle) setPasswordToggleIcon(toggle, false);
     }
 
-    function handleSaveUser(event) {
+    async function handleSaveUser(event) {
       event.preventDefault();
       if (!currentStaff || currentStaff.role !== "Admin") return;
 
@@ -3945,6 +4151,19 @@ if (currentStaff && currentStaff.role === "Admin") populateSettingsForm();
         status: document.getElementById("usr-status").value
       };
 
+      const isEdit = payload.mode === "edit";
+      const confirmResult = await openActionConfirmDialog({
+        title: isEdit ? "Simpan Perubahan Akun" : "Tambah Akun Baru",
+        subtitle: `${payload.username} • ${payload.role} (${payload.status})`,
+        message: isEdit
+          ? `Perbarui data akun "${payload.nama}" dengan username "${payload.username}"?`
+          : `Buat akun baru untuk "${payload.nama}" dengan username "${payload.username}"?`,
+        icon: isEdit ? "manage_accounts" : "person_add",
+        tone: "primary",
+        confirmText: isEdit ? "Simpan Perubahan" : "Tambah Akun"
+      });
+      if (!confirmResult.confirmed) return;
+
       const btn = document.getElementById("btn-save-user");
       btn.disabled = true;
       btn.textContent = "Menyimpan...";
@@ -3954,10 +4173,10 @@ if (currentStaff && currentStaff.role === "Admin") populateSettingsForm();
           btn.disabled = false;
           btn.textContent = "Simpan Akun";
           if (!res || !res.ok) {
-            alert(res?.message || "Gagal menyimpan akun.");
+            showAppToast(res?.message || "Gagal menyimpan akun.", "error");
             return;
           }
-          alert(res.message);
+          showAppToast(res.message || "Akun berhasil disimpan.", "success");
           resetUserForm();
           loadStaffUsers();
           refreshStaffData();
@@ -3965,7 +4184,7 @@ if (currentStaff && currentStaff.role === "Admin") populateSettingsForm();
         .withFailureHandler((err) => {
           btn.disabled = false;
           btn.textContent = "Simpan Akun";
-          alert("Error: " + err.message);
+          showAppToast("Error: " + err.message, "error");
         })
         .saveStaffUser(payload, currentStaffToken);
     }
