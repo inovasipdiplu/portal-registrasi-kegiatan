@@ -1330,19 +1330,19 @@
               </button>
             </div>
 
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div class="flex flex-wrap gap-2" role="group" aria-label="Filter status kehadiran">
-                <button type="button" onclick="setAttendanceFilter(&#39;Semua&#39;)" id="filter-attendance-all" class="px-4 py-1.5 rounded-xl text-xs font-semibold bg-[#00236F] text-white transition">Semua</button>
-                <button type="button" onclick="setAttendanceFilter(&#39;Hadir&#39;)" id="filter-attendance-hadir" class="px-4 py-1.5 rounded-xl text-xs font-semibold bg-[#F4F3FA] dark:bg-slate-800 text-[#1A1B21] dark:text-slate-200 border border-[#C5C5D3]/60 dark:border-slate-700 transition">Hadir</button>
-                <button type="button" onclick="setAttendanceFilter(&#39;Belum Hadir&#39;)" id="filter-attendance-belum" class="px-4 py-1.5 rounded-xl text-xs font-semibold bg-[#F4F3FA] dark:bg-slate-800 text-[#1A1B21] dark:text-slate-200 border border-[#C5C5D3]/60 dark:border-slate-700 transition">Belum Hadir</button>
+            <div class="flex flex-col gap-3">
+              <div class="grid grid-cols-3 gap-2 w-full" role="group" aria-label="Filter status kehadiran">
+                <button type="button" onclick="setAttendanceFilter(&#39;Semua&#39;)" id="filter-attendance-all" class="w-full px-3 py-2 rounded-xl text-xs font-semibold text-center bg-[#00236F] text-white transition">Semua</button>
+                <button type="button" onclick="setAttendanceFilter(&#39;Hadir&#39;)" id="filter-attendance-hadir" class="w-full px-3 py-2 rounded-xl text-xs font-semibold text-center bg-[#F4F3FA] dark:bg-slate-800 text-[#1A1B21] dark:text-slate-200 border border-[#C5C5D3]/60 dark:border-slate-700 transition">Hadir</button>
+                <button type="button" onclick="setAttendanceFilter(&#39;Belum Hadir&#39;)" id="filter-attendance-belum" class="w-full px-3 py-2 rounded-xl text-xs font-semibold text-center bg-[#F4F3FA] dark:bg-slate-800 text-[#1A1B21] dark:text-slate-200 border border-[#C5C5D3]/60 dark:border-slate-700 transition">Belum Hadir</button>
               </div>
-              <div class="flex items-center gap-2 w-full sm:w-auto">
-                <input type="search" id="scanner-search-input" oninput="applyScannerQuickSearch()" onkeydown="if(event.key===&#39;Enter&#39;){event.preventDefault();applyScannerQuickSearch();}" placeholder="Cari nama, kode tiket, instansi..." class="flex-1 sm:w-56 px-3 py-2 text-xs rounded-xl border border-[#C5C5D3]">
-                <button type="button" id="btn-scanner-quick-search" onclick="applyScannerQuickSearch()" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#00236F] hover:bg-[#1E3A8A] text-white text-xs font-semibold shrink-0 transition shadow-sm">
+              <div class="flex items-center gap-2 w-full">
+                <input type="search" id="scanner-search-input" oninput="applyScannerQuickSearch()" onkeydown="if(event.key===&#39;Enter&#39;){event.preventDefault();applyScannerQuickSearch();}" placeholder="Cari nama, kode tiket, instansi..." class="flex-1 min-w-0 px-3.5 py-2.5 text-xs rounded-xl border border-[#C5C5D3]">
+                <button type="button" id="btn-scanner-quick-search" onclick="applyScannerQuickSearch()" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-xl bg-[#00236F] hover:bg-[#1E3A8A] text-white text-xs font-semibold shrink-0 transition shadow-sm">
                   <span class="material-symbols-outlined text-[16px]" aria-hidden="true">search</span>
                   <span>Cari</span>
                 </button>
-                <button type="button" id="btn-scanner-search-clear" onclick="clearScannerQuickSearch()" class="hidden px-2.5 py-2 rounded-xl border border-[#C5C5D3] bg-white text-xs font-semibold shrink-0 transition" title="Bersihkan pencarian" aria-label="Bersihkan pencarian">
+                <button type="button" id="btn-scanner-search-clear" onclick="clearScannerQuickSearch()" class="hidden px-3 py-2.5 min-h-[44px] rounded-xl border border-[#C5C5D3] bg-white text-xs font-semibold shrink-0 transition" title="Bersihkan pencarian" aria-label="Bersihkan pencarian">
                   <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
                 </button>
               </div>
@@ -3187,8 +3187,8 @@ if (currentStaff && currentStaff.role === "Admin") populateSettingsForm();
       Object.keys(filters).forEach(key => {
         const el = document.getElementById(filters[key]);
         el.className = key === attendanceFilter
-          ? "px-3 py-2 rounded-xl text-xs font-semibold bg-[#00236F] text-white transition"
-          : "px-3 py-2 rounded-xl text-xs font-semibold bg-[#F4F3FA] dark:bg-slate-800 text-[#1A1B21] dark:text-slate-200 border border-[#C5C5D3]/70 dark:border-slate-700 hover:bg-slate-200/70 dark:hover:bg-slate-700 transition";
+          ? "w-full px-3 py-2 rounded-xl text-xs font-semibold text-center bg-[#00236F] text-white transition"
+          : "w-full px-3 py-2 rounded-xl text-xs font-semibold text-center bg-[#F4F3FA] dark:bg-slate-800 text-[#1A1B21] dark:text-slate-200 border border-[#C5C5D3]/70 dark:border-slate-700 hover:bg-slate-200/70 dark:hover:bg-slate-700 transition";
       });
       const tbody = document.getElementById("checkin-history-tbody");
       if (message) { tbody.innerHTML = `<tr><td colspan="7" class="py-4 text-center text-rose-600">${escapeHtml(message)}</td></tr>`; return; }
