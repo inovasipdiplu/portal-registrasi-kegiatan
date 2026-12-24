@@ -356,6 +356,136 @@
     @media(max-width:767px){#staff-view-recap .recap-export-controls{grid-template-columns:repeat(2,minmax(0,1fr))!important;}#staff-view-recap .recap-export-control{padding-left:8px!important;padding-right:8px!important;font-size:11px!important;}}
   </style>
 
+  <style id="revision-5-1-8-unified-control-heights">
+    /* Revisi 5.1.8: satu standar tinggi kontrol untuk desktop, mobile, dan publik. */
+    :root { --control-height: 40px !important; }
+
+    /* Semua tombol aksi menggunakan tinggi tetap 40px. */
+    html body button:not(.dashboard-calendar-day) {
+      box-sizing: border-box !important;
+      height: 40px !important;
+      min-height: 40px !important;
+      max-height: 40px !important;
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.2;
+    }
+
+    /* Tombol tanggal kalender juga diseragamkan, tanpa mengubah grid kalender. */
+    html body button.dashboard-calendar-day,
+    html body #staff-dashboard-summary .dashboard-calendar-card button[aria-label="Bulan sebelumnya"],
+    html body #staff-dashboard-summary .dashboard-calendar-card button[aria-label="Bulan berikutnya"] {
+      box-sizing: border-box !important;
+      width: 40px !important;
+      min-width: 40px !important;
+      height: 40px !important;
+      min-height: 40px !important;
+      max-height: 40px !important;
+      padding: 0 !important;
+    }
+
+    /* Seluruh kolom input satu baris dan dropdown, termasuk formulir publik. */
+    html body input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+    html body select {
+      box-sizing: border-box !important;
+      height: 40px !important;
+      min-height: 40px !important;
+      max-height: 40px !important;
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+      line-height: 1.2 !important;
+    }
+
+    /* Textarea tetap dapat diubah ukurannya, tetapi tinggi awalnya 40px. */
+    html body textarea {
+      box-sizing: border-box !important;
+      height: 40px !important;
+      min-height: 40px !important;
+      max-height: none !important;
+      padding-top: 8px !important;
+      padding-bottom: 8px !important;
+      line-height: 1.2 !important;
+      resize: vertical;
+    }
+
+    /* Navigasi desktop: tombol 40px + padding vertikal 2px = kontainer minimum 44px. */
+    html body #desktop-staff-navigation {
+      box-sizing: border-box !important;
+      min-height: 44px !important;
+      height: auto !important;
+      padding: 2px !important;
+      align-items: center !important;
+    }
+    html body #desktop-staff-navigation .staff-nav-btn {
+      box-sizing: border-box !important;
+      height: 40px !important;
+      min-height: 40px !important;
+      max-height: 40px !important;
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+    }
+
+    /* Navigasi mobile staf dan publik: kontainer minimum 44px, padding 2px. */
+    html body .mobile-glass-nav {
+      box-sizing: border-box !important;
+      min-height: 44px !important;
+      height: auto !important;
+      padding: 2px !important;
+      align-items: center !important;
+    }
+    html body .mobile-glass-nav .m-staff-btn,
+    html body .mobile-glass-nav .m-pub-btn {
+      box-sizing: border-box !important;
+      height: 40px !important;
+      min-height: 40px !important;
+      max-height: 40px !important;
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+    }
+
+    /* Formulir publik dua tombol bawah: tetap dua kolom, tetapi tinggi tombol 40px. */
+    html body #mobile-public-bottom-nav .m-pub-btn {
+      height: 40px !important;
+      min-height: 40px !important;
+      max-height: 40px !important;
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+      gap: 2px !important;
+    }
+
+    /* Kontrol rekap yang sebelumnya 48px ikut standar 40px. */
+    html body #staff-view-recap input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+    html body #staff-view-recap select,
+    html body #staff-view-recap textarea {
+      height: 40px !important;
+      min-height: 40px !important;
+      max-height: none !important;
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+    }
+
+    /* Login dan kontrol profil ikut standar yang sama. */
+    html body #login-modal input,
+    html body .profile-page-card input,
+    html body .card-soft input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+    html body .card-soft select,
+    html body .card-soft textarea {
+      height: 40px !important;
+      min-height: 40px !important;
+      max-height: none !important;
+    }
+
+    @media print {
+      html body button:not(.dashboard-calendar-day) {
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+      }
+    }
+  </style>
 </head>
 <body class="min-h-screen flex flex-col">
   <div id="app-toast" aria-live="polite" role="status"><div id="app-toast-card"><div id="app-toast-title" class="font-bold text-sm mb-1">Informasi</div><div id="app-toast-message" class="text-sm text-stone-600"></div></div></div>
