@@ -62,7 +62,7 @@
     }
   </style>
 
-  <style id="mum-modern-ui" data-stitch-css-vh="44947cab9a42da62===
+  <style id="mum-modern-ui" data-stitch-css-vh="9d288611027a2e6b===
     :root{color-scheme:light;--ui-bg:#f8fafc;--ui-surface:rgba(255,255,255,.88);--ui-solid:#fff;--ui-text:#0f172a;--ui-muted:#64748b;--ui-border:rgba(148,163,184,.25);--ui-primary:#1e3a8a;--ui-accent:#0ea5e9;--ui-success:#10b981;--ui-warning:#f59e0b;--ui-danger:#ef4444;--ui-shadow:0 12px 32px rgba(15,23,42,.055);--ui-space-1:4px;--ui-space-2:8px;--ui-space-3:12px;--ui-space-4:16px;--ui-space-6:24px;--ui-space-8:32px}
     html[data-theme=&#34;dark&#34;]{color-scheme:dark;--ui-bg:#0b1220;--ui-surface:rgba(20,32,52,.88);--ui-solid:#142033;--ui-text:#e5edf8;--ui-muted:#9aabc2;--ui-border:rgba(148,163,184,.18);--ui-primary:#7da6ff;--ui-accent:#38bdf8;--ui-shadow:0 14px 36px rgba(0,0,0,.22)}
     @media(prefers-color-scheme:dark){html[data-theme=&#34;system&#34;]{color-scheme:dark;--ui-bg:#0b1220;--ui-surface:rgba(20,32,52,.88);--ui-solid:#142033;--ui-text:#e5edf8;--ui-muted:#9aabc2;--ui-border:rgba(148,163,184,.18);--ui-primary:#7da6ff;--ui-accent:#38bdf8;--ui-shadow:0 14px 36px rgba(0,0,0,.22)}}
@@ -76,7 +76,7 @@
     .card-soft{background:var(--ui-surface)!important;border:1px solid var(--ui-border)!important;box-shadow:var(--ui-shadow)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
     input,select,textarea{background-color:var(--ui-solid)!important;color:var(--ui-text)!important;border-color:var(--ui-border)!important}
     input::placeholder,textarea::placeholder{color:var(--ui-muted)!important;opacity:.8}
-    button{border-radius:999px!important;transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+    button{border-radius:12px!important;transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease}
     button:disabled{cursor:not-allowed;opacity:.58}
     .ui-primary-active{background:#1e3a8a!important;color:#fff!important;border-color:#1e3a8a!important;box-shadow:0 3px 10px rgba(30,58,138,.16)!important}
     html[data-theme=&#34;dark&#34;] .ui-primary-active{background:#3158a8!important;border-color:#3158a8!important}
@@ -90,7 +90,7 @@
     .calendar-dot{width:4px;height:4px;border-radius:50%;display:block;background:#0ea5e9}
     .calendar-dot.done{background:#10b981}.calendar-dot.live{background:#f59e0b}.calendar-dot.upcoming{background:#0ea5e9}
     .desktop-more-menu,.mobile-more-menu{background:var(--ui-solid)!important;border:1px solid var(--ui-border)!important;box-shadow:var(--ui-shadow)!important;border-radius:16px!important}
-    .mobile-glass-nav{padding:6px!important;border-radius:20px!important}
+    .mobile-glass-nav{padding:6px!important;border-radius:16px!important}
     .mobile-glass-nav button{min-height:42px}
     .mobile-glass-nav .m-active-dot{display:none!important}
     button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(14,165,233,.28);outline-offset:2px}
@@ -132,7 +132,7 @@
     /* Revisi 5.1.1: restrained glass layered + navigation and dashboard refinement */
     #desktop-staff-navigation{background:rgba(255,255,255,.76)!important;border-color:rgba(148,163,184,.25)!important;box-shadow:0 8px 26px rgba(15,23,42,.06)!important;backdrop-filter:blur(18px) saturate(145%);-webkit-backdrop-filter:blur(18px) saturate(145%)}
     html[data-theme=&#34;dark&#34;] #desktop-staff-navigation{background:rgba(20,32,52,.82)!important;border-color:var(--ui-border)!important}
-    .staff-nav-btn{border-radius:999px!important;color:var(--ui-muted);white-space:nowrap}
+    .staff-nav-btn{border-radius:12px!important;color:var(--ui-muted);white-space:nowrap}
     .staff-nav-btn.ui-primary-active{background:#1e3a8a!important;color:#fff!important}
     html[data-theme=&#34;dark&#34;] .staff-nav-btn.ui-primary-active{background:#3158a8!important;color:#fff!important}
     .dashboard-stat{position:relative;min-height:148px;overflow:hidden;justify-content:flex-end;padding:18px!important}
@@ -143,12 +143,12 @@
     .dashboard-stat .stat-tail{font-size:clamp(1rem,2vw,1.25rem);font-weight:650;letter-spacing:-.02em;color:var(--ui-muted)}
     .dashboard-label{align-self:flex-end;text-align:right;font-size:11px;font-weight:650;color:var(--ui-muted);line-height:1.3;max-width:90%}
     .dashboard-stat .stat-success{color:#10b981!important}.dashboard-stat .stat-warning{color:#f59e0b!important}
-    input:not([type=checkbox]):not([type=radio]):not([type=file]),select{border-radius:999px!important;min-height:44px}
-    textarea{border-radius:16px!important;min-height:88px}
-    .mobile-glass-nav{background:rgba(30,58,138,.94)!important;border:1px solid rgba(255,255,255,.18)!important;border-radius:999px!important;box-shadow:0 12px 34px rgba(30,58,138,.30)!important;backdrop-filter:blur(22px) saturate(150%)!important;-webkit-backdrop-filter:blur(22px) saturate(150%)!important;padding:6px!important;min-height:58px;align-items:center}
+    input:not([type=checkbox]):not([type=radio]):not([type=file]),select{border-radius:12px!important;min-height:44px}
+    textarea{border-radius:12px!important;min-height:88px}
+    .mobile-glass-nav{background:rgba(30,58,138,.94)!important;border:1px solid rgba(255,255,255,.18)!important;border-radius:16px!important;box-shadow:0 12px 34px rgba(30,58,138,.30)!important;backdrop-filter:blur(22px) saturate(150%)!important;-webkit-backdrop-filter:blur(22px) saturate(150%)!important;padding:6px!important;min-height:58px;align-items:center}
     html[data-theme=&#34;dark&#34;] .mobile-glass-nav{background:rgba(23,47,112,.96)!important;border-color:rgba(255,255,255,.16)!important}
     .mobile-nav-items{display:flex!important;align-items:center;justify-content:space-around;width:100%;gap:4px!important}
-    .mobile-glass-nav .m-staff-btn,.mobile-glass-nav .m-pub-btn{height:44px;min-height:44px!important;width:44px;min-width:44px;flex:0 0 44px;border-radius:999px!important;color:#fff!important;background:transparent!important;padding:0 10px!important;gap:8px!important;overflow:hidden;white-space:nowrap;transition:width .24s ease,flex-basis .24s ease,background-color .24s ease,color .24s ease,transform .24s ease}
+    .mobile-glass-nav .m-staff-btn,.mobile-glass-nav .m-pub-btn{height:44px;min-height:44px!important;width:44px;min-width:44px;flex:0 0 44px;border-radius:12px!important;color:#fff!important;background:transparent!important;padding:0 10px!important;gap:8px!important;overflow:hidden;white-space:nowrap;transition:width .24s ease,flex-basis .24s ease,background-color .24s ease,color .24s ease,transform .24s ease}
     .mobile-glass-nav .m-staff-btn svg,.mobile-glass-nav .m-pub-btn svg{width:20px!important;height:20px!important;flex:0 0 20px;stroke:currentColor}
     .mobile-glass-nav .m-staff-btn span:not(.m-active-dot),.mobile-glass-nav .m-pub-btn span:not(.m-active-dot){display:none;font-size:11px;font-weight:700}
     .mobile-glass-nav .m-staff-btn.is-active,.mobile-glass-nav .m-pub-btn.is-active{width:auto;min-width:44px;flex:0 0 auto;background:#fff!important;color:#1e3a8a!important;box-shadow:0 3px 12px rgba(15,23,42,.15)!important;padding:0 14px!important}
@@ -156,8 +156,8 @@
     .mobile-glass-nav .m-active-dot{display:none!important}
     #mobile-staff-bottom-nav{max-width:560px;margin-inline:auto}
     #mobile-public-bottom-nav .grid{display:flex;justify-content:center;gap:8px;max-width:none;width:100%}
-    #mobile-public-bottom-nav .m-pub-btn{width:44px;flex:0 0 44px}
-    #mobile-public-bottom-nav .m-pub-btn.is-active{width:auto;flex:0 0 auto}
+    #mobile-public-bottom-nav .m-pub-btn{width:auto!important;flex:1 1 0!important}
+    #mobile-public-bottom-nav .m-pub-btn.is-active{width:auto!important;flex:1 1 0!important}
     @media(prefers-reduced-motion:reduce){.mobile-glass-nav .m-staff-btn,.mobile-glass-nav .m-pub-btn{transition:none!important}}
     @media(max-width:767px){.dashboard-stat{min-height:112px;padding:14px!important}.dashboard-icon{display:none!important}.dashboard-stat .stat-value{font-size:clamp(3.1rem,6vw,4rem)!important}.dashboard-label{font-size:10px}.mobile-glass-nav{left:16px!important;right:16px!important;bottom:max(14px,env(safe-area-inset-bottom))!important;width:auto!important;max-width:560px!important;margin-inline:auto!important}main{padding-bottom:calc(104px + env(safe-area-inset-bottom))!important}}
     @media print{.mobile-glass-nav,#desktop-staff-navigation{display:none!important}.dashboard-stat{background:#fff!important;box-shadow:none!important}}
@@ -175,7 +175,7 @@
     .card-soft{background:var(--ui-surface)!important;border:1px solid var(--ui-border)!important;box-shadow:var(--ui-shadow)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
     input,select,textarea{background-color:var(--ui-solid)!important;color:var(--ui-text)!important;border-color:var(--ui-border)!important}
     input::placeholder,textarea::placeholder{color:var(--ui-muted)!important;opacity:.8}
-    button{border-radius:999px!important;transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+    button{border-radius:12px!important;transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease}
     button:disabled{cursor:not-allowed;opacity:.58}
     .ui-primary-active{background:#1e3a8a!important;color:#fff!important;border-color:#1e3a8a!important;box-shadow:0 3px 10px rgba(30,58,138,.16)!important}
     html[data-theme="dark"] .ui-primary-active{background:#3158a8!important;border-color:#3158a8!important}
@@ -189,7 +189,7 @@
     .calendar-dot{width:4px;height:4px;border-radius:50%;display:block;background:#0ea5e9}
     .calendar-dot.done{background:#10b981}.calendar-dot.live{background:#f59e0b}.calendar-dot.upcoming{background:#0ea5e9}
     .desktop-more-menu,.mobile-more-menu{background:var(--ui-solid)!important;border:1px solid var(--ui-border)!important;box-shadow:var(--ui-shadow)!important;border-radius:16px!important}
-    .mobile-glass-nav{padding:6px!important;border-radius:20px!important}
+    .mobile-glass-nav{padding:6px!important;border-radius:16px!important}
     .mobile-glass-nav button{min-height:42px}
     .mobile-glass-nav .m-active-dot{display:none!important}
     button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(14,165,233,.28);outline-offset:2px}
@@ -231,7 +231,7 @@
     /* Revisi 5.1.1: restrained glass layered + navigation and dashboard refinement */
     #desktop-staff-navigation{background:rgba(255,255,255,.76)!important;border-color:rgba(148,163,184,.25)!important;box-shadow:0 8px 26px rgba(15,23,42,.06)!important;backdrop-filter:blur(18px) saturate(145%);-webkit-backdrop-filter:blur(18px) saturate(145%)}
     html[data-theme="dark"] #desktop-staff-navigation{background:rgba(20,32,52,.82)!important;border-color:var(--ui-border)!important}
-    .staff-nav-btn{border-radius:999px!important;color:var(--ui-muted);white-space:nowrap}
+    .staff-nav-btn{border-radius:12px!important;color:var(--ui-muted);white-space:nowrap}
     .staff-nav-btn.ui-primary-active{background:#1e3a8a!important;color:#fff!important}
     html[data-theme="dark"] .staff-nav-btn.ui-primary-active{background:#3158a8!important;color:#fff!important}
     .dashboard-stat{position:relative;min-height:148px;overflow:hidden;justify-content:flex-end;padding:18px!important}
@@ -242,12 +242,12 @@
     .dashboard-stat .stat-tail{font-size:clamp(1rem,2vw,1.25rem);font-weight:650;letter-spacing:-.02em;color:var(--ui-muted)}
     .dashboard-label{align-self:flex-end;text-align:right;font-size:11px;font-weight:650;color:var(--ui-muted);line-height:1.3;max-width:90%}
     .dashboard-stat .stat-success{color:#10b981!important}.dashboard-stat .stat-warning{color:#f59e0b!important}
-    input:not([type=checkbox]):not([type=radio]):not([type=file]),select{border-radius:999px!important;min-height:44px}
-    textarea{border-radius:16px!important;min-height:88px}
-    .mobile-glass-nav{background:rgba(30,58,138,.94)!important;border:1px solid rgba(255,255,255,.18)!important;border-radius:999px!important;box-shadow:0 12px 34px rgba(30,58,138,.30)!important;backdrop-filter:blur(22px) saturate(150%)!important;-webkit-backdrop-filter:blur(22px) saturate(150%)!important;padding:6px!important;min-height:58px;align-items:center}
+    input:not([type=checkbox]):not([type=radio]):not([type=file]),select{border-radius:12px!important;min-height:44px}
+    textarea{border-radius:12px!important;min-height:88px}
+    .mobile-glass-nav{background:rgba(30,58,138,.94)!important;border:1px solid rgba(255,255,255,.18)!important;border-radius:16px!important;box-shadow:0 12px 34px rgba(30,58,138,.30)!important;backdrop-filter:blur(22px) saturate(150%)!important;-webkit-backdrop-filter:blur(22px) saturate(150%)!important;padding:6px!important;min-height:58px;align-items:center}
     html[data-theme="dark"] .mobile-glass-nav{background:rgba(23,47,112,.96)!important;border-color:rgba(255,255,255,.16)!important}
     .mobile-nav-items{display:flex!important;align-items:center;justify-content:space-around;width:100%;gap:4px!important}
-    .mobile-glass-nav .m-staff-btn,.mobile-glass-nav .m-pub-btn{height:44px;min-height:44px!important;width:44px;min-width:44px;flex:0 0 44px;border-radius:999px!important;color:#fff!important;background:transparent!important;padding:0 10px!important;gap:8px!important;overflow:hidden;white-space:nowrap;transition:width .24s ease,flex-basis .24s ease,background-color .24s ease,color .24s ease,transform .24s ease}
+    .mobile-glass-nav .m-staff-btn,.mobile-glass-nav .m-pub-btn{height:44px;min-height:44px!important;width:44px;min-width:44px;flex:0 0 44px;border-radius:12px!important;color:#fff!important;background:transparent!important;padding:0 10px!important;gap:8px!important;overflow:hidden;white-space:nowrap;transition:width .24s ease,flex-basis .24s ease,background-color .24s ease,color .24s ease,transform .24s ease}
     .mobile-glass-nav .m-staff-btn svg,.mobile-glass-nav .m-pub-btn svg{width:20px!important;height:20px!important;flex:0 0 20px;stroke:currentColor}
     .mobile-glass-nav .m-staff-btn span:not(.m-active-dot),.mobile-glass-nav .m-pub-btn span:not(.m-active-dot){display:none;font-size:11px;font-weight:700}
     .mobile-glass-nav .m-staff-btn.is-active,.mobile-glass-nav .m-pub-btn.is-active{width:auto;min-width:44px;flex:0 0 auto;background:#fff!important;color:#1e3a8a!important;box-shadow:0 3px 12px rgba(15,23,42,.15)!important;padding:0 14px!important}
@@ -255,8 +255,8 @@
     .mobile-glass-nav .m-active-dot{display:none!important}
     #mobile-staff-bottom-nav{max-width:560px;margin-inline:auto}
     #mobile-public-bottom-nav .grid{display:flex;justify-content:center;gap:8px;max-width:none;width:100%}
-    #mobile-public-bottom-nav .m-pub-btn{width:44px;flex:0 0 44px}
-    #mobile-public-bottom-nav .m-pub-btn.is-active{width:auto;flex:0 0 auto}
+    #mobile-public-bottom-nav .m-pub-btn{width:auto!important;flex:1 1 0!important}
+    #mobile-public-bottom-nav .m-pub-btn.is-active{width:auto!important;flex:1 1 0!important}
     @media(prefers-reduced-motion:reduce){.mobile-glass-nav .m-staff-btn,.mobile-glass-nav .m-pub-btn{transition:none!important}}
     @media(max-width:767px){.dashboard-stat{min-height:112px;padding:14px!important}.dashboard-icon{display:none!important}.dashboard-stat .stat-value{font-size:clamp(3.1rem,6vw,4rem)!important}.dashboard-label{font-size:10px}.mobile-glass-nav{left:16px!important;right:16px!important;bottom:max(14px,env(safe-area-inset-bottom))!important;width:auto!important;max-width:560px!important;margin-inline:auto!important}main{padding-bottom:calc(104px + env(safe-area-inset-bottom))!important}}
     @media print{.mobile-glass-nav,#desktop-staff-navigation{display:none!important}.dashboard-stat{background:#fff!important;box-shadow:none!important}}
@@ -266,13 +266,13 @@
   <style id="revision-5-1-2-uiux-final">
     .ui-greeting{font-family:'Mulish',sans-serif!important;font-weight:700!important;font-size:clamp(1.45rem,3vw,1.85rem)!important;line-height:1.2!important;letter-spacing:-0.02em!important}
     .ui-greeting .greeting-name{font-family:'Mulish',sans-serif!important;color:var(--ui-primary)!important;font-size:inherit!important;font-weight:800!important}
-    #desktop-staff-navigation{position:sticky!important;top:8px!important;z-index:35!important;border-radius:999px!important;background:var(--ui-surface)!important}
+    #desktop-staff-navigation{position:sticky!important;top:8px!important;z-index:35!important;border-radius:16px!important;background:var(--ui-surface)!important}
     #staff-zone{padding-top:4px}
     .archive-list-card{border:1px solid var(--ui-border);border-radius:20px;padding:16px;background:var(--ui-surface)}
-    .archive-action{border-radius:999px!important;padding:8px 14px!important;font-size:12px!important}
-    .preview-paper,.print-only-area,.ticket-print-area{background:#fff!important;color:#000!important;color-scheme:light!important}
-    .preview-paper *,.print-only-area *{color:#000!important}
-    @media print{.preview-paper,.print-only-area{background:#fff!important;color:#000!important}}
+    .archive-action{border-radius:12px!important;padding:8px 14px!important;font-size:12px!important}
+    .preview-paper,.ticket-print-area{background:#fff!important;color:#000!important;color-scheme:light!important}
+    .preview-paper *,.ticket-print-area *{color:#000!important}
+    @media print{.preview-paper,.print-only-area,.ticket-print-area{background:#fff!important;color:#000!important}.preview-paper *,.print-only-area *,.ticket-print-area *{color:#000!important}}
   </style>
 
   <style id="public-agenda-dropdown-style">
@@ -289,14 +289,14 @@
       #desktop-staff-navigation .staff-nav-btn.hidden{display:none!important;}
     }
     /* Recap filters and export controls */
-    #staff-view-recap button[onclick="triggerCustomPrint()"]{background:#00236F!important;color:#fff!important;border-color:#00236F!important;border-radius:9999px!important;}
-    #staff-view-recap button[onclick="exportRecapToExcel()"]{background:#15803D!important;color:#fff!important;border-color:#15803D!important;border-radius:9999px!important;}
+    #staff-view-recap button[onclick="triggerCustomPrint()"]{background:#00236F!important;color:#fff!important;border-color:#00236F!important;border-radius:12px!important;}
+    #staff-view-recap button[onclick="exportRecapToExcel()"]{background:#15803D!important;color:#fff!important;border-color:#15803D!important;border-radius:12px!important;}
     #staff-view-recap button[onclick="triggerCustomPrint()"]:hover{background:#1E3A8A!important;}
     #staff-view-recap button[onclick="exportRecapToExcel()"]:hover{background:#166534!important;}
     /* Public agenda dropdown: preserve the placeholder as the initial selection and balance arrow inset. */
     #public-agenda-select{padding-left:18px!important;padding-right:48px!important;background-position:right 18px center!important;}
-    /* Public bottom navigation: pill-shaped horizontal icon + label controls. */
-    #mobile-public-bottom-nav .m-pub-btn{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:9px!important;height:48px!important;min-height:48px!important;border-radius:999px!important;padding:0 16px!important;transition:background-color .2s ease,color .2s ease,box-shadow .2s ease!important;}
+    /* Public bottom navigation: rounded-xl horizontal icon + label controls. */
+    #mobile-public-bottom-nav .m-pub-btn{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:9px!important;height:48px!important;min-height:48px!important;border-radius:12px!important;padding:0 16px!important;transition:background-color .2s ease,color .2s ease,box-shadow .2s ease!important;}
     #mobile-public-bottom-nav .m-pub-btn svg{width:19px!important;height:19px!important;}
     #mobile-public-bottom-nav .m-pub-btn span:not(.m-active-dot){display:inline!important;font-size:12px!important;font-weight:700!important;}
     #mobile-public-bottom-nav .m-pub-btn.is-active{background:#fff!important;color:#1e3a8a!important;box-shadow:0 3px 12px rgba(15,23,42,.18)!important;}
@@ -304,7 +304,7 @@
     /* Add right-aligned icons to secondary staff navigation actions. */
     .mobile-more-action{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:14px!important;border-radius:12px!important;color:var(--ui-text)!important;min-height:42px!important;}
     .mobile-more-action svg{width:18px!important;height:18px!important;flex:0 0 18px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.7!important;stroke-linecap:round!important;stroke-linejoin:round!important;opacity:.82;}
-    @media(max-width:767px){#mobile-staff-bottom-nav .m-staff-btn{border-radius:999px!important;}}
+    @media(max-width:767px){#mobile-staff-bottom-nav .m-staff-btn{border-radius:12px!important;}}
   </style>
 
 
@@ -336,7 +336,7 @@
     #staff-view-recap #print-orientation,
     #staff-view-recap button[onclick="triggerCustomPrint()"],
     #staff-view-recap button[onclick="exportRecapToExcel()"]{
-      min-height:48px!important;height:48px!important;border-radius:999px!important;
+      min-height:48px!important;height:48px!important;border-radius:12px!important;
       padding-left:20px!important;padding-right:20px!important;
       display:inline-flex!important;align-items:center!important;justify-content:center!important;
       line-height:1.2!important;
@@ -398,12 +398,12 @@
     .archive-status-badge{display:inline-flex;align-items:center;border-radius:999px;padding:4px 10px;background:#e0e7ff;color:#3730a3;font-size:11px;font-weight:700;line-height:1.2;}
     html[data-theme="dark"] .archive-status-badge{background:#273b68;color:#dbeafe;}
     #staff-view-recap .recap-export-controls{width:100%;align-items:stretch;}
-    #staff-view-recap .recap-export-control{box-sizing:border-box!important;width:100%!important;min-width:0!important;height:48px!important;min-height:48px!important;padding:0 16px!important;border-radius:999px!important;display:flex!important;align-items:center!important;justify-content:center!important;white-space:nowrap!important;font-size:12px!important;font-weight:700!important;line-height:1.2!important;}
+    #staff-view-recap .recap-export-control{box-sizing:border-box!important;width:100%!important;min-width:0!important;height:44px!important;min-height:44px!important;padding:0 16px!important;border-radius:12px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;white-space:nowrap!important;font-size:12px!important;font-weight:600!important;line-height:1.2!important;}
     #staff-view-recap select.recap-export-control{appearance:none!important;-webkit-appearance:none!important;border:1px solid var(--ui-border)!important;background-color:var(--ui-solid)!important;color:var(--ui-text)!important;text-align:center!important;text-align-last:center!important;padding-left:10px!important;padding-right:10px!important;}
-    #staff-view-recap button[onclick="triggerCustomPrint()"].recap-export-control{border:1px solid #1E3A8A!important;background:#1E3A8A!important;color:#fff!important;box-shadow:0 3px 9px rgba(15,23,42,.12)!important;}
-    #staff-view-recap button[onclick="triggerCustomPrint()"].recap-export-control:hover{background:#172554!important;border-color:#172554!important;}
-    #staff-view-recap button[onclick="exportRecapToExcel()"].recap-export-control{border:1px solid #0f766e!important;background:#0f766e!important;color:#fff!important;box-shadow:0 3px 9px rgba(15,23,42,.12)!important;}
-    #staff-view-recap button[onclick="exportRecapToExcel()"].recap-export-control:hover{background:#115e59!important;}
+    #staff-view-recap button[onclick="triggerCustomPrint()"].recap-export-control{border:1px solid #00236F!important;background:#00236F!important;color:#fff!important;box-shadow:0 3px 9px rgba(15,23,42,.12)!important;}
+    #staff-view-recap button[onclick="triggerCustomPrint()"].recap-export-control:hover{background:#1E3A8A!important;border-color:#1E3A8A!important;}
+    #staff-view-recap button[onclick="exportRecapToExcel()"].recap-export-control{border:1px solid #15803D!important;background:#15803D!important;color:#fff!important;box-shadow:0 3px 9px rgba(15,23,42,.12)!important;}
+    #staff-view-recap button[onclick="exportRecapToExcel()"].recap-export-control:hover{background:#166534!important;}
     @media(max-width:767px){#staff-view-recap .recap-export-controls{grid-template-columns:repeat(2,minmax(0,1fr))!important;}#staff-view-recap .recap-export-control{padding-left:8px!important;padding-right:8px!important;font-size:11px!important;}}
   </style>
 
@@ -582,7 +582,7 @@
     background: var(--ui-solid) !important;
     color: var(--ui-text) !important;
     padding: 8px 16px !important;
-    border-radius: 9999px !important;
+    border-radius: 12px !important;
     font-weight: 600 !important;
   }
   #auth-nav-area button:hover {
@@ -594,11 +594,11 @@
   #public-zone > .hidden.md\:grid {
     background: var(--ui-surface-container) !important;
     border: 1px solid var(--ui-border) !important;
-    border-radius: 9999px !important;
+    border-radius: 16px !important;
     padding: 4px !important;
   }
   #public-zone > .hidden.md\:grid > button {
-    border-radius: 9999px !important;
+    border-radius: 12px !important;
     min-height: 40px !important;
     font-weight: 600 !important;
   }
@@ -621,7 +621,7 @@
     background-color: #00236F !important;
     border-color: #00236F !important;
     color: #FFFFFF !important;
-    border-radius: 9999px !important;
+    border-radius: 12px !important;
     font-weight: 600 !important;
   }
   #btn-submit-reg:hover:not(:disabled),
@@ -631,6 +631,7 @@
   .recap-print-button:hover:not(:disabled) {
     background-color: #1E3A8A !important;
     border-color: #1E3A8A !important;
+    color: #FFFFFF !important;
   }
   button:disabled {
     background-color: var(--ui-surface-container) !important;
@@ -639,11 +640,11 @@
     opacity: 0.72 !important;
   }
 
-  /* === Staff Navigation (Desktop Pill & Mobile Floating Pill) === */
+  /* === Staff Navigation (Desktop & Mobile Floating Container) === */
   #desktop-staff-navigation {
     background: var(--ui-surface) !important;
     border: 1px solid color-mix(in srgb, var(--ui-border) 70%, transparent) !important;
-    border-radius: 9999px !important;
+    border-radius: 16px !important;
     box-shadow: var(--ui-shadow) !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
@@ -657,7 +658,7 @@
     gap: 4px !important;
   }
   .staff-nav-btn {
-    border-radius: 9999px !important;
+    border-radius: 12px !important;
     color: var(--ui-muted) !important;
     font-weight: 600 !important;
     flex: 1 1 0 !important;
@@ -677,7 +678,7 @@
   .mobile-glass-nav {
     background: #1E3A8A !important;
     border: 1px solid rgba(255, 255, 255, 0.16) !important;
-    border-radius: 9999px !important;
+    border-radius: 16px !important;
     box-shadow: 0 10px 30px rgba(0, 35, 111, 0.25) !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
@@ -737,6 +738,17 @@
     background: var(--ui-surface-low) !important;
     border: 1px solid color-mix(in srgb, var(--ui-border) 55%, transparent) !important;
   }
+  .ticket-title { color: var(--ui-text) !important; }
+  .ticket-muted { color: var(--ui-muted) !important; }
+  .ticket-code-accent { color: var(--ui-primary) !important; }
+  .ticket-secondary-btn {
+    background: var(--ui-solid) !important;
+    color: var(--ui-text) !important;
+    border: 1px solid var(--ui-border) !important;
+  }
+  .ticket-secondary-btn:hover {
+    background: var(--ui-surface-low) !important;
+  }
   .calendar-dot { width: 6px !important; height: 6px !important; border-radius: 9999px !important; display: inline-block !important; }
   .calendar-dot.done { background: #15803D !important; }
   .calendar-dot.live { background: #B45309 !important; }
@@ -761,9 +773,6 @@
   <header class="bg-white border-b border-stone-200 sticky top-0 z-30 no-print">
     <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3 min-w-0">
-        <div id="nav-app-fallback-icon" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#1E3A8A] text-white flex items-center justify-center shrink-0 shadow-sm">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path><path d="M13 5v2m0 10v2m0-8v2"></path></svg>
-        </div>
         <img id="nav-app-logo" src alt="Logo" class="hidden w-10 h-10 object-contain rounded-xl border border-stone-100 bg-white p-1 shrink-0">
         <div class="min-w-0">
           <h1 id="nav-app-title" class="text-[13px] sm:text-base font-bold text-stone-800 leading-tight">Portal Registrasi Kegiatan</h1>
@@ -771,14 +780,14 @@
         </div>
       </div>
       <div class="flex items-center gap-2 sm:gap-3 ml-auto">
-        <button type="button" id="theme-mode-switch" role="switch" aria-checked="false" aria-label="Ganti ke mode gelap" title="Ganti tema terang/gelap" onclick="toggleThemeMode()" class="theme-switch inline-flex items-center gap-2 rounded-full px-3 py-2">
+        <button type="button" id="theme-mode-switch" role="switch" aria-checked="false" aria-label="Ganti ke mode gelap" title="Ganti tema terang/gelap" onclick="toggleThemeMode()" class="theme-switch inline-flex items-center gap-2 rounded-xl px-3 py-2">
           <svg class="theme-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
           <span class="theme-switch-track" aria-hidden="true"><span class="theme-switch-thumb"></span></span>
           <svg class="theme-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"></path></svg>
           <span class="theme-switch-label">Tema</span>
         </button>
         <div id="auth-nav-area" class="flex items-center gap-2">
-        <button type="button" onclick="openLoginModal()" class="text-xs font-medium px-4 py-2 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 transition">
+        <button type="button" onclick="openLoginModal()" class="text-xs font-semibold px-4 py-2 rounded-xl border border-[#C5C5D3] dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-[#F4F3FA] dark:hover:bg-slate-700 text-[#1A1B21] dark:text-slate-100 transition">
           Login
         </button>
         </div>
@@ -792,11 +801,11 @@
     <!-- ==================== ZONA PUBLIK (PESERTA) ==================== -->
     <section id="public-zone" class="max-w-3xl mx-auto no-print">
       <!-- Tab Publik untuk Desktop (md ke atas) -->
-      <div class="hidden md:grid grid-cols-2 gap-2 p-1 bg-stone-200/80 rounded-xl mb-5">
-        <button type="button" id="tab-btn-register" onclick="switchPublicTab(&#39;register&#39;)" class="py-2 text-xs sm:text-sm font-medium rounded-lg bg-white text-teal-800 shadow-sm transition">
+      <div class="hidden md:grid grid-cols-2 gap-1.5 p-1.5 bg-white dark:bg-slate-900 border border-[#C5C5D3]/70 dark:border-slate-700/70 rounded-2xl mb-5 shadow-sm">
+        <button type="button" id="tab-btn-register" onclick="switchPublicTab(&#39;register&#39;)" class="py-2.5 text-xs sm:text-sm font-semibold rounded-xl bg-[#00236F] text-white shadow-sm transition">
           Formulir Pendaftaran
         </button>
-        <button type="button" id="tab-btn-check" onclick="switchPublicTab(&#39;check&#39;)" class="py-2 text-xs sm:text-sm font-medium rounded-lg text-stone-600 hover:text-stone-800 transition">
+        <button type="button" id="tab-btn-check" onclick="switchPublicTab(&#39;check&#39;)" class="py-2.5 text-xs sm:text-sm font-semibold rounded-xl text-[#444651] dark:text-slate-300 hover:bg-[#F4F3FA] dark:hover:bg-slate-800 hover:text-[#1A1B21] dark:hover:text-white transition">
           Cek Tiket / Unduh QR
         </button>
       </div>
@@ -853,7 +862,7 @@
 
           <div id="dynamic-fields-container" class="space-y-4"></div>
 
-          <button type="submit" id="btn-submit-reg" class="w-full py-3 rounded-xl bg-teal-700 hover:bg-teal-800 disabled:bg-stone-300 text-white font-medium text-sm transition shadow-sm">
+          <button type="submit" id="btn-submit-reg" class="w-full py-3 rounded-xl bg-[#00236F] hover:bg-[#1E3A8A] disabled:bg-stone-300 text-white font-semibold text-sm transition shadow-sm">
             Daftar &amp; Terbitkan QR-Code
           </button>
         </form>
@@ -865,7 +874,7 @@
         <p class="text-xs text-stone-500 mb-4">Masukkan Kode Unik atau Nomor Telp yang didaftarkan untuk menampilkan kembali tiket Anda.</p>
         <form onsubmit="handleCheckTicket(event)" class="flex flex-col sm:flex-row gap-2">
           <input type="text" id="check-query" required placeholder="Contoh: KEG2026-4821 atau 08123456789" class="flex-1 px-4 py-3 text-sm rounded-xl border border-stone-300 focus:outline-none focus:border-teal-600">
-          <button type="submit" id="btn-check-ticket" class="px-5 py-3 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-sm font-medium transition">
+          <button type="submit" id="btn-check-ticket" class="px-5 py-3 rounded-xl bg-[#00236F] hover:bg-[#1E3A8A] text-white text-sm font-semibold transition shadow-sm">
             Cari Tiket
           </button>
         </form>
@@ -873,26 +882,59 @@
       </div>
 
       <!-- HASIL TIKET & QR-CODE -->
-      <div id="view-ticket-result" class="hidden mt-5 card-soft rounded-2xl p-5 sm:p-6 text-center">
-        <span class="inline-block px-3 py-1 text-xs font-semibold rounded-full bg-emerald-50 text-emerald-700 mb-2">Pendaftaran Berhasil</span>
-        <h3 id="ticket-agenda-name" class="text-base font-bold text-stone-800">Nama Agenda</h3>
-        <p class="text-xs text-stone-700 mt-1 font-medium">
-          Simpan QR-Code ini dan akan digunakan pada saat check-in agenda kegiatan sebagai bukti kehadiran.
-        </p>
-
+      <div id="view-ticket-result" class="hidden mt-5 card-soft rounded-2xl p-5 sm:p-7">
         <div id="qr-hidden-box" class="hidden"></div>
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+          <div class="md:col-span-6 text-left flex flex-col gap-3">
+            <div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold rounded-full bg-[#DCFCE7] text-[#14532D]">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">check_circle</span>
+                E-Ticket Diterbitkan
+              </span>
+              <h3 id="ticket-agenda-name" class="ticket-title text-lg sm:text-xl font-bold mt-3 leading-snug">Nama Agenda</h3>
+              <p class="ticket-muted text-xs sm:text-sm mt-1.5 leading-relaxed">
+                Simpan E-Ticket ini dan tunjukkan QR-Code kepada panitia saat check-in sebagai bukti kehadiran.
+              </p>
+            </div>
 
-        <div class="my-4 flex justify-center">
-          <img id="ticket-preview-img" alt="E-Ticket QR-Code" class="max-w-[295px] w-full rounded-xl border border-stone-200 shadow-sm">
-        </div>
+            <div class="tonal-subcard rounded-2xl p-4 space-y-2.5 text-xs">
+              <div class="flex items-center justify-between gap-2 pb-2 border-b border-stone-200">
+                <span class="ticket-muted font-medium">Kode Tiket</span>
+                <span id="ticket-summary-code" class="ticket-code-accent font-mono font-bold text-sm">-</span>
+              </div>
+              <div>
+                <span class="ticket-muted text-[11px] block">Nama Peserta</span>
+                <span id="ticket-summary-name" class="ticket-title font-bold text-sm block">-</span>
+                <span id="ticket-summary-instansi" class="ticket-muted block mt-0.5">-</span>
+              </div>
+              <div class="grid grid-cols-1 gap-1.5 pt-1 border-t border-stone-200">
+                <div>
+                  <span class="ticket-muted text-[11px] block">Waktu</span>
+                  <span id="ticket-summary-time" class="ticket-title font-medium">-</span>
+                </div>
+                <div>
+                  <span class="ticket-muted text-[11px] block">Lokasi</span>
+                  <span id="ticket-summary-location" class="ticket-title font-medium">-</span>
+                </div>
+              </div>
+            </div>
 
-        <div class="flex flex-col sm:flex-row gap-2 justify-center">
-          <button type="button" onclick="downloadTicketJpg()" class="px-5 py-3 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-medium transition">
-            Download QR-Code (.JPG)
-          </button>
-          <button type="button" onclick="resetPublicView()" class="px-5 py-3 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-sm font-medium transition">
-            Kembali ke Formulir
-          </button>
+            <div class="flex flex-col gap-2.5 pt-1">
+              <button type="button" onclick="downloadTicketJpg()" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#00236F] hover:bg-[#1E3A8A] text-white text-xs sm:text-sm font-semibold whitespace-nowrap transition shadow-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+                Download E-Ticket (.JPG)
+              </button>
+              <button type="button" onclick="resetPublicView()" class="ticket-secondary-btn w-full inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition">
+                Kembali ke Formulir
+              </button>
+            </div>
+          </div>
+
+          <div class="md:col-span-6 flex justify-center">
+            <div class="tonal-subcard p-4 rounded-2xl shadow-sm">
+              <img id="ticket-preview-img" alt="E-Ticket QR-Code" class="max-w-[300px] w-full rounded-xl shadow-sm bg-[#F4F5FA]">
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -900,7 +942,7 @@
     <!-- ==================== ZONA INTERNAL (PANITIA & ADMIN) ==================== -->
     <section id="staff-zone" class="hidden space-y-5">
       <!-- MENU NAVIGASI STAFF UNTUK DESKTOP (md ke atas) -->
-      <div id="desktop-staff-navigation" class="hidden md:flex items-center justify-between gap-3 p-2.5 rounded-full border border-slate-200/70 bg-white/75 shadow-sm backdrop-blur-xl no-print">
+      <div id="desktop-staff-navigation" class="hidden md:flex items-center justify-between gap-3 p-2.5 rounded-2xl border border-slate-200/70 bg-white/75 shadow-sm backdrop-blur-xl no-print">
         <div class="flex flex-wrap items-center gap-1.5">
           <button type="button" id="nav-dashboard" onclick="switchStaffTab(&#39;dashboard&#39;)" class="staff-nav-btn px-4 py-2.5 text-xs font-semibold ui-primary-active">Beranda</button>
           <button type="button" id="nav-scanner" onclick="switchStaffTab(&#39;scanner&#39;)" class="staff-nav-btn px-4 py-2.5 text-xs font-medium">Scan</button>
@@ -925,9 +967,9 @@
           <span id="profile-username-label" class="text-xs font-mono text-stone-500"></span>
         </div>
         <form id="own-profile-form" onsubmit="handleSaveOwnProfile(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div><label class="block text-xs text-stone-600 mb-1">Nama Pengguna</label><input id="own-profile-name" required class="w-full px-3 py-2 text-sm rounded-lg border border-stone-300"></div>
-          <div><label class="block text-xs text-stone-600 mb-1">Password Baru (kosongkan jika tidak diubah)</label><div class="relative"><input id="own-profile-password" type="password" autocomplete="new-password" placeholder="Minimal 6 karakter" class="w-full px-3 py-2 pr-11 text-sm rounded-lg border border-stone-300"><button type="button" onclick="togglePasswordVisibility(&#39;own-profile-password&#39;, this)" class="absolute inset-y-0 right-2 flex items-center text-stone-500" aria-label="Tampilkan password"></button></div></div>
-          <div class="flex items-end"><button id="btn-save-own-profile" type="submit" class="w-full px-4 py-2 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-sm">Simpan Profil</button></div>
+          <div><label class="block text-xs text-stone-600 mb-1">Nama Pengguna</label><input id="own-profile-name" required class="w-full px-3 py-2 text-sm rounded-xl border border-stone-300"></div>
+          <div><label class="block text-xs text-stone-600 mb-1">Password Baru (kosongkan jika tidak diubah)</label><div class="relative"><input id="own-profile-password" type="password" autocomplete="new-password" placeholder="Minimal 6 karakter" class="w-full px-3 py-2 pr-11 text-sm rounded-xl border border-stone-300"><button type="button" onclick="togglePasswordVisibility(&#39;own-profile-password&#39;, this)" class="absolute inset-y-0 right-2 flex items-center text-stone-500" aria-label="Tampilkan password"></button></div></div>
+          <div class="flex items-end"><button id="btn-save-own-profile" type="submit" class="w-full px-4 py-2.5 rounded-xl bg-[#00236F] hover:bg-[#1E3A8A] text-white text-sm font-semibold">Simpan Profil</button></div>
         </form>
         <p id="own-profile-message" class="hidden mt-2 text-xs" role="status" aria-live="polite"></p>
       </div>
@@ -941,7 +983,7 @@
               <span id="dashboard-greeting-text">Selamat datang, </span><span id="dashboard-greeting-name" class="greeting-name"></span>
             </h2>
           </div>
-          <button type="button" onclick="switchStaffTab(&#39;scanner&#39;)" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#00236F] hover:bg-[#1E3A8A] text-white text-xs sm:text-sm font-semibold shadow-sm transition shrink-0">
+          <button type="button" onclick="switchStaffTab(&#39;scanner&#39;)" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#00236F] hover:bg-[#1E3A8A] text-white text-xs sm:text-sm font-semibold shadow-sm transition shrink-0">
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">qr_code_scanner</span>
             <span>Mulai Scan QR</span>
           </button>
@@ -1077,26 +1119,18 @@
             </div>
 
             <div class="flex flex-wrap justify-center gap-2">
-              <button type="button" onclick="startQrScanner()" class="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-full bg-[#00236F] hover:bg-[#1E3A8A] text-white transition">
-                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">videocam</span>
+              <button type="button" onclick="startQrScanner()" class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-5 py-2.5 text-xs font-semibold rounded-xl bg-[#00236F] hover:bg-[#1E3A8A] text-white transition shadow-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">videocam</span>
                 <span>Aktifkan Kamera</span>
-              </button>
-              <button type="button" onclick="stopQrScanner()" class="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-full border border-stone-300 bg-stone-100 hover:bg-stone-200 text-stone-700 transition">
-                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">videocam_off</span>
-                <span>Matikan</span>
-              </button>
-              <button type="button" id="btn-camera-diagnostic" onclick="diagnoseCameraAccess()" class="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-full border border-stone-300 bg-white hover:bg-stone-50 text-stone-700 transition">
-                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">build</span>
-                <span>Periksa Kamera</span>
               </button>
             </div>
             <div id="camera-diagnostic-result" class="hidden rounded-xl border border-stone-200 bg-stone-50 p-3 text-xs text-stone-700" role="status" aria-live="polite"></div>
 
             <div class="pt-3 border-t border-stone-200/60 flex flex-col gap-2">
-              <label for="manual-ticket-code" class="text-xs font-semibold text-stone-700">Check-in Manual (Kode Tiket)</label>
+              <label for="manual-ticket-code" class="text-xs font-semibold text-stone-700 dark:text-slate-200">Check-in Manual (Kode Tiket)</label>
               <div class="flex gap-2">
                 <input type="text" id="manual-ticket-code" placeholder="Contoh: KEG2026-4821" class="flex-1 px-3 py-2 text-sm font-mono rounded-xl border border-stone-300 uppercase">
-                <button type="button" onclick="submitManualScan()" class="px-5 py-2 text-xs font-semibold rounded-full bg-[#00236F] hover:bg-[#1E3A8A] text-white shrink-0 transition">Validasi</button>
+                <button type="button" onclick="submitManualScan()" class="px-5 py-2.5 text-xs font-semibold rounded-xl bg-[#00236F] hover:bg-[#1E3A8A] text-white shrink-0 transition shadow-sm">Validasi</button>
               </div>
             </div>
           </article>
@@ -1105,19 +1139,19 @@
           <article class="lg:col-span-7 card-soft rounded-2xl p-5 flex flex-col gap-4">
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h3 class="text-sm sm:text-base font-bold text-stone-800">Daftar Seluruh Peserta</h3>
-                <p class="text-xs text-stone-500">Status kehadiran diperbarui setelah proses check-in.</p>
+                <h3 class="text-sm sm:text-base font-bold text-stone-800 dark:text-slate-100">Daftar Seluruh Peserta</h3>
+                <p class="text-xs text-stone-500 dark:text-slate-400">Status kehadiran diperbarui setelah proses check-in.</p>
               </div>
-              <button type="button" onclick="onScannerAgendaChange()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-stone-300 bg-white hover:bg-stone-50 text-stone-700 text-xs font-semibold transition">
+              <button type="button" onclick="onScannerAgendaChange()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#C5C5D3] dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-[#F4F3FA] dark:hover:bg-slate-700 text-[#1A1B21] dark:text-slate-100 text-xs font-semibold transition">
                 <span class="material-symbols-outlined text-[16px]" aria-hidden="true">refresh</span>
                 <span>Muat Ulang</span>
               </button>
             </div>
 
             <div class="flex flex-wrap gap-2" role="group" aria-label="Filter status kehadiran">
-              <button type="button" onclick="setAttendanceFilter(&#39;Semua&#39;)" id="filter-attendance-all" class="px-4 py-1.5 rounded-full text-xs font-semibold bg-[#00236F] text-white transition">Semua</button>
-              <button type="button" onclick="setAttendanceFilter(&#39;Hadir&#39;)" id="filter-attendance-hadir" class="px-4 py-1.5 rounded-full text-xs font-semibold bg-stone-100 text-stone-700 transition">Hadir</button>
-              <button type="button" onclick="setAttendanceFilter(&#39;Belum Hadir&#39;)" id="filter-attendance-belum" class="px-4 py-1.5 rounded-full text-xs font-semibold bg-stone-100 text-stone-700 transition">Belum Hadir</button>
+              <button type="button" onclick="setAttendanceFilter(&#39;Semua&#39;)" id="filter-attendance-all" class="px-4 py-1.5 rounded-xl text-xs font-semibold bg-[#00236F] text-white transition">Semua</button>
+              <button type="button" onclick="setAttendanceFilter(&#39;Hadir&#39;)" id="filter-attendance-hadir" class="px-4 py-1.5 rounded-xl text-xs font-semibold bg-[#F4F3FA] dark:bg-slate-800 text-[#1A1B21] dark:text-slate-200 border border-[#C5C5D3]/60 dark:border-slate-700 transition">Hadir</button>
+              <button type="button" onclick="setAttendanceFilter(&#39;Belum Hadir&#39;)" id="filter-attendance-belum" class="px-4 py-1.5 rounded-xl text-xs font-semibold bg-[#F4F3FA] dark:bg-slate-800 text-[#1A1B21] dark:text-slate-200 border border-[#C5C5D3]/60 dark:border-slate-700 transition">Belum Hadir</button>
             </div>
 
             <div class="overflow-x-auto">
@@ -1170,17 +1204,17 @@
           </div>
 
           <div class="recap-export-controls grid grid-cols-2 lg:grid-cols-4 gap-2.5 pt-3 border-t border-slate-200/70 dark:border-slate-700/70">
-            <select id="print-paper-size" onchange="updatePreviewLayoutMeta()" title="Ukuran Kertas" class="rounded-full border border-[#C5C5D3] dark:border-slate-700 bg-[#F4F3FA] dark:bg-slate-800 px-4 py-2.5 text-xs font-semibold text-[#1A1B21] dark:text-slate-100 text-center">
+            <select id="print-paper-size" onchange="updatePreviewLayoutMeta()" title="Ukuran Kertas" class="rounded-xl border border-[#C5C5D3] dark:border-slate-700 bg-[#F4F3FA] dark:bg-slate-800 px-4 py-2.5 text-xs font-semibold text-[#1A1B21] dark:text-slate-100 text-center">
               <option value="A4">Kertas A4</option><option value="F4">Kertas F4 (215x330mm)</option>
             </select>
-            <select id="print-orientation" onchange="updatePreviewLayoutMeta()" title="Orientasi Cetak" class="rounded-full border border-[#C5C5D3] dark:border-slate-700 bg-[#F4F3FA] dark:bg-slate-800 px-4 py-2.5 text-xs font-semibold text-[#1A1B21] dark:text-slate-100 text-center">
+            <select id="print-orientation" onchange="updatePreviewLayoutMeta()" title="Orientasi Cetak" class="rounded-xl border border-[#C5C5D3] dark:border-slate-700 bg-[#F4F3FA] dark:bg-slate-800 px-4 py-2.5 text-xs font-semibold text-[#1A1B21] dark:text-slate-100 text-center">
               <option value="portrait">Portrait</option><option value="landscape">Landscape</option>
             </select>
-            <button type="button" onclick="triggerCustomPrint()" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-[#00236F] hover:bg-[#1E3A8A] text-white text-xs font-semibold transition shadow-sm">
+            <button type="button" onclick="triggerCustomPrint()" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#00236F] hover:bg-[#1E3A8A] text-white text-xs font-semibold transition shadow-sm">
               <span class="material-symbols-outlined text-[18px]" aria-hidden="true">print</span>
               <span>Cetak Laporan</span>
             </button>
-            <button type="button" onclick="exportRecapToExcel()" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-[#15803D] hover:bg-[#166534] text-white text-xs font-semibold transition shadow-sm">
+            <button type="button" onclick="exportRecapToExcel()" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#15803D] hover:bg-[#166534] text-white text-xs font-semibold transition shadow-sm">
               <span class="material-symbols-outlined text-[18px]" aria-hidden="true">table_view</span>
               <span>Export Excel</span>
             </button>
@@ -1278,15 +1312,15 @@
             <p class="text-xs sm:text-sm text-[#444651] dark:text-slate-400">Kelola jadwal, kuota peserta, dan tautan pendaftaran publik.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <button type="button" onclick="switchStaffTab(&#39;archive&#39;)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-[#C5C5D3] dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-[#F4F3FA] dark:hover:bg-slate-800 text-[#1A1B21] dark:text-slate-200 text-xs font-semibold transition">
+            <button type="button" onclick="switchStaffTab(&#39;archive&#39;)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#C5C5D3] dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-[#F4F3FA] dark:hover:bg-slate-800 text-[#1A1B21] dark:text-slate-100 text-xs font-semibold transition">
               <span class="material-symbols-outlined text-[16px]" aria-hidden="true">inventory_2</span>
               <span>Arsip</span>
             </button>
-            <button type="button" onclick="copyMainStaticLink()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-[#C5C5D3] dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-[#F4F3FA] dark:hover:bg-slate-800 text-[#00236F] dark:text-[#B6C4FF] text-xs font-semibold transition">
+            <button type="button" onclick="copyMainStaticLink()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#C5C5D3] dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-[#F4F3FA] dark:hover:bg-slate-800 text-[#00236F] dark:text-[#B6C4FF] text-xs font-semibold transition">
               <span class="material-symbols-outlined text-[16px]" aria-hidden="true">link</span>
               <span>Salin Link Utama</span>
             </button>
-            <button type="button" id="btn-new-agenda" onclick="openAgendaEditor()" class="hidden inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#00236F] hover:bg-[#1E3A8A] text-white text-xs font-semibold shadow-sm transition">
+            <button type="button" id="btn-new-agenda" onclick="openAgendaEditor()" class="hidden inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#00236F] hover:bg-[#1E3A8A] text-white text-xs font-semibold shadow-sm transition">
               <span class="material-symbols-outlined text-[17px]" aria-hidden="true">add</span>
               <span>Buat Agenda Baru</span>
             </button>
@@ -1369,14 +1403,14 @@
                   <h4 class="text-xs font-bold text-stone-800">Kolom Tambahan Formulir</h4>
                   <p class="text-xs text-stone-500">Di luar 4 kolom wajib (Nama Lengkap, Email, Nomor Telp, Asal Lembaga/Instansi).</p>
                 </div>
-                <button type="button" onclick="addDynamicFieldRow()" class="px-3 py-2 rounded-lg bg-stone-800 text-white text-xs font-medium">+ Tambah Kolom</button>
+                <button type="button" onclick="addDynamicFieldRow()" class="px-3 py-2 rounded-xl bg-slate-800 dark:bg-slate-700 hover:bg-slate-900 dark:hover:bg-slate-600 text-white text-xs font-semibold transition">+ Tambah Kolom</button>
               </div>
               <div id="dynamic-builder-list" class="space-y-2.5"></div>
             </div>
 
             <div class="flex justify-end gap-2 pt-3 border-t border-stone-100">
-              <button type="button" onclick="closeAgendaEditor()" class="px-4 py-2 rounded-xl bg-stone-100 text-stone-700 text-xs font-medium">Batal</button>
-              <button type="submit" id="btn-save-agenda" class="px-5 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-medium">Simpan Agenda</button>
+              <button type="button" onclick="closeAgendaEditor()" class="px-4 py-2 rounded-xl bg-[#F4F3FA] dark:bg-slate-800 text-[#1A1B21] dark:text-slate-200 border border-[#C5C5D3]/70 dark:border-slate-700 text-xs font-semibold hover:bg-slate-200/70 dark:hover:bg-slate-700 transition">Batal</button>
+              <button type="submit" id="btn-save-agenda" class="px-5 py-2 rounded-xl bg-[#00236F] hover:bg-[#1E3A8A] text-white text-xs font-semibold transition">Simpan Agenda</button>
             </div>
           </form>
         </div>
@@ -1424,8 +1458,8 @@
               </div>
             </div>
             <div class="sm:col-span-12 flex justify-end gap-2 pt-1">
-              <button type="button" onclick="resetUserForm()" class="px-4 py-2 rounded-lg bg-stone-200 text-stone-700 text-xs font-medium">Reset</button>
-              <button type="submit" id="btn-save-user" class="px-4 py-2 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-medium">Simpan Akun</button>
+              <button type="button" onclick="resetUserForm()" class="px-4 py-2 rounded-xl bg-[#F4F3FA] dark:bg-slate-800 text-[#1A1B21] dark:text-slate-200 border border-[#C5C5D3]/70 dark:border-slate-700 text-xs font-semibold hover:bg-slate-200/70 dark:hover:bg-slate-700 transition">Reset</button>
+              <button type="submit" id="btn-save-user" class="px-4 py-2 rounded-xl bg-[#00236F] hover:bg-[#1E3A8A] text-white text-xs font-semibold transition">Simpan Akun</button>
             </div>
           </form>
 
@@ -1448,7 +1482,7 @@
 
       <!-- SUB-VIEW 5: PENGATURAN KOP, LOGO, KOLOM LAPORAN & TANDA TANGAN (ADMIN ONLY) -->
       <div id="staff-view-archive" class="hidden space-y-5 no-print">
-        <div class="card-soft rounded-2xl p-5 flex items-center justify-between gap-3"><div><h2 class="text-base font-bold">Arsip Agenda</h2><p class="text-xs text-stone-500">Agenda yang diarsipkan tetap menyimpan peserta, tiket, dan riwayat check-in.</p></div><button type="button" onclick="loadArchivedAgendas()" class="archive-action bg-slate-100 text-slate-700">Muat Ulang</button></div>
+        <div class="card-soft rounded-2xl p-5 flex items-center justify-between gap-3"><div><h2 class="text-base font-bold">Arsip Agenda</h2><p class="text-xs text-stone-500">Agenda yang diarsipkan tetap menyimpan peserta, tiket, dan riwayat check-in.</p></div><button type="button" onclick="loadArchivedAgendas()" class="archive-action rounded-xl bg-[#F4F3FA] dark:bg-slate-800 text-[#1A1B21] dark:text-slate-200 border border-[#C5C5D3]/70 dark:border-slate-700 font-semibold hover:bg-slate-200/70 dark:hover:bg-slate-700 transition">Muat Ulang</button></div>
         <div id="archive-agenda-list" class="space-y-3"><p class="text-sm text-stone-500">Memuat arsip...</p></div>
       </div>
       <div id="staff-view-settings" class="hidden space-y-5 no-print">
@@ -1561,7 +1595,7 @@
           </div>
 
           <div class="flex justify-end pt-3 border-t border-stone-100">
-            <button type="submit" id="btn-save-settings" class="px-5 py-3 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-medium">
+            <button type="submit" id="btn-save-settings" class="px-5 py-3 rounded-xl bg-[#00236F] hover:bg-[#1E3A8A] text-white text-xs font-semibold transition">
               Simpan
             </button>
           </div>
@@ -1611,15 +1645,15 @@
     <div class="card-soft max-w-sm w-full p-6 sm:p-7 shadow-2xl" style="border-radius:24px">
       <div class="flex flex-col items-center text-center mb-5"><img id="login-app-logo" src alt="Logo aplikasi" class="hidden w-16 h-16 object-contain mb-3"><h2 id="login-app-title" class="text-base font-bold text-stone-800 mb-3">Portal Registrasi Kegiatan</h2><h3 class="text-sm font-bold tracking-[.16em] text-stone-800">LOGIN</h3></div>
       <form onsubmit="handleStaffLogin(event)" class="space-y-4">
-        <input type="text" id="login-user" required autocomplete="username" placeholder="Username" class="w-full px-4 py-3 text-sm rounded-2xl border border-stone-300">
+        <input type="text" id="login-user" required autocomplete="username" placeholder="Username" class="w-full px-4 py-3 text-sm rounded-xl border border-stone-300">
         <div class="relative">
-          <input type="password" id="login-pass" required autocomplete="current-password" placeholder="Password / PIN" class="w-full px-4 py-3 pr-16 text-sm rounded-2xl border border-stone-300">
+          <input type="password" id="login-pass" required autocomplete="current-password" placeholder="Password / PIN" class="w-full px-4 py-3 pr-16 text-sm rounded-xl border border-stone-300">
           <button type="button" onclick="togglePasswordVisibility(&#39;login-pass&#39;, this)" class="absolute inset-y-0 right-3 flex items-center text-stone-500" aria-label="Tampilkan password"></button>
         </div>
         <p id="login-error" class="hidden text-xs text-rose-600"></p>
         <div class="grid grid-cols-2 gap-2 pt-1">
-          <button type="button" onclick="closeLoginModal()" class="px-4 py-3 text-sm font-semibold bg-slate-100 text-slate-700">Batal</button>
-          <button type="submit" id="btn-login-submit" class="px-4 py-3 text-sm font-semibold bg-blue-900 text-white">Login</button>
+          <button type="button" onclick="closeLoginModal()" class="px-4 py-3 rounded-xl text-sm font-semibold bg-[#F4F3FA] dark:bg-slate-800 text-[#1A1B21] dark:text-slate-200 border border-[#C5C5D3]/70 dark:border-slate-700 hover:bg-slate-200/70 dark:hover:bg-slate-700 transition">Batal</button>
+          <button type="submit" id="btn-login-submit" class="px-4 py-3 rounded-xl text-sm font-semibold bg-[#00236F] hover:bg-[#1E3A8A] text-white transition">Login</button>
         </div>
       </form>
     </div>
@@ -1640,7 +1674,7 @@
         <p><span class="text-stone-500">Petugas:</span> <strong id="pop-petugas"></strong></p>
       </div>
 
-      <button type="button" id="btn-confirm-scan-popup" onclick="confirmAndCloseScanPopup()" class="mt-5 w-full py-3 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-semibold transition">
+      <button type="button" id="btn-confirm-scan-popup" onclick="confirmAndCloseScanPopup()" class="mt-5 w-full py-3 rounded-xl bg-[#00236F] hover:bg-[#1E3A8A] text-white text-sm font-semibold transition">
         Konfirmasi &amp; Lanjut Scan
       </button>
     </div>
@@ -1785,8 +1819,8 @@ inactive: "bg-transparent text-stone-500 hover:bg-slate-100 font-medium"
       const theme = MOBILE_TAB_THEMES[tabKey] || MOBILE_TAB_THEMES.scanner;
       const isStaffBtn = btn.classList.contains("m-staff-btn");
       const baseLayout = isStaffBtn
-        ? "m-staff-btn flex items-center justify-center gap-2 py-2 px-2 rounded-full text-xs transition"
-        : "m-pub-btn flex items-center justify-center gap-2 py-2 px-2 rounded-full text-xs transition";
+        ? "m-staff-btn flex items-center justify-center gap-2 py-2 px-2 rounded-xl text-xs transition"
+        : "m-pub-btn flex items-center justify-center gap-2 py-2 px-2 rounded-xl text-xs transition";
       btn.className = `${isHidden ? "hidden " : ""}${baseLayout} ${isActive ? "mobile-nav-active" : "mobile-nav-inactive"}`;
       btn.classList.toggle("is-active", !!isActive);
       btn.setAttribute("aria-current", isActive ? "page" : "false");
@@ -2090,45 +2124,245 @@ document.getElementById("print-kop-address").textContent = appSettings.kopAddres
       qrBox.innerHTML = "";
       new QRCode(qrBox, {
         text: ticket.ticketCode, width: 240, height: 240,
-        colorDark: "#111827", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.H
+        colorDark: "#1A1B21", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.H
       });
+
+      const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+      setText("ticket-summary-code", ticket.ticketCode || "-");
+      setText("ticket-summary-name", ticket.nama || "-");
+      setText("ticket-summary-instansi", ticket.instansi || "-");
+      setText("ticket-summary-time", `${formatAgendaDateTime(ticket.eventStartAt)} – ${formatAgendaDateTime(ticket.eventEndAt)}`);
+      setText("ticket-summary-location", ticket.lokasi || "-");
 
       setTimeout(() => {
         const qrCanvas = qrBox.querySelector("canvas");
         const card = document.createElement("canvas");
-        card.width = 600; card.height = 900;
+        card.width = 600; card.height = 1040;
         const ctx = card.getContext("2d");
+
+        const roundRectPath = (x, y, w, h, r) => {
+          const rad = typeof r === "number" ? { tl: r, tr: r, br: r, bl: r } : r;
+          ctx.beginPath();
+          ctx.moveTo(x + rad.tl, y);
+          ctx.lineTo(x + w - rad.tr, y);
+          ctx.quadraticCurveTo(x + w, y, x + w, y + rad.tr);
+          ctx.lineTo(x + w, y + h - rad.br);
+          ctx.quadraticCurveTo(x + w, y + h, x + w - rad.br, y + h);
+          ctx.lineTo(x + rad.bl, y + h);
+          ctx.quadraticCurveTo(x, y + h, x, y + h - rad.bl);
+          ctx.lineTo(x, y + rad.tl);
+          ctx.quadraticCurveTo(x, y, x + rad.tl, y);
+          ctx.closePath();
+        };
+
+        const wrapLines = (text, maxWidth, font, maxLines = 2) => {
+          ctx.font = font;
+          const words = String(text || "-").trim().split(/\s+/);
+          const lines = [];
+          let current = "";
+          for (let i = 0; i < words.length; i++) {
+            const word = words[i];
+            const test = current ? current + " " + word : word;
+            if (ctx.measureText(test).width <= maxWidth) {
+              current = test;
+            } else {
+              if (lines.length === maxLines - 1) {
+                let clipped = current || word;
+                while (clipped.length > 3 && ctx.measureText(clipped + "...").width > maxWidth) {
+                  clipped = clipped.slice(0, -1).trim();
+                }
+                lines.push(clipped + "...");
+                current = "";
+                break;
+              }
+              if (current) lines.push(current);
+              current = word;
+            }
+          }
+          if (current && lines.length < maxLines) lines.push(current);
+          return lines.length ? lines : ["-"];
+        };
+
+        const drawDashedLine = (y) => {
+          ctx.save();
+          ctx.setLineDash([6, 5]);
+          ctx.strokeStyle = "#94A3B8";
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(64, y);
+          ctx.lineTo(536, y);
+          ctx.stroke();
+          ctx.restore();
+        };
+
         const drawTicket = logoImage => {
-          ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, 600, 900);
-          ctx.fillStyle = "#1e3a8a"; ctx.fillRect(0, 0, 600, 175);
+          // Outer soft background
+          ctx.fillStyle = "#F4F5FA";
+          ctx.fillRect(0, 0, 600, 1040);
+
+          const rx = 36;
+          const rw = 528;
+          const topY = 28;
+          const botY = 1012;
+          const toothW = 16;
+          const toothH = 12;
+
+          // Receipt paper path with top & bottom sawtooth edges
+          ctx.save();
+          ctx.shadowColor = "rgba(15, 23, 42, 0.10)";
+          ctx.shadowBlur = 18;
+          ctx.shadowOffsetY = 6;
+
+          ctx.beginPath();
+          ctx.moveTo(rx, topY + toothH);
+          for (let x = rx; x < rx + rw; x += toothW) {
+            const nextX = Math.min(x + toothW, rx + rw);
+            const midX = (x + nextX) / 2;
+            ctx.lineTo(midX, topY);
+            ctx.lineTo(nextX, topY + toothH);
+          }
+          ctx.lineTo(rx + rw, botY - toothH);
+          for (let x = rx + rw; x > rx; x -= toothW) {
+            const prevX = Math.max(x - toothW, rx);
+            const midX = (x + prevX) / 2;
+            ctx.lineTo(midX, botY);
+            ctx.lineTo(prevX, botY - toothH);
+          }
+          ctx.closePath();
+          ctx.fillStyle = "#FFFFFF";
+          ctx.fill();
+          ctx.restore();
+
+          // Subtle side border on receipt body
+          ctx.strokeStyle = "#E2E4EC";
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(rx, topY + toothH);
+          ctx.lineTo(rx, botY - toothH);
+          ctx.moveTo(rx + rw, topY + toothH);
+          ctx.lineTo(rx + rw, botY - toothH);
+          ctx.stroke();
+
+          // Header Struk (only system logo if present, no custom icon)
+          let headerY = 74;
           if (logoImage) {
             try {
-              const maxLogo = 64;
+              const maxLogo = 52;
               const scale = Math.min(maxLogo / logoImage.width, maxLogo / logoImage.height, 1);
-              const logoWidth = logoImage.width * scale;
-              const logoHeight = logoImage.height * scale;
-              ctx.drawImage(logoImage, (600 - logoWidth) / 2, 16 + (64 - logoHeight) / 2, logoWidth, logoHeight);
+              const lw = logoImage.width * scale;
+              const lh = logoImage.height * scale;
+              ctx.drawImage(logoImage, 300 - lw / 2, 54, lw, lh);
+              headerY = 128;
             } catch (_) {}
           }
-          ctx.fillStyle = "#ffffff"; ctx.textAlign = "center";
-          ctx.font = "bold 24px sans-serif"; ctx.fillText("E-TICKET PENDAFTARAN KEGIATAN", 300, 120);
-          ctx.font = "18px sans-serif"; ctx.fillText(String(ticket.agendaName || "").slice(0, 48), 300, 152);
-          if (qrCanvas) ctx.drawImage(qrCanvas, 188, 200, 224, 224);
-          ctx.fillStyle = "#1e3a8a"; ctx.font = "bold 32px monospace"; ctx.fillText(ticket.ticketCode, 300, 472);
-          ctx.fillStyle = "#374151"; ctx.font = "bold 16px sans-serif"; ctx.fillText("WAKTU KEGIATAN", 300, 512);
-          ctx.font = "16px sans-serif";
-          ctx.fillText("Mulai: " + formatAgendaDateTime(ticket.eventStartAt), 300, 540);
-          ctx.fillText("Selesai: " + formatAgendaDateTime(ticket.eventEndAt), 300, 564);
-          ctx.font = "bold 16px sans-serif"; ctx.fillText("LOKASI KEGIATAN", 300, 600);
-          ctx.font = "16px sans-serif"; ctx.fillText(String(ticket.lokasi || "-").slice(0, 70), 300, 628);
-          ctx.strokeStyle = "#e5e7eb"; ctx.beginPath(); ctx.moveTo(64, 656); ctx.lineTo(536, 656); ctx.stroke();
-          ctx.fillStyle = "#1f2937"; ctx.font = "bold 24px sans-serif"; ctx.fillText(String(ticket.nama || "").slice(0, 38), 300, 704);
-          ctx.fillStyle = "#4b5563"; ctx.font = "16px sans-serif"; ctx.fillText(String(ticket.instansi || "").slice(0, 44), 300, 724);
-          ctx.fillStyle = "#374151"; ctx.font = "16px sans-serif";
-          ctx.fillText("Simpan QR-Code ini dan gunakan saat check-in", 300, 784);
-          ctx.fillText("agenda kegiatan sebagai bukti kehadiran.", 300, 808);
-          ctx.fillStyle = "#6b7280"; ctx.font = "12px sans-serif";
-          ctx.fillText("(Hanya berlaku untuk 1 kali pemindaian)", 300, 832);
+
+          ctx.textAlign = "center";
+          ctx.fillStyle = "#00236F";
+          ctx.font = "800 20px 'Mulish', sans-serif";
+          ctx.fillText(String(appSettings.appName || "Portal Registrasi Kegiatan").toUpperCase().slice(0, 34), 300, headerY);
+
+          ctx.fillStyle = "#444651";
+          ctx.font = "500 14px 'Spline Sans Mono', monospace";
+          ctx.fillText("E-TICKET / BUKTI PENDAFTARAN", 300, headerY + 26);
+
+          let curY = headerY + 50;
+          drawDashedLine(curY);
+          curY += 32;
+
+          // Key-Value Receipt Rows: Event Info
+          const drawRow = (label, value, valueColor = "#1A1B21", isBold = false, maxLines = 1) => {
+            ctx.textAlign = "left";
+            ctx.fillStyle = "#444651";
+            ctx.font = "500 15px 'Spline Sans Mono', monospace";
+            ctx.fillText(label, 64, curY);
+
+            const valFont = `${isBold ? "700" : "500"} 15px 'Spline Sans Mono', monospace`;
+            const lines = wrapLines(value, 330, valFont, maxLines);
+            ctx.textAlign = "right";
+            ctx.fillStyle = valueColor;
+            ctx.font = valFont;
+            lines.forEach((line, idx) => {
+              ctx.fillText(line, 536, curY + idx * 21);
+            });
+            curY += Math.max(1, lines.length) * 21 + 10;
+          };
+
+          drawRow("NO. TIKET", ticket.ticketCode || "-", "#00236F", true, 1);
+          drawRow("KEGIATAN", ticket.agendaName || "Agenda Kegiatan", "#1A1B21", true, 2);
+          drawRow("MULAI", formatAgendaDateTime(ticket.eventStartAt), "#1A1B21", false, 1);
+          drawRow("SELESAI", formatAgendaDateTime(ticket.eventEndAt), "#1A1B21", false, 1);
+          drawRow("LOKASI", ticket.lokasi || "-", "#1A1B21", false, 2);
+
+          curY += 4;
+          drawDashedLine(curY);
+          curY += 32;
+
+          // Participant Info
+          drawRow("PESERTA", ticket.nama || "-", "#1A1B21", true, 1);
+          drawRow("INSTANSI", ticket.instansi || "-", "#1A1B21", false, 2);
+
+          // Status Pill Row
+          ctx.textAlign = "left";
+          ctx.fillStyle = "#444651";
+          ctx.font = "500 15px 'Spline Sans Mono', monospace";
+          ctx.fillText("STATUS", 64, curY);
+
+          const statusText = "TERDAFTAR • 1x SCAN";
+          ctx.font = "700 13px 'Spline Sans Mono', monospace";
+          const pillW = ctx.measureText(statusText).width + 24;
+          ctx.save();
+          roundRectPath(536 - pillW, curY - 19, pillW, 26, 6);
+          ctx.fillStyle = "#DCFCE7";
+          ctx.fill();
+          ctx.restore();
+          ctx.textAlign = "right";
+          ctx.fillStyle = "#14532D";
+          ctx.fillText(statusText, 536 - 12, curY - 1);
+
+          curY += 26;
+          drawDashedLine(curY);
+          curY += 24;
+
+          // QR Code Center
+          const qrBoxSize = 236;
+          const qrBoxX = (600 - qrBoxSize) / 2;
+          ctx.save();
+          roundRectPath(qrBoxX, curY, qrBoxSize, qrBoxSize, 18);
+          ctx.fillStyle = "#F4F3FA";
+          ctx.fill();
+          ctx.lineWidth = 1.5;
+          ctx.strokeStyle = "#C5C5D3";
+          ctx.stroke();
+          roundRectPath(qrBoxX + 12, curY + 12, qrBoxSize - 24, qrBoxSize - 24, 12);
+          ctx.fillStyle = "#FFFFFF";
+          ctx.fill();
+          ctx.restore();
+          if (qrCanvas) ctx.drawImage(qrCanvas, qrBoxX + 20, curY + 20, qrBoxSize - 40, qrBoxSize - 40);
+
+          curY += qrBoxSize + 34;
+          ctx.textAlign = "center";
+          ctx.fillStyle = "#00236F";
+          ctx.font = "700 22px 'Spline Sans Mono', monospace";
+          ctx.fillText(`* ${ticket.ticketCode || "-"} *`, 300, curY);
+
+          curY += 24;
+          drawDashedLine(curY);
+          curY += 30;
+
+          // Receipt Footer
+          ctx.fillStyle = "#1A1B21";
+          ctx.font = "700 15px 'Spline Sans Mono', monospace";
+          ctx.fillText("TERIMA KASIH", 300, curY);
+
+          ctx.fillStyle = "#444651";
+          ctx.font = "500 13px 'Spline Sans Mono', monospace";
+          ctx.fillText("Tunjukkan struk E-Ticket ini kepada panitia", 300, curY + 24);
+          ctx.fillText("saat check-in kehadiran.", 300, curY + 42);
+
+          ctx.fillStyle = "#64748B";
+          ctx.font = "500 12px 'Spline Sans Mono', monospace";
+          ctx.fillText("-- SAH TANPA TANDA TANGAN --", 300, curY + 68);
+
           currentTicketDataUrl = card.toDataURL("image/jpeg", 0.92);
           const safeName = String(ticket.nama || "Peserta").replace(/[^\w\s-]/g, "").trim().replace(/\s+/g, "_");
           currentTicketFilename = `QR_${ticket.ticketCode}_${safeName}.jpg`;
@@ -2170,11 +2404,11 @@ document.getElementById("print-kop-address").textContent = appSettings.kopAddres
       const mBtnChk = document.getElementById("m-tab-check");
 
       if (tab === "register") {
-        btnReg.className = "py-2 text-xs sm:text-sm font-medium rounded-lg bg-white text-teal-800 shadow-sm transition";
-        btnChk.className = "py-2 text-xs sm:text-sm font-medium rounded-lg text-stone-600 hover:text-stone-800 transition";
+        btnReg.className = "py-2.5 text-xs sm:text-sm font-semibold rounded-xl bg-[#00236F] text-white shadow-sm transition";
+        btnChk.className = "py-2.5 text-xs sm:text-sm font-semibold rounded-xl text-[#444651] dark:text-slate-300 hover:bg-[#F4F3FA] dark:hover:bg-slate-800 hover:text-[#1A1B21] dark:hover:text-white transition";
       } else {
-        btnChk.className = "py-2 text-xs sm:text-sm font-medium rounded-lg bg-white text-indigo-800 shadow-sm transition";
-        btnReg.className = "py-2 text-xs sm:text-sm font-medium rounded-lg text-stone-600 hover:text-stone-800 transition";
+        btnChk.className = "py-2.5 text-xs sm:text-sm font-semibold rounded-xl bg-[#00236F] text-white shadow-sm transition";
+        btnReg.className = "py-2.5 text-xs sm:text-sm font-semibold rounded-xl text-[#444651] dark:text-slate-300 hover:bg-[#F4F3FA] dark:hover:bg-slate-800 hover:text-[#1A1B21] dark:hover:text-white transition";
       }
 
       applyMobileNavState(mBtnReg, tab === "register", "register");
@@ -2449,7 +2683,7 @@ if (currentStaff && currentStaff.role === "Admin") populateSettingsForm();
         if (!res || !res.ok) { target.textContent = res?.message || "Gagal memuat arsip."; return; }
         const list = res.agendas || [];
         if (!list.length) { target.innerHTML = '<div class="archive-list-card text-sm text-stone-500">Belum ada agenda yang diarsipkan.</div>'; return; }
-        target.innerHTML = list.map(ag => `<article class="archive-list-card"><div class="flex flex-wrap items-center gap-2"><span class="text-xs font-mono">${escapeHtml(ag.eventId)}</span><strong class="text-sm">${escapeHtml(ag.namaAgenda)}</strong><span class="archive-status-badge">Diarsipkan</span></div><p class="text-xs text-stone-500 mt-2">${escapeHtml(ag.tanggal || "-")} • ${escapeHtml(ag.lokasi || "-")} • Pendaftar ${Number(ag.registeredCount || 0)} • Hadir ${Number(ag.hadirCount || 0)}</p><p class="text-xs text-stone-500 mt-1">Diarsipkan: ${escapeHtml(ag.archivedAt || "-")} oleh ${escapeHtml(ag.archivedBy || "-")}</p><div class="flex flex-wrap gap-2 mt-3"><button class="archive-action bg-sky-50 text-sky-800" onclick="openArchivedRecap('${escapeHtml(ag.eventId)}')">Lihat Detail & Rekap</button>${currentStaff?.role === "Admin" ? `<button class="archive-action bg-emerald-50 text-emerald-800" onclick="restoreAgenda('${escapeHtml(ag.eventId)}')">Keluarkan dari Arsip</button><button class="archive-action bg-slate-100 text-slate-700" onclick="showArchiveLog('${escapeHtml(ag.eventId)}')">Riwayat Arsip</button>` : ""}</div></article>`).join("");
+        target.innerHTML = list.map(ag => `<article class="archive-list-card"><div class="flex flex-wrap items-center gap-2"><span class="text-xs font-mono">${escapeHtml(ag.eventId)}</span><strong class="text-sm">${escapeHtml(ag.namaAgenda)}</strong><span class="archive-status-badge">Diarsipkan</span></div><p class="text-xs text-stone-500 mt-2">${escapeHtml(ag.tanggal || "-")} • ${escapeHtml(ag.lokasi || "-")} • Pendaftar ${Number(ag.registeredCount || 0)} • Hadir ${Number(ag.hadirCount || 0)}</p><p class="text-xs text-stone-500 mt-1">Diarsipkan: ${escapeHtml(ag.archivedAt || "-")} oleh ${escapeHtml(ag.archivedBy || "-")}</p><div class="flex flex-wrap gap-2 mt-3"><button class="archive-action bg-[#00236F] text-white hover:bg-[#1E3A8A]" onclick="openArchivedRecap('${escapeHtml(ag.eventId)}')">Lihat Detail & Rekap</button>${currentStaff?.role === "Admin" ? `<button class="archive-action bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200 border border-emerald-200/80 dark:border-emerald-800" onclick="restoreAgenda('${escapeHtml(ag.eventId)}')">Keluarkan dari Arsip</button><button class="archive-action bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700" onclick="showArchiveLog('${escapeHtml(ag.eventId)}')">Riwayat Arsip</button>` : ""}</div></article>`).join("");
       }).withFailureHandler(err => { target.textContent = err?.message || "Gagal memuat arsip."; }).getArchivedAgendasForStaff(currentStaffToken);
     }
     function archiveAgenda(eventId) {
@@ -2708,7 +2942,9 @@ if (currentStaff && currentStaff.role === "Admin") populateSettingsForm();
       const filters = { "Semua": "filter-attendance-all", "Hadir": "filter-attendance-hadir", "Belum Hadir": "filter-attendance-belum" };
       Object.keys(filters).forEach(key => {
         const el = document.getElementById(filters[key]);
-        el.className = key === attendanceFilter ? "px-3 py-2 rounded-lg text-xs bg-teal-700 text-white" : "px-3 py-2 rounded-lg text-xs bg-stone-100 text-stone-700";
+        el.className = key === attendanceFilter
+          ? "px-3 py-2 rounded-xl text-xs font-semibold bg-[#00236F] text-white transition"
+          : "px-3 py-2 rounded-xl text-xs font-semibold bg-[#F4F3FA] dark:bg-slate-800 text-[#1A1B21] dark:text-slate-200 border border-[#C5C5D3]/70 dark:border-slate-700 hover:bg-slate-200/70 dark:hover:bg-slate-700 transition";
       });
       const tbody = document.getElementById("checkin-history-tbody");
       if (message) { tbody.innerHTML = `<tr><td colspan="7" class="py-4 text-center text-rose-600">${escapeHtml(message)}</td></tr>`; return; }
@@ -3193,9 +3429,9 @@ if (currentStaff && currentStaff.role === "Admin") populateSettingsForm();
               ${isClosedManual && ag.closeReason ? `<p class="text-[11px] text-amber-700 dark:text-amber-300">Alasan: ${escapeHtml(ag.closeReason)}</p>` : ""}
             </div>
             <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-slate-200/70 dark:border-slate-700/70">
-              ${isAdmin ? `<button type="button" onclick="openAgendaEditor(staffAgendas[${idx}])" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full border border-[#C5C5D3] dark:border-slate-700 text-[#1A1B21] dark:text-slate-200 text-xs font-semibold hover:bg-[#F4F3FA] dark:hover:bg-slate-800 transition"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">edit</span>Edit</button>` : ""}
-              <button type="button" onclick="copyMainStaticLink()" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full border border-[#C5C5D3] dark:border-slate-700 text-[#1A1B21] dark:text-slate-200 text-xs font-semibold hover:bg-[#F4F3FA] dark:hover:bg-slate-800 transition"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">link</span>Salin Link</button>
-              ${isAdmin ? `<button type="button" onclick="archiveAgenda('${escapeHtml(ag.eventId)}')" class="ml-auto inline-flex items-center gap-1 px-3 py-1.5 rounded-full border border-[#C5C5D3] dark:border-slate-700 text-[#444651] dark:text-slate-300 text-xs font-semibold hover:bg-amber-50 hover:text-amber-800 dark:hover:bg-amber-950/40 dark:hover:text-amber-300 transition"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">archive</span>Arsipkan</button>` : ""}
+              ${isAdmin ? `<button type="button" onclick="openAgendaEditor(staffAgendas[${idx}])" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-[#C5C5D3] dark:border-slate-700 text-[#1A1B21] dark:text-slate-200 text-xs font-semibold hover:bg-[#F4F3FA] dark:hover:bg-slate-800 transition"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">edit</span>Edit</button>` : ""}
+              <button type="button" onclick="copyMainStaticLink()" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-[#C5C5D3] dark:border-slate-700 text-[#1A1B21] dark:text-slate-200 text-xs font-semibold hover:bg-[#F4F3FA] dark:hover:bg-slate-800 transition"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">link</span>Salin Link</button>
+              ${isAdmin ? `<button type="button" onclick="archiveAgenda('${escapeHtml(ag.eventId)}')" class="ml-auto inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-[#C5C5D3] dark:border-slate-700 text-[#444651] dark:text-slate-300 text-xs font-semibold hover:bg-amber-50 hover:text-amber-800 dark:hover:bg-amber-950/40 dark:hover:text-amber-300 transition"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">archive</span>Arsipkan</button>` : ""}
             </div>
           </article>`;
       }).join("");
