@@ -9,7 +9,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     window.tailwind = window.tailwind || {};
-    window.tailwind.config = { darkMode: ['selector', '[data-theme="dark"]'] };
+    window.tailwind.config = { darkMode: ['selector', '[data-theme="dark"], [data-resolved-theme="dark"]'] };
   </script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
   <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js" defer></script>
@@ -66,7 +66,7 @@
     }
   </style>
 
-  <style id="mum-modern-ui" data-stitch-css-vh="9d288611027a2e6b===
+  <style id="mum-modern-ui" data-stitch-css-vh="cf9ee7b95b6de83d===
     :root{color-scheme:light;--ui-bg:#f8fafc;--ui-surface:rgba(255,255,255,.88);--ui-solid:#fff;--ui-text:#0f172a;--ui-muted:#64748b;--ui-border:rgba(148,163,184,.25);--ui-primary:#1e3a8a;--ui-accent:#0ea5e9;--ui-success:#10b981;--ui-warning:#f59e0b;--ui-danger:#ef4444;--ui-shadow:0 12px 32px rgba(15,23,42,.055);--ui-space-1:4px;--ui-space-2:8px;--ui-space-3:12px;--ui-space-4:16px;--ui-space-6:24px;--ui-space-8:32px}
     html[data-theme=&#34;dark&#34;]{color-scheme:dark;--ui-bg:#0b1220;--ui-surface:rgba(20,32,52,.88);--ui-solid:#142033;--ui-text:#e5edf8;--ui-muted:#9aabc2;--ui-border:rgba(148,163,184,.18);--ui-primary:#7da6ff;--ui-accent:#38bdf8;--ui-shadow:0 14px 36px rgba(0,0,0,.22)}
     @media(prefers-color-scheme:dark){html[data-theme=&#34;system&#34;]{color-scheme:dark;--ui-bg:#0b1220;--ui-surface:rgba(20,32,52,.88);--ui-solid:#142033;--ui-text:#e5edf8;--ui-muted:#9aabc2;--ui-border:rgba(148,163,184,.18);--ui-primary:#7da6ff;--ui-accent:#38bdf8;--ui-shadow:0 14px 36px rgba(0,0,0,.22)}}
@@ -83,7 +83,8 @@
     button{border-radius:12px!important;transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease}
     button:disabled{cursor:not-allowed;opacity:.58}
     .ui-primary-active{background:#1e3a8a!important;color:#fff!important;border-color:#1e3a8a!important;box-shadow:0 3px 10px rgba(30,58,138,.16)!important}
-    html[data-theme=&#34;dark&#34;] .ui-primary-active{background:#3158a8!important;border-color:#3158a8!important}
+    html[data-theme=&#34;dark&#34;] .ui-primary-active,
+    html[data-resolved-theme=&#34;dark&#34;] .ui-primary-active{background:#3158a8!important;border-color:#3158a8!important}
     .ui-page-title{font-size:clamp(1.15rem,2vw,1.45rem);font-weight:750;letter-spacing:-.025em;color:var(--ui-text)}
     .ui-greeting{font-family:Georgia,&#39;Times New Roman&#39;,serif;font-size:clamp(1.45rem,3vw,2rem);font-weight:600;letter-spacing:-.025em;line-height:1.2;color:var(--ui-text)}
     .dashboard-stat{min-height:112px;display:flex;flex-direction:column;justify-content:space-between}
@@ -113,10 +114,12 @@
     .theme-switch:hover{border-color:rgba(14,165,233,.48);color:var(--ui-primary)}
     .theme-switch-track{width:34px;height:19px;border-radius:999px;background:#cbd5e1;padding:2px;display:inline-flex;align-items:center;transition:background .2s ease}
     .theme-switch-thumb{width:15px;height:15px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(15,23,42,.25);transform:translateX(0);transition:transform .2s ease}
-    html[data-theme=&#34;dark&#34;] .theme-switch-track{background:#2563eb}
-    html[data-theme=&#34;dark&#34;] .theme-switch-thumb{transform:translateX(15px)}
+    html[data-theme=&#34;dark&#34;] .theme-switch-track,
+    html[data-resolved-theme=&#34;dark&#34;] .theme-switch-track{background:#2563eb}
+    html[data-theme=&#34;dark&#34;] .theme-switch-thumb,
+    html[data-resolved-theme=&#34;dark&#34;] .theme-switch-thumb{transform:translateX(15px)}
     .theme-switch-label{font-size:11px;font-weight:600;white-space:nowrap}
-    @media(max-width:420px){.theme-switch{gap:5px;padding:7px}.theme-switch-label{display:none}.theme-switch-track{width:31px}.theme-switch-thumb{width:13px;height:13px}html[data-theme=&#34;dark&#34;] .theme-switch-thumb{transform:translateX(14px)}}
+    @media(max-width:420px){.theme-switch{gap:5px;padding:7px}.theme-switch-label{display:none}.theme-switch-track{width:31px}.theme-switch-thumb{width:13px;height:13px}html[data-theme=&#34;dark&#34;] .theme-switch-thumb,html[data-resolved-theme=&#34;dark&#34;] .theme-switch-thumb{transform:translateX(14px)}}
     #staff-zone.profile-page-active &gt; div.hidden.md\:flex{display:none!important}
     .profile-page-active #staff-view-dashboard,.profile-page-active #staff-dashboard-summary,.profile-page-active #staff-view-scanner,.profile-page-active #staff-view-recap,.profile-page-active #staff-view-agendas,.profile-page-active #staff-view-archive,.profile-page-active #staff-view-users,.profile-page-active #staff-view-settings,.profile-page-active .staff-nav-btn{display:none!important}
     .profile-page-card{min-height:min(68vh,620px);max-width:880px;margin:clamp(18px,5vh,52px) auto 30px;padding:clamp(18px,4vw,32px)!important}
@@ -130,15 +133,18 @@
     .mobile-glass-nav .m-active-dot{display:none!important}
     .card-soft input,.card-soft select,.card-soft textarea{min-height:44px;border-radius:14px}
     .profile-page-card{border-radius:24px!important}
-    html[data-theme=&#34;dark&#34;] .dashboard-calendar-day.is-selected{background:rgba(125,166,255,.18)!important;box-shadow:inset 0 0 0 1px rgba(125,166,255,.35)}
-    @media print{html,body{background:#fff!important;color:#000!important}html[data-theme=&#34;dark&#34;],html[data-theme=&#34;system&#34;]{color-scheme:light;--ui-bg:#fff;--ui-surface:#fff;--ui-solid:#fff;--ui-text:#000;--ui-muted:#333;--ui-border:#ddd}body *{color:inherit} .preview-paper{background:#fff!important}}
+    html[data-theme=&#34;dark&#34;] .dashboard-calendar-day.is-selected,
+    html[data-resolved-theme=&#34;dark&#34;] .dashboard-calendar-day.is-selected{background:rgba(125,166,255,.18)!important;box-shadow:inset 0 0 0 1px rgba(125,166,255,.35)}
+    @media print{html,body{background:#fff!important;color:#000!important}html[data-theme=&#34;dark&#34;],html[data-resolved-theme=&#34;dark&#34;],html[data-theme=&#34;system&#34;]{color-scheme:light;--ui-bg:#fff;--ui-surface:#fff;--ui-solid:#fff;--ui-text:#000;--ui-muted:#333;--ui-border:#ddd}body *{color:inherit} .preview-paper{background:#fff!important}}
 
     /* Revisi 5.1.1: restrained glass layered + navigation and dashboard refinement */
     #desktop-staff-navigation{background:rgba(255,255,255,.76)!important;border-color:rgba(148,163,184,.25)!important;box-shadow:0 8px 26px rgba(15,23,42,.06)!important;backdrop-filter:blur(18px) saturate(145%);-webkit-backdrop-filter:blur(18px) saturate(145%)}
-    html[data-theme=&#34;dark&#34;] #desktop-staff-navigation{background:rgba(20,32,52,.82)!important;border-color:var(--ui-border)!important}
+    html[data-theme=&#34;dark&#34;] #desktop-staff-navigation,
+    html[data-resolved-theme=&#34;dark&#34;] #desktop-staff-navigation{background:rgba(20,32,52,.82)!important;border-color:var(--ui-border)!important}
     .staff-nav-btn{border-radius:12px!important;color:var(--ui-muted);white-space:nowrap}
     .staff-nav-btn.ui-primary-active{background:#1e3a8a!important;color:#fff!important}
-    html[data-theme=&#34;dark&#34;] .staff-nav-btn.ui-primary-active{background:#3158a8!important;color:#fff!important}
+    html[data-theme=&#34;dark&#34;] .staff-nav-btn.ui-primary-active,
+    html[data-resolved-theme=&#34;dark&#34;] .staff-nav-btn.ui-primary-active{background:#3158a8!important;color:#fff!important}
     .dashboard-stat{position:relative;min-height:148px;overflow:hidden;justify-content:flex-end;padding:18px!important}
     .dashboard-icon{display:none!important}
     .dashboard-value-wrap{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}
@@ -150,7 +156,8 @@
     input:not([type=checkbox]):not([type=radio]):not([type=file]),select{border-radius:12px!important;min-height:44px}
     textarea{border-radius:12px!important;min-height:88px}
     .mobile-glass-nav{background:rgba(30,58,138,.94)!important;border:1px solid rgba(255,255,255,.18)!important;border-radius:16px!important;box-shadow:0 12px 34px rgba(30,58,138,.30)!important;backdrop-filter:blur(22px) saturate(150%)!important;-webkit-backdrop-filter:blur(22px) saturate(150%)!important;padding:6px!important;min-height:58px;align-items:center}
-    html[data-theme=&#34;dark&#34;] .mobile-glass-nav{background:rgba(23,47,112,.96)!important;border-color:rgba(255,255,255,.16)!important}
+    html[data-theme=&#34;dark&#34;] .mobile-glass-nav,
+    html[data-resolved-theme=&#34;dark&#34;] .mobile-glass-nav{background:rgba(23,47,112,.96)!important;border-color:rgba(255,255,255,.16)!important}
     .mobile-nav-items{display:flex!important;align-items:center;justify-content:space-around;width:100%;gap:4px!important}
     .mobile-glass-nav .m-staff-btn,.mobile-glass-nav .m-pub-btn{height:44px;min-height:44px!important;width:44px;min-width:44px;flex:0 0 44px;border-radius:12px!important;color:#fff!important;background:transparent!important;padding:0 10px!important;gap:8px!important;overflow:hidden;white-space:nowrap;transition:width .24s ease,flex-basis .24s ease,background-color .24s ease,color .24s ease,transform .24s ease}
     .mobile-glass-nav .m-staff-btn svg,.mobile-glass-nav .m-pub-btn svg{width:20px!important;height:20px!important;flex:0 0 20px;stroke:currentColor}
@@ -182,7 +189,8 @@
     button{border-radius:12px!important;transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease}
     button:disabled{cursor:not-allowed;opacity:.58}
     .ui-primary-active{background:#1e3a8a!important;color:#fff!important;border-color:#1e3a8a!important;box-shadow:0 3px 10px rgba(30,58,138,.16)!important}
-    html[data-theme="dark"] .ui-primary-active{background:#3158a8!important;border-color:#3158a8!important}
+    html[data-theme="dark"] .ui-primary-active,
+    html[data-resolved-theme="dark"] .ui-primary-active{background:#3158a8!important;border-color:#3158a8!important}
     .ui-page-title{font-size:clamp(1.15rem,2vw,1.45rem);font-weight:750;letter-spacing:-.025em;color:var(--ui-text)}
     .ui-greeting{font-family:Georgia,'Times New Roman',serif;font-size:clamp(1.45rem,3vw,2rem);font-weight:600;letter-spacing:-.025em;line-height:1.2;color:var(--ui-text)}
     .dashboard-stat{min-height:112px;display:flex;flex-direction:column;justify-content:space-between}
@@ -212,10 +220,12 @@
     .theme-switch:hover{border-color:rgba(14,165,233,.48);color:var(--ui-primary)}
     .theme-switch-track{width:34px;height:19px;border-radius:999px;background:#cbd5e1;padding:2px;display:inline-flex;align-items:center;transition:background .2s ease}
     .theme-switch-thumb{width:15px;height:15px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(15,23,42,.25);transform:translateX(0);transition:transform .2s ease}
-    html[data-theme="dark"] .theme-switch-track{background:#2563eb}
-    html[data-theme="dark"] .theme-switch-thumb{transform:translateX(15px)}
+    html[data-theme="dark"] .theme-switch-track,
+    html[data-resolved-theme="dark"] .theme-switch-track{background:#2563eb}
+    html[data-theme="dark"] .theme-switch-thumb,
+    html[data-resolved-theme="dark"] .theme-switch-thumb{transform:translateX(15px)}
     .theme-switch-label{font-size:11px;font-weight:600;white-space:nowrap}
-    @media(max-width:420px){.theme-switch{gap:5px;padding:7px}.theme-switch-label{display:none}.theme-switch-track{width:31px}.theme-switch-thumb{width:13px;height:13px}html[data-theme="dark"] .theme-switch-thumb{transform:translateX(14px)}}
+    @media(max-width:420px){.theme-switch{gap:5px;padding:7px}.theme-switch-label{display:none}.theme-switch-track{width:31px}.theme-switch-thumb{width:13px;height:13px}html[data-theme="dark"] .theme-switch-thumb,html[data-resolved-theme="dark"] .theme-switch-thumb{transform:translateX(14px)}}
     #staff-zone.profile-page-active > div.hidden.md\:flex{display:none!important}
     .profile-page-active #staff-view-dashboard,.profile-page-active #staff-dashboard-summary,.profile-page-active #staff-view-scanner,.profile-page-active #staff-view-recap,.profile-page-active #staff-view-agendas,.profile-page-active #staff-view-archive,.profile-page-active #staff-view-users,.profile-page-active #staff-view-settings,.profile-page-active .staff-nav-btn{display:none!important}
     .profile-page-card{min-height:min(696px,620px);max-width:880px;margin:clamp(18px,51px,52px) auto 30px;padding:clamp(18px,4vw,32px)!important}
@@ -229,15 +239,18 @@
     .mobile-glass-nav .m-active-dot{display:none!important}
     .card-soft input,.card-soft select,.card-soft textarea{min-height:44px;border-radius:14px}
     .profile-page-card{border-radius:24px!important}
-    html[data-theme="dark"] .dashboard-calendar-day.is-selected{background:rgba(125,166,255,.18)!important;box-shadow:inset 0 0 0 1px rgba(125,166,255,.35)}
-    @media print{html,body{background:#fff!important;color:#000!important}html[data-theme="dark"],html[data-theme="system"]{color-scheme:light;--ui-bg:#fff;--ui-surface:#fff;--ui-solid:#fff;--ui-text:#000;--ui-muted:#333;--ui-border:#ddd}body *{color:inherit} .preview-paper{background:#fff!important}}
+    html[data-theme="dark"] .dashboard-calendar-day.is-selected,
+    html[data-resolved-theme="dark"] .dashboard-calendar-day.is-selected{background:rgba(125,166,255,.18)!important;box-shadow:inset 0 0 0 1px rgba(125,166,255,.35)}
+    @media print{html,body{background:#fff!important;color:#000!important}html[data-theme="dark"],html[data-resolved-theme="dark"],html[data-theme="system"]{color-scheme:light;--ui-bg:#fff;--ui-surface:#fff;--ui-solid:#fff;--ui-text:#000;--ui-muted:#333;--ui-border:#ddd}body *{color:inherit} .preview-paper{background:#fff!important}}
 
     /* Revisi 5.1.1: restrained glass layered + navigation and dashboard refinement */
     #desktop-staff-navigation{background:rgba(255,255,255,.76)!important;border-color:rgba(148,163,184,.25)!important;box-shadow:0 8px 26px rgba(15,23,42,.06)!important;backdrop-filter:blur(18px) saturate(145%);-webkit-backdrop-filter:blur(18px) saturate(145%)}
-    html[data-theme="dark"] #desktop-staff-navigation{background:rgba(20,32,52,.82)!important;border-color:var(--ui-border)!important}
+    html[data-theme="dark"] #desktop-staff-navigation,
+    html[data-resolved-theme="dark"] #desktop-staff-navigation{background:rgba(20,32,52,.82)!important;border-color:var(--ui-border)!important}
     .staff-nav-btn{border-radius:12px!important;color:var(--ui-muted);white-space:nowrap}
     .staff-nav-btn.ui-primary-active{background:#1e3a8a!important;color:#fff!important}
-    html[data-theme="dark"] .staff-nav-btn.ui-primary-active{background:#3158a8!important;color:#fff!important}
+    html[data-theme="dark"] .staff-nav-btn.ui-primary-active,
+    html[data-resolved-theme="dark"] .staff-nav-btn.ui-primary-active{background:#3158a8!important;color:#fff!important}
     .dashboard-stat{position:relative;min-height:148px;overflow:hidden;justify-content:flex-end;padding:18px!important}
     .dashboard-icon{display:none!important}
     .dashboard-value-wrap{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}
@@ -249,7 +262,8 @@
     input:not([type=checkbox]):not([type=radio]):not([type=file]),select{border-radius:12px!important;min-height:44px}
     textarea{border-radius:12px!important;min-height:88px}
     .mobile-glass-nav{background:rgba(30,58,138,.94)!important;border:1px solid rgba(255,255,255,.18)!important;border-radius:16px!important;box-shadow:0 12px 34px rgba(30,58,138,.30)!important;backdrop-filter:blur(22px) saturate(150%)!important;-webkit-backdrop-filter:blur(22px) saturate(150%)!important;padding:6px!important;min-height:58px;align-items:center}
-    html[data-theme="dark"] .mobile-glass-nav{background:rgba(23,47,112,.96)!important;border-color:rgba(255,255,255,.16)!important}
+    html[data-theme="dark"] .mobile-glass-nav,
+    html[data-resolved-theme="dark"] .mobile-glass-nav{background:rgba(23,47,112,.96)!important;border-color:rgba(255,255,255,.16)!important}
     .mobile-nav-items{display:flex!important;align-items:center;justify-content:space-around;width:100%;gap:4px!important}
     .mobile-glass-nav .m-staff-btn,.mobile-glass-nav .m-pub-btn{height:44px;min-height:44px!important;width:44px;min-width:44px;flex:0 0 44px;border-radius:12px!important;color:#fff!important;background:transparent!important;padding:0 10px!important;gap:8px!important;overflow:hidden;white-space:nowrap;transition:width .24s ease,flex-basis .24s ease,background-color .24s ease,color .24s ease,transform .24s ease}
     .mobile-glass-nav .m-staff-btn svg,.mobile-glass-nav .m-pub-btn svg{width:20px!important;height:20px!important;flex:0 0 20px;stroke:currentColor}
@@ -615,10 +629,10 @@
   #desktop-profile-menu button.text-rose-600 {
     color: #E11D48 !important;
   }
-  html[data-theme="dark"] #desktop-profile-menu button.text-rose-600 {
+  html:is([data-theme="dark"], [data-resolved-theme="dark"]) #desktop-profile-menu button.text-rose-600 {
     color: #FB7185 !important;
   }
-  html[data-theme="dark"] #desktop-profile-menu button.text-rose-600:hover {
+  html:is([data-theme="dark"], [data-resolved-theme="dark"]) #desktop-profile-menu button.text-rose-600:hover {
     background: rgba(225, 29, 72, 0.14) !important;
   }
 
@@ -640,6 +654,18 @@
     border-radius: 16px !important;
     padding: 16px !important;
     margin-bottom: 20px !important;
+  }
+  #registration-form.is-form-disabled {
+    opacity: 0.56 !important;
+    pointer-events: none !important;
+    user-select: none !important;
+  }
+  #registration-form input:disabled,
+  #registration-form select:disabled,
+  #registration-form textarea:disabled {
+    background-color: var(--ui-surface-container) !important;
+    color: var(--ui-muted) !important;
+    cursor: not-allowed !important;
   }
 
   /* === Primary & Secondary Buttons Across All Pages === */
@@ -702,7 +728,7 @@
     color: var(--ui-text) !important;
     background: var(--ui-surface-low) !important;
   }
-  html[data-theme="dark"] .staff-nav-btn.ui-primary-active {
+  html:is([data-theme="dark"], [data-resolved-theme="dark"]) .staff-nav-btn.ui-primary-active {
     background: #1E3A8A !important;
     border-color: #1E3A8A !important;
     color: #FFFFFF !important;
@@ -763,8 +789,8 @@
   }
   .dashboard-stat .stat-value.stat-success { color: #15803D !important; }
   .dashboard-stat .stat-value.stat-warning { color: #B45309 !important; }
-  html[data-theme="dark"] .dashboard-stat .stat-value.stat-success { color: #4ADE80 !important; }
-  html[data-theme="dark"] .dashboard-stat .stat-value.stat-warning { color: #FBBF24 !important; }
+  html:is([data-theme="dark"], [data-resolved-theme="dark"]) .dashboard-stat .stat-value.stat-success { color: #4ADE80 !important; }
+  html:is([data-theme="dark"], [data-resolved-theme="dark"]) .dashboard-stat .stat-value.stat-warning { color: #FBBF24 !important; }
   .dashboard-calendar-day {
     min-width: 36px !important;
     min-height: 36px !important;
@@ -775,7 +801,7 @@
     color: #FFFFFF !important;
     box-shadow: none !important;
   }
-  html[data-theme="dark"] .dashboard-calendar-day.is-selected {
+  html:is([data-theme="dark"], [data-resolved-theme="dark"]) .dashboard-calendar-day.is-selected {
     color: #00236F !important;
   }
   .tonal-subcard {
@@ -797,71 +823,71 @@
   .calendar-dot.done { background: #15803D !important; }
   .calendar-dot.live { background: #B45309 !important; }
   .calendar-dot.upcoming { background: #00236F !important; }
-  html[data-theme="dark"] .calendar-dot.upcoming { background: #B6C4FF !important; }
+  html:is([data-theme="dark"], [data-resolved-theme="dark"]) .calendar-dot.upcoming { background: #B6C4FF !important; }
 
-  /* === Comprehensive Dark Mode Readability & Contrast === */
-  html[data-theme="dark"] input:not([type=checkbox]):not([type=radio]):not([type=file]),
-  html[data-theme="dark"] select,
-  html[data-theme="dark"] textarea {
+  /* === Comprehensive Dark Mode Readability & Contrast (Manual Dark + System Dark) === */
+  html:is([data-theme="dark"], [data-resolved-theme="dark"]) input:not([type=checkbox]):not([type=radio]):not([type=file]),
+  html:is([data-theme="dark"], [data-resolved-theme="dark"]) select,
+  html:is([data-theme="dark"], [data-resolved-theme="dark"]) textarea {
     background-color: var(--ui-solid) !important;
     color: var(--ui-text) !important;
     border-color: var(--ui-border) !important;
     color-scheme: dark;
   }
-  html[data-theme="dark"] input::placeholder,
-  html[data-theme="dark"] textarea::placeholder {
+  html:is([data-theme="dark"], [data-resolved-theme="dark"]) input::placeholder,
+  html:is([data-theme="dark"], [data-resolved-theme="dark"]) textarea::placeholder {
     color: #94A3B8 !important;
     opacity: 1 !important;
   }
-  html[data-theme="dark"] input[readonly] {
+  html:is([data-theme="dark"], [data-resolved-theme="dark"]) input[readonly] {
     background-color: var(--ui-surface-container) !important;
     color: var(--ui-muted) !important;
   }
-  html[data-theme="dark"] input[type="file"] {
+  html:is([data-theme="dark"], [data-resolved-theme="dark"]) input[type="file"] {
     color: var(--ui-muted) !important;
   }
 
   /* Text colors in Dark Mode (excluding white print paper & active mobile white pills) */
-  html[data-theme="dark"] body :is(.text-\[\#1A1B21\], .text-stone-900, .text-slate-900, .text-slate-800):not(#recap-preview-sheet *):not(.mobile-glass-nav .is-active *) {
+  html:is([data-theme="dark"], [data-resolved-theme="dark"]) body :is(.text-\[\#1A1B21\], .text-stone-900, .text-slate-900, .text-slate-800):not(#recap-preview-sheet *):not(.mobile-glass-nav .is-active *) {
     color: var(--ui-text) !important;
   }
-  html[data-theme="dark"] body :is(.text-\[\#444651\], .text-slate-700, .text-slate-600, .text-slate-500):not(#recap-preview-sheet *) {
+  html:is([data-theme="dark"], [data-resolved-theme="dark"]) body :is(.text-\[\#444651\], .text-slate-700, .text-slate-600, .text-slate-500):not(#recap-preview-sheet *) {
     color: var(--ui-muted) !important;
   }
-  html[data-theme="dark"] body .text-\[\#00236F\]:not(#recap-preview-sheet *):not(.bg-\[\#00236F\]):not(.mobile-glass-nav *) {
+  html:is([data-theme="dark"], [data-resolved-theme="dark"]) body .text-\[\#00236F\]:not(#recap-preview-sheet *):not(.bg-\[\#00236F\]):not(.mobile-glass-nav *) {
     color: var(--ui-primary) !important;
   }
-  html[data-theme="dark"] body .text-sky-700:not(#recap-preview-sheet *) {
+  html:is([data-theme="dark"], [data-resolved-theme="dark"]) body .text-sky-700:not(#recap-preview-sheet *) {
     color: #38BDF8 !important;
   }
-  html[data-theme="dark"] body :is(.text-rose-500, .text-rose-600):not(#recap-preview-sheet *) {
+  html:is([data-theme="dark"], [data-resolved-theme="dark"]) body :is(.text-rose-500, .text-rose-600):not(#recap-preview-sheet *) {
     color: #FB7185 !important;
   }
-  html[data-theme="dark"] body :is(.text-emerald-700, .text-emerald-800, .text-emerald-900):not(#recap-preview-sheet *):not(.bg-\[\#DCFCE7\]) {
+  html:is([data-theme="dark"], [data-resolved-theme="dark"]) body :is(.text-emerald-700, .text-emerald-800, .text-emerald-900):not(#recap-preview-sheet *):not(.bg-\[\#DCFCE7\]) {
     color: #6EE7B7 !important;
   }
-  html[data-theme="dark"] body :is(.text-amber-700, .text-amber-800, .text-amber-900):not(#recap-preview-sheet *) {
+  html:is([data-theme="dark"], [data-resolved-theme="dark"]) body :is(.text-amber-700, .text-amber-800, .text-amber-900):not(#recap-preview-sheet *) {
     color: #FCD34D !important;
   }
 
   /* Sub-panels, tonal cards, and secondary buttons in Dark Mode */
-  html[data-theme="dark"] body :is(.bg-\[\#F4F3FA\], .bg-slate-50, .bg-slate-100, .bg-indigo-50\/60):not(#recap-preview-sheet *):not(.mobile-glass-nav *) {
+  html:is([data-theme="dark"], [data-resolved-theme="dark"]) body :is(.bg-\[\#F4F3FA\], .bg-stone-50, .bg-stone-100, .bg-slate-50, .bg-slate-100, .bg-indigo-50\/60):not(#recap-preview-sheet *):not(.mobile-glass-nav *) {
     background-color: var(--ui-surface-low) !important;
     border-color: var(--ui-border) !important;
     color: var(--ui-text) !important;
   }
-  html[data-theme="dark"] body button:is(.bg-white, .bg-\[\#F4F3FA\], .bg-slate-100):not(.mobile-glass-nav *) {
+  html:is([data-theme="dark"], [data-resolved-theme="dark"]) body button:is(.bg-white, .bg-\[\#F4F3FA\], .bg-slate-100):not(.mobile-glass-nav *) {
     background-color: var(--ui-solid) !important;
     border-color: var(--ui-border) !important;
     color: var(--ui-text) !important;
   }
-  html[data-theme="dark"] body button:is(.bg-white, .bg-\[\#F4F3FA\], .bg-slate-100):not(.mobile-glass-nav *):hover {
+  html:is([data-theme="dark"], [data-resolved-theme="dark"]) body button:is(.bg-white, .bg-\[\#F4F3FA\], .bg-slate-100):not(.mobile-glass-nav *):hover {
     background-color: var(--ui-surface-container) !important;
   }
 
   /* Active public tab & mobile glass nav active pill */
-  html[data-theme="dark"] #tab-btn-register.bg-\[\#00236F\],
-  html[data-theme="dark"] #tab-btn-check.bg-\[\#00236F\] {
+  html:is([data-theme="dark"], [data-resolved-theme="dark"]) #tab-btn-register.bg-\[\#00236F\],
+  html:is([data-theme="dark"], [data-resolved-theme="dark"]) #tab-btn-check.bg-\[\#00236F\] {
     background-color: #1E3A8A !important;
     color: #FFFFFF !important;
   }
@@ -872,40 +898,40 @@
   }
 
   /* Status badges & notices in Dark Mode */
-  html[data-theme="dark"] body :is(.bg-emerald-50, .bg-emerald-50\/90, .bg-emerald-100):not(#recap-preview-sheet *) {
+  html:is([data-theme="dark"], [data-resolved-theme="dark"]) body :is(.bg-emerald-50, .bg-emerald-50\/90, .bg-emerald-100):not(#recap-preview-sheet *) {
     background-color: rgba(6, 78, 59, 0.72) !important;
     border-color: #059669 !important;
     color: #A7F3D0 !important;
   }
-  html[data-theme="dark"] body :is(.bg-amber-50, .bg-amber-50\/90, .bg-amber-100):not(#recap-preview-sheet *) {
+  html:is([data-theme="dark"], [data-resolved-theme="dark"]) body :is(.bg-amber-50, .bg-amber-50\/90, .bg-amber-100):not(#recap-preview-sheet *) {
     background-color: rgba(120, 53, 15, 0.72) !important;
     border-color: #D97706 !important;
     color: #FDE68A !important;
   }
-  html[data-theme="dark"] body .bg-indigo-100:not(#recap-preview-sheet *) {
+  html:is([data-theme="dark"], [data-resolved-theme="dark"]) body .bg-indigo-100:not(#recap-preview-sheet *) {
     background-color: rgba(30, 58, 138, 0.60) !important;
     color: #DBEAFE !important;
   }
-  html[data-theme="dark"] body .bg-red-50:not(#recap-preview-sheet *) {
+  html:is([data-theme="dark"], [data-resolved-theme="dark"]) body .bg-red-50:not(#recap-preview-sheet *) {
     background-color: rgba(127, 29, 29, 0.72) !important;
     border-color: #DC2626 !important;
     color: #FECACA !important;
   }
 
   /* Tables & Modals in Dark Mode (outside white #recap-preview-sheet) */
-  html[data-theme="dark"] table:not(#recap-preview-sheet table) thead tr {
+  html:is([data-theme="dark"], [data-resolved-theme="dark"]) table:not(#recap-preview-sheet table) thead tr {
     background-color: var(--ui-surface-low) !important;
     color: var(--ui-text) !important;
     border-color: var(--ui-border) !important;
   }
-  html[data-theme="dark"] table:not(#recap-preview-sheet table) tbody tr,
-  html[data-theme="dark"] table:not(#recap-preview-sheet table) tbody {
+  html:is([data-theme="dark"], [data-resolved-theme="dark"]) table:not(#recap-preview-sheet table) tbody tr,
+  html:is([data-theme="dark"], [data-resolved-theme="dark"]) table:not(#recap-preview-sheet table) tbody {
     border-color: var(--ui-border) !important;
   }
-  html[data-theme="dark"] table:not(#recap-preview-sheet table) tbody td {
+  html:is([data-theme="dark"], [data-resolved-theme="dark"]) table:not(#recap-preview-sheet table) tbody td {
     color: var(--ui-text) !important;
   }
-  html[data-theme="dark"] #scan-confirm-card {
+  html:is([data-theme="dark"], [data-resolved-theme="dark"]) #scan-confirm-card {
     background-color: var(--ui-surface) !important;
     border-color: var(--ui-border) !important;
     color: var(--ui-text) !important;
@@ -1304,10 +1330,22 @@
               </button>
             </div>
 
-            <div class="flex flex-wrap gap-2" role="group" aria-label="Filter status kehadiran">
-              <button type="button" onclick="setAttendanceFilter(&#39;Semua&#39;)" id="filter-attendance-all" class="px-4 py-1.5 rounded-xl text-xs font-semibold bg-[#00236F] text-white transition">Semua</button>
-              <button type="button" onclick="setAttendanceFilter(&#39;Hadir&#39;)" id="filter-attendance-hadir" class="px-4 py-1.5 rounded-xl text-xs font-semibold bg-[#F4F3FA] dark:bg-slate-800 text-[#1A1B21] dark:text-slate-200 border border-[#C5C5D3]/60 dark:border-slate-700 transition">Hadir</button>
-              <button type="button" onclick="setAttendanceFilter(&#39;Belum Hadir&#39;)" id="filter-attendance-belum" class="px-4 py-1.5 rounded-xl text-xs font-semibold bg-[#F4F3FA] dark:bg-slate-800 text-[#1A1B21] dark:text-slate-200 border border-[#C5C5D3]/60 dark:border-slate-700 transition">Belum Hadir</button>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex flex-wrap gap-2" role="group" aria-label="Filter status kehadiran">
+                <button type="button" onclick="setAttendanceFilter(&#39;Semua&#39;)" id="filter-attendance-all" class="px-4 py-1.5 rounded-xl text-xs font-semibold bg-[#00236F] text-white transition">Semua</button>
+                <button type="button" onclick="setAttendanceFilter(&#39;Hadir&#39;)" id="filter-attendance-hadir" class="px-4 py-1.5 rounded-xl text-xs font-semibold bg-[#F4F3FA] dark:bg-slate-800 text-[#1A1B21] dark:text-slate-200 border border-[#C5C5D3]/60 dark:border-slate-700 transition">Hadir</button>
+                <button type="button" onclick="setAttendanceFilter(&#39;Belum Hadir&#39;)" id="filter-attendance-belum" class="px-4 py-1.5 rounded-xl text-xs font-semibold bg-[#F4F3FA] dark:bg-slate-800 text-[#1A1B21] dark:text-slate-200 border border-[#C5C5D3]/60 dark:border-slate-700 transition">Belum Hadir</button>
+              </div>
+              <div class="flex items-center gap-2 w-full sm:w-auto">
+                <input type="search" id="scanner-search-input" oninput="applyScannerQuickSearch()" onkeydown="if(event.key===&#39;Enter&#39;){event.preventDefault();applyScannerQuickSearch();}" placeholder="Cari nama, kode tiket, instansi..." class="flex-1 sm:w-56 px-3 py-2 text-xs rounded-xl border border-[#C5C5D3]">
+                <button type="button" id="btn-scanner-quick-search" onclick="applyScannerQuickSearch()" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#00236F] hover:bg-[#1E3A8A] text-white text-xs font-semibold shrink-0 transition shadow-sm">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">search</span>
+                  <span>Cari</span>
+                </button>
+                <button type="button" id="btn-scanner-search-clear" onclick="clearScannerQuickSearch()" class="hidden px-2.5 py-2 rounded-xl border border-[#C5C5D3] bg-white text-xs font-semibold shrink-0 transition" title="Bersihkan pencarian" aria-label="Bersihkan pencarian">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+                </button>
+              </div>
             </div>
 
             <div class="overflow-x-auto">
@@ -1576,58 +1614,60 @@
 
       <!-- SUB-VIEW 4: KELOLA AKUN ADMIN & PANITIA (ADMIN ONLY) -->
       <div id="staff-view-users" class="hidden space-y-5 no-print">
-        <div class="card-soft rounded-2xl p-5 sm:p-6">
-          <h2 class="text-base font-bold text-stone-800 mb-1">Kelola Akun Admin &amp; Panitia</h2>
-          <p class="text-xs text-stone-500 mb-4">Buat akun terpisah untuk setiap petugas panitia agar riwayat pemindaian tercatat per petugas.</p>
+        <div class="card-soft rounded-2xl p-5 sm:p-6 space-y-5">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-stone-800">Kelola Akun Admin &amp; Panitia</h2>
+            <p class="text-xs sm:text-sm text-stone-500 mt-0.5">Buat akun terpisah untuk setiap petugas panitia agar riwayat pemindaian tercatat per petugas.</p>
+          </div>
 
-          <form id="user-form" onsubmit="handleSaveUser(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-3 bg-stone-50 p-4 rounded-xl border border-stone-200 mb-5">
+          <form id="user-form" onsubmit="handleSaveUser(event)" class="tonal-subcard grid grid-cols-1 sm:grid-cols-12 gap-4 p-4 sm:p-5 rounded-2xl">
             <input type="hidden" id="usr-mode" value="create">
             <div class="sm:col-span-3">
-              <label class="block text-xs font-medium text-stone-600 mb-1">Username <span class="text-rose-500">*</span></label>
-              <input type="text" id="usr-username" required placeholder="panitia2" class="w-full px-3 py-2 text-xs rounded-lg border border-stone-300 bg-white lowercase">
+              <label for="usr-username" class="block text-xs font-semibold text-stone-700 mb-1.5">Username <span class="text-rose-500">*</span></label>
+              <input type="text" id="usr-username" required placeholder="panitia2" class="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-stone-300 bg-white lowercase">
             </div>
             <div class="sm:col-span-3">
-              <label class="block text-xs font-medium text-stone-600 mb-1">Password / PIN <span class="text-rose-500">*</span></label>
-              <div class="relative sm:col-span-3">
-                <input type="password" id="usr-password" placeholder="Password akun" class="w-full px-3 py-2 pr-16 text-xs rounded-lg border border-stone-300 bg-white">
-                <button type="button" onclick="togglePasswordVisibility(&#39;usr-password&#39;, this)" class="absolute inset-y-0 right-2 flex items-center text-stone-500" aria-label="Tampilkan password"></button>
+              <label for="usr-password" class="block text-xs font-semibold text-stone-700 mb-1.5">Password / PIN <span class="text-rose-500">*</span></label>
+              <div class="relative">
+                <input type="password" id="usr-password" placeholder="Password akun" class="w-full px-3.5 py-2.5 pr-12 text-xs sm:text-sm rounded-xl border border-stone-300 bg-white">
+                <button type="button" onclick="togglePasswordVisibility(&#39;usr-password&#39;, this)" class="absolute inset-y-0 right-2.5 flex items-center text-stone-500" aria-label="Tampilkan password"></button>
               </div>
             </div>
             <div class="sm:col-span-3">
-              <label class="block text-xs font-medium text-stone-600 mb-1">Nama Petugas <span class="text-rose-500">*</span></label>
-              <input type="text" id="usr-nama" required placeholder="Nama Lengkap Petugas" class="w-full px-3 py-2 text-xs rounded-lg border border-stone-300 bg-white">
+              <label for="usr-nama" class="block text-xs font-semibold text-stone-700 mb-1.5">Nama Petugas <span class="text-rose-500">*</span></label>
+              <input type="text" id="usr-nama" required placeholder="Nama Lengkap Petugas" class="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-stone-300 bg-white">
             </div>
-            <div class="sm:col-span-3 grid grid-cols-2 gap-2">
+            <div class="sm:col-span-3 grid grid-cols-2 gap-2.5">
               <div>
-                <label class="block text-xs font-medium text-stone-600 mb-1">Role</label>
-                <select id="usr-role" class="w-full px-2 py-2 text-xs rounded-lg border border-stone-300 bg-white">
+                <label for="usr-role" class="block text-xs font-semibold text-stone-700 mb-1.5">Role</label>
+                <select id="usr-role" class="w-full px-3 py-2.5 text-xs sm:text-sm rounded-xl border border-stone-300 bg-white">
                   <option value="Panitia">Panitia</option>
                   <option value="Admin">Admin</option>
                 </select>
               </div>
               <div>
-                <label class="block text-xs font-medium text-stone-600 mb-1">Status</label>
-                <select id="usr-status" class="w-full px-2 py-2 text-xs rounded-lg border border-stone-300 bg-white">
+                <label for="usr-status" class="block text-xs font-semibold text-stone-700 mb-1.5">Status</label>
+                <select id="usr-status" class="w-full px-3 py-2.5 text-xs sm:text-sm rounded-xl border border-stone-300 bg-white">
                   <option value="Aktif">Aktif</option>
                   <option value="Nonaktif">Nonaktif</option>
                 </select>
               </div>
             </div>
-            <div class="sm:col-span-12 flex justify-end gap-2 pt-1">
-              <button type="button" onclick="resetUserForm()" class="px-4 py-2 rounded-xl bg-[#F4F3FA] dark:bg-slate-800 text-[#1A1B21] dark:text-slate-200 border border-[#C5C5D3]/70 dark:border-slate-700 text-xs font-semibold hover:bg-slate-200/70 dark:hover:bg-slate-700 transition">Reset</button>
-              <button type="submit" id="btn-save-user" class="px-4 py-2 rounded-xl bg-[#00236F] hover:bg-[#1E3A8A] text-white text-xs font-semibold transition">Simpan Akun</button>
+            <div class="sm:col-span-12 flex flex-wrap items-center justify-end gap-2.5 pt-2 border-t border-stone-200/70">
+              <button type="button" onclick="resetUserForm()" class="px-4 py-2.5 rounded-xl bg-white text-[#1A1B21] border border-[#C5C5D3] text-xs font-semibold transition">Reset</button>
+              <button type="submit" id="btn-save-user" class="px-5 py-2.5 rounded-xl bg-[#00236F] hover:bg-[#1E3A8A] text-white text-xs font-semibold transition shadow-sm">Simpan Akun</button>
             </div>
           </form>
 
-          <div class="overflow-x-auto">
+          <div class="overflow-x-auto rounded-2xl border border-[#C5C5D3]/60">
             <table class="w-full text-left border-collapse text-xs">
               <thead>
                 <tr class="border-b border-stone-200 bg-stone-50 text-stone-600">
-                  <th class="py-3 px-3 font-semibold">Username</th>
-                  <th class="py-3 px-3 font-semibold">Nama Petugas</th>
-                  <th class="py-3 px-3 font-semibold">Role</th>
-                  <th class="py-3 px-3 font-semibold">Status</th>
-                  <th class="py-3 px-3 font-semibold text-right">Aksi</th>
+                  <th class="py-3 px-4 font-semibold">Username</th>
+                  <th class="py-3 px-4 font-semibold">Nama Petugas</th>
+                  <th class="py-3 px-4 font-semibold">Role</th>
+                  <th class="py-3 px-4 font-semibold">Status</th>
+                  <th class="py-3 px-4 font-semibold text-right">Aksi</th>
                 </tr>
               </thead>
               <tbody id="users-tbody" class="divide-y divide-stone-100"></tbody>
@@ -1642,117 +1682,124 @@
         <div id="archive-agenda-list" class="space-y-3"><p class="text-sm text-stone-500">Memuat arsip...</p></div>
       </div>
       <div id="staff-view-settings" class="hidden space-y-5 no-print">
-        <form onsubmit="handleSaveSettings(event)" class="card-soft rounded-2xl p-5 sm:p-6 space-y-6">
+        <form onsubmit="handleSaveSettings(event)" class="card-soft rounded-2xl p-5 sm:p-6 space-y-5">
           <div>
-            <h2 class="text-base font-bold text-stone-800">Pengaturan Identitas Aplikasi, Kop Surat &amp; Laporan PDF</h2>
-            <p class="text-xs text-stone-500">Logo yang diunggah akan tampil di header aplikasi sekaligus di kop dokumen preview &amp; cetak PDF.</p>
+            <h2 class="text-base sm:text-lg font-bold text-stone-800">Pengaturan Identitas Aplikasi, Kop Surat &amp; Laporan PDF</h2>
+            <p class="text-xs sm:text-sm text-stone-500 mt-0.5">Logo yang diunggah akan tampil di header aplikasi sekaligus di kop dokumen preview &amp; cetak PDF.</p>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 border-t border-stone-100 pt-4">
-            <div>
-              <label class="block text-xs font-medium text-stone-700 mb-1">Judul Aplikasi</label>
-              <input type="text" id="set-app-name" class="w-full px-3 py-2 text-xs rounded-xl border border-stone-300">
-            </div>
-            <div>
-              <label class="block text-xs font-medium text-stone-700 mb-1">Subjudul Aplikasi</label>
-              <input type="text" id="set-app-subtitle" class="w-full px-3 py-2 text-xs rounded-xl border border-stone-300">
-            </div>
-            <div class="sm:col-span-2">
-              <label class="block text-xs font-medium text-stone-700 mb-1">Unggah Logo Aplikasi &amp; Kop Instansi (PNG / JPG)</label>
-              <div class="flex flex-wrap items-center gap-4">
-                <img id="set-logo-preview" src alt="Preview Logo" class="hidden w-14 h-14 object-contain rounded-xl border border-stone-200 p-1 bg-white">
-                <input type="file" id="set-logo-file" accept="image/png,image/jpeg" onchange="handleLogoUploadPreview(event)" class="text-xs text-stone-600">
-                <button type="button" onclick="clearAppLogo()" class="text-xs text-rose-600 hover:underline">Hapus Logo</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="space-y-3 border-t border-stone-100 pt-4">
-            <h3 class="text-xs font-bold text-stone-800 uppercase">Kop Dokumen Cetak PDF</h3>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <section class="tonal-subcard rounded-2xl p-4 sm:p-5 space-y-4">
+            <h3 class="text-xs font-bold text-stone-800 uppercase tracking-wide">Identitas &amp; Logo Aplikasi</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label class="block text-xs text-stone-600 mb-1">Baris Kop 1 (Instansi Induk / Pemerintah)</label>
-                <input type="text" id="set-kop-line1" class="w-full px-3 py-2 text-xs rounded-xl border border-stone-300">
+                <label for="set-app-name" class="block text-xs font-semibold text-stone-700 mb-1.5">Judul Aplikasi</label>
+                <input type="text" id="set-app-name" class="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-stone-300">
               </div>
               <div>
-                <label class="block text-xs text-stone-600 mb-1">Baris Kop 2 (Nama Dinas / Unit Kerja)</label>
-                <input type="text" id="set-kop-line2" class="w-full px-3 py-2 text-xs rounded-xl border border-stone-300">
+                <label for="set-app-subtitle" class="block text-xs font-semibold text-stone-700 mb-1.5">Subjudul Aplikasi</label>
+                <input type="text" id="set-app-subtitle" class="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-stone-300">
               </div>
               <div class="sm:col-span-2">
-                <label class="block text-xs text-stone-600 mb-1">Alamat / Keterangan Kop</label>
-                <input type="text" id="set-kop-address" class="w-full px-3 py-2 text-xs rounded-xl border border-stone-300">
+                <label for="set-logo-file" class="block text-xs font-semibold text-stone-700 mb-1.5">Unggah Logo Aplikasi &amp; Kop Instansi (PNG / JPG)</label>
+                <div class="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl border border-stone-200 bg-white">
+                  <div class="flex flex-wrap items-center gap-3 min-w-0">
+                    <img id="set-logo-preview" src alt="Preview Logo" class="hidden w-12 h-12 object-contain rounded-xl border border-stone-200 p-1 bg-white shrink-0">
+                    <input type="file" id="set-logo-file" accept="image/png,image/jpeg" onchange="handleLogoUploadPreview(event)" class="text-xs text-stone-600 max-w-full">
+                  </div>
+                  <button type="button" onclick="clearAppLogo()" class="px-3 py-1.5 rounded-xl border border-rose-200 text-xs font-semibold text-rose-600 hover:bg-rose-50 transition shrink-0">Hapus Logo</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="tonal-subcard rounded-2xl p-4 sm:p-5 space-y-4">
+            <h3 class="text-xs font-bold text-stone-800 uppercase tracking-wide">Kop Dokumen Cetak PDF</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="set-kop-line1" class="block text-xs font-semibold text-stone-700 mb-1.5">Baris Kop 1 (Instansi Induk / Pemerintah)</label>
+                <input type="text" id="set-kop-line1" class="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-stone-300">
+              </div>
+              <div>
+                <label for="set-kop-line2" class="block text-xs font-semibold text-stone-700 mb-1.5">Baris Kop 2 (Nama Dinas / Unit Kerja)</label>
+                <input type="text" id="set-kop-line2" class="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-stone-300">
               </div>
               <div class="sm:col-span-2">
-                <label class="block text-xs text-stone-600 mb-1">Judul Dokumen Laporan</label>
-                <input type="text" id="set-report-title" class="w-full px-3 py-2 text-xs rounded-xl border border-stone-300">
+                <label for="set-kop-address" class="block text-xs font-semibold text-stone-700 mb-1.5">Alamat / Keterangan Kop</label>
+                <input type="text" id="set-kop-address" class="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-stone-300">
+              </div>
+              <div class="sm:col-span-2">
+                <label for="set-report-title" class="block text-xs font-semibold text-stone-700 mb-1.5">Judul Dokumen Laporan</label>
+                <input type="text" id="set-report-title" class="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-stone-300">
               </div>
             </div>
-          </div>
+          </section>
 
-          <div class="space-y-2 border-t border-stone-100 pt-4">
-            <h3 class="text-xs font-bold text-stone-800 uppercase">Pilihan Kolom pada Tabel Rekapitulasi &amp; PDF</h3>
-            <p class="text-xs text-stone-500">Centang kolom yang ingin ditampilkan pada preview, tabel rekapitulasi, cetak PDF, dan ekspor Excel.</p>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1 text-xs">
-              <label class="flex items-center gap-2"><input type="checkbox" class="rep-col-chk" value="ticketCode"> Kode Unik</label>
-              <label class="flex items-center gap-2"><input type="checkbox" class="rep-col-chk" value="nama"> Nama Lengkap</label>
-              <label class="flex items-center gap-2"><input type="checkbox" class="rep-col-chk" value="email"> Email</label>
-              <label class="flex items-center gap-2"><input type="checkbox" class="rep-col-chk" value="noTelp"> Nomor Telp</label>
-              <label class="flex items-center gap-2"><input type="checkbox" class="rep-col-chk" value="instansi"> Asal Lembaga/Instansi</label>
-              <label class="flex items-center gap-2"><input type="checkbox" class="rep-col-chk" value="customData"> Isian Kolom Tambahan</label>
-              <label class="flex items-center gap-2"><input type="checkbox" class="rep-col-chk" value="statusKehadiran"> Status Kehadiran</label>
-              <label class="flex items-center gap-2"><input type="checkbox" class="rep-col-chk" value="waktuCheckin"> Waktu Check-In</label>
-              <label class="flex items-center gap-2"><input type="checkbox" class="rep-col-chk" value="scannedBy"> Petugas Scan</label>
-              <label class="flex items-center gap-2"><input type="checkbox" class="rep-col-chk" value="timestampDaftar"> Waktu Daftar</label>
+          <section class="tonal-subcard rounded-2xl p-4 sm:p-5 space-y-3">
+            <div>
+              <h3 class="text-xs font-bold text-stone-800 uppercase tracking-wide">Pilihan Kolom pada Tabel Rekapitulasi &amp; PDF</h3>
+              <p class="text-xs text-stone-500 mt-0.5">Centang kolom yang ingin ditampilkan pada preview, tabel rekapitulasi, cetak PDF, dan ekspor Excel.</p>
             </div>
-          </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 pt-1 text-xs">
+              <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-stone-200 bg-white cursor-pointer"><input type="checkbox" class="rep-col-chk" value="ticketCode"> <span>Kode Unik</span></label>
+              <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-stone-200 bg-white cursor-pointer"><input type="checkbox" class="rep-col-chk" value="nama"> <span>Nama Lengkap</span></label>
+              <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-stone-200 bg-white cursor-pointer"><input type="checkbox" class="rep-col-chk" value="email"> <span>Email</span></label>
+              <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-stone-200 bg-white cursor-pointer"><input type="checkbox" class="rep-col-chk" value="noTelp"> <span>Nomor Telp</span></label>
+              <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-stone-200 bg-white cursor-pointer"><input type="checkbox" class="rep-col-chk" value="instansi"> <span>Asal Lembaga/Instansi</span></label>
+              <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-stone-200 bg-white cursor-pointer"><input type="checkbox" class="rep-col-chk" value="customData"> <span>Isian Kolom Tambahan</span></label>
+              <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-stone-200 bg-white cursor-pointer"><input type="checkbox" class="rep-col-chk" value="statusKehadiran"> <span>Status Kehadiran</span></label>
+              <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-stone-200 bg-white cursor-pointer"><input type="checkbox" class="rep-col-chk" value="waktuCheckin"> <span>Waktu Check-In</span></label>
+              <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-stone-200 bg-white cursor-pointer"><input type="checkbox" class="rep-col-chk" value="scannedBy"> <span>Petugas Scan</span></label>
+              <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-stone-200 bg-white cursor-pointer"><input type="checkbox" class="rep-col-chk" value="timestampDaftar"> <span>Waktu Daftar</span></label>
+            </div>
+          </section>
 
-          <div class="space-y-3 border-t border-stone-100 pt-4">
+          <section class="tonal-subcard rounded-2xl p-4 sm:p-5 space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-              <h3 class="text-xs font-bold text-stone-800 uppercase">Blok Tanda Tangan Cetak PDF</h3>
-              <select id="set-sig-mode" onchange="toggleSignatureSettingsFields()" class="px-3 py-2 text-xs rounded-xl border border-stone-300 bg-white">
+              <h3 class="text-xs font-bold text-stone-800 uppercase tracking-wide">Blok Tanda Tangan Cetak PDF</h3>
+              <select id="set-sig-mode" onchange="toggleSignatureSettingsFields()" class="px-3.5 py-2 text-xs rounded-xl border border-stone-300 bg-white">
                 <option value="1">1 Blok Penandatangan (Kanan Bawah)</option>
                 <option value="2">2 Blok Penandatangan (Kiri &amp; Kanan)</option>
               </select>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label class="block text-xs text-stone-600 mb-1">Nama Kota/Tempat TTD</label>
-                <input type="text" id="set-sig-city" placeholder="Contoh: Kotabumi" class="w-full px-3 py-2 text-xs rounded-xl border border-stone-300">
+                <label for="set-sig-city" class="block text-xs font-semibold text-stone-700 mb-1.5">Nama Kota/Tempat TTD</label>
+                <input type="text" id="set-sig-city" placeholder="Contoh: Kotabumi" class="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-stone-300">
               </div>
               <div>
-                <label class="block text-xs text-stone-600 mb-1">Jabatan Penandatangan (Kanan)</label>
-                <input type="text" id="set-sig-right-title" placeholder="Contoh: Ketua Panitia Pelaksana" class="w-full px-3 py-2 text-xs rounded-xl border border-stone-300">
+                <label for="set-sig-right-title" class="block text-xs font-semibold text-stone-700 mb-1.5">Jabatan Penandatangan (Kanan)</label>
+                <input type="text" id="set-sig-right-title" placeholder="Contoh: Ketua Panitia Pelaksana" class="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-stone-300">
               </div>
               <div>
-                <label class="block text-xs text-stone-600 mb-1">Nama Penandatangan (Kanan)</label>
-                <input type="text" id="set-sig-right-name" placeholder="Nama lengkap &amp; gelar" class="w-full px-3 py-2 text-xs rounded-xl border border-stone-300">
+                <label for="set-sig-right-name" class="block text-xs font-semibold text-stone-700 mb-1.5">Nama Penandatangan (Kanan)</label>
+                <input type="text" id="set-sig-right-name" placeholder="Nama lengkap &amp; gelar" class="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-stone-300">
               </div>
               <div>
-                <label class="block text-xs text-stone-600 mb-1">NIP Pejabat Penandatangan (Kanan)</label>
-                <input type="text" id="set-sig-right-nip" placeholder="NIP. 19xxxxxxxxxxxxxx" class="w-full px-3 py-2 text-xs rounded-xl border border-stone-300">
+                <label for="set-sig-right-nip" class="block text-xs font-semibold text-stone-700 mb-1.5">NIP Pejabat Penandatangan (Kanan)</label>
+                <input type="text" id="set-sig-right-nip" placeholder="NIP. 19xxxxxxxxxxxxxx" class="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-stone-300">
               </div>
             </div>
 
-            <div id="sig-left-settings-box" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-3 bg-stone-50 p-4 rounded-xl border border-stone-200">
+            <div id="sig-left-settings-box" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded-xl border border-stone-200 bg-white">
               <div>
-                <label class="block text-xs text-stone-600 mb-1">Jabatan Penandatangan (Kiri)</label>
-                <input type="text" id="set-sig-left-title" placeholder="Contoh: Mengetahui, Kepala Dinas" class="w-full px-3 py-2 text-xs rounded-xl border border-stone-300 bg-white">
+                <label for="set-sig-left-title" class="block text-xs font-semibold text-stone-700 mb-1.5">Jabatan Penandatangan (Kiri)</label>
+                <input type="text" id="set-sig-left-title" placeholder="Contoh: Mengetahui, Kepala Dinas" class="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-stone-300 bg-white">
               </div>
               <div>
-                <label class="block text-xs text-stone-600 mb-1">Nama Penandatangan (Kiri)</label>
-                <input type="text" id="set-sig-left-name" placeholder="Nama lengkap &amp; gelar" class="w-full px-3 py-2 text-xs rounded-xl border border-stone-300 bg-white">
+                <label for="set-sig-left-name" class="block text-xs font-semibold text-stone-700 mb-1.5">Nama Penandatangan (Kiri)</label>
+                <input type="text" id="set-sig-left-name" placeholder="Nama lengkap &amp; gelar" class="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-stone-300 bg-white">
               </div>
               <div>
-                <label class="block text-xs text-stone-600 mb-1">NIP Pejabat Penandatangan (Kiri)</label>
-                <input type="text" id="set-sig-left-nip" placeholder="NIP. 19xxxxxxxxxxxxxx" class="w-full px-3 py-2 text-xs rounded-xl border border-stone-300 bg-white">
+                <label for="set-sig-left-nip" class="block text-xs font-semibold text-stone-700 mb-1.5">NIP Pejabat Penandatangan (Kiri)</label>
+                <input type="text" id="set-sig-left-nip" placeholder="NIP. 19xxxxxxxxxxxxxx" class="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-stone-300 bg-white">
               </div>
             </div>
-          </div>
+          </section>
 
-          <div class="flex justify-end pt-3 border-t border-stone-100">
-            <button type="submit" id="btn-save-settings" class="px-5 py-3 rounded-xl bg-[#00236F] hover:bg-[#1E3A8A] text-white text-xs font-semibold transition">
-              Simpan
+          <div class="flex justify-end pt-2">
+            <button type="submit" id="btn-save-settings" class="px-6 py-3 rounded-xl bg-[#00236F] hover:bg-[#1E3A8A] text-white text-xs sm:text-sm font-semibold transition shadow-sm">
+              Simpan Pengaturan
             </button>
           </div>
         </form>
@@ -1878,12 +1925,17 @@
       const mode = document.documentElement.dataset.theme || "system";
       return mode === "system" ? (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : mode;
     }
+    function syncResolvedTheme() {
+      const effective = getEffectiveTheme();
+      document.documentElement.dataset.resolvedTheme = effective;
+      document.documentElement.style.colorScheme = effective;
+    }
     function updateThemeSwitch() {
+      syncResolvedTheme();
       const button = document.getElementById("theme-mode-switch");
       if (!button) return;
       const isDark = getEffectiveTheme() === "dark";
       button.setAttribute("aria-checked", String(isDark));
-      button.setAttribute("aria-label", isDark ? "Ganti ke mode terang" : "Ganti ke mode gelap");
       const mode = document.documentElement.dataset.theme || "system";
       const modeLabel = mode === "system" ? "Sistem" : mode === "dark" ? "Gelap" : "Terang";
       button.title = `Tema: ${modeLabel} (ketuk untuk mengganti)`;
@@ -1908,9 +1960,14 @@
       setThemeMode(saved);
       if (window.matchMedia) {
         const preference = window.matchMedia("(prefers-color-scheme: dark)");
-        if (preference.addEventListener) preference.addEventListener("change", () => { if ((localStorage.getItem(THEME_STORAGE_KEY) || "system") === "system") updateThemeSwitch(); });
+        const onSystemChange = () => {
+          if ((document.documentElement.dataset.theme || "system") === "system") updateThemeSwitch();
+        };
+        if (preference.addEventListener) preference.addEventListener("change", onSystemChange);
+        else if (preference.addListener) preference.addListener(onSystemChange);
       }
     }
+    initThemeMode();
     window.addEventListener("DOMContentLoaded", initThemeMode);
 
     let appSettings = {};
@@ -2078,6 +2135,16 @@ document.getElementById("print-kop-address").textContent = appSettings.kopAddres
         .getPublicActiveAgendas(preferredId || "");
     }
 
+    function setRegistrationFormEnabled(isEnabled) {
+      const form = document.getElementById("registration-form");
+      if (!form) return;
+      form.classList.toggle("is-form-disabled", !isEnabled);
+      form.setAttribute("aria-disabled", String(!isEnabled));
+      form.querySelectorAll("input, select, textarea, button").forEach((el) => {
+        el.disabled = !isEnabled;
+      });
+    }
+
     function setNoAvailablePublicAgenda(msgText) {
       selectedPublicAgenda = null;
       document.getElementById("agenda-badge").textContent = "Tidak Ada Agenda";
@@ -2091,7 +2158,7 @@ document.getElementById("print-kop-address").textContent = appSettings.kopAddres
       document.getElementById("dynamic-fields-container").innerHTML = "";
       document.getElementById("closed-agenda-notice").classList.remove("hidden");
       document.getElementById("closed-agenda-reason").textContent = msgText;
-      document.getElementById("btn-submit-reg").disabled = true;
+      setRegistrationFormEnabled(false);
     }
 
     function handlePublicAgendaDropdownChange() {
@@ -2149,20 +2216,18 @@ document.getElementById("print-kop-address").textContent = appSettings.kopAddres
         : `Terdaftar: ${ag.registeredCount} peserta (Kuota tidak dibatasi)`;
 
       const notice = document.getElementById("closed-agenda-notice");
-      const submitBtn = document.getElementById("btn-submit-reg");
       if (!ag.isOpen) {
         notice.classList.remove("hidden");
         document.getElementById("closed-agenda-reason").textContent = ag.statusReason || "Pendaftaran ditutup.";
-        submitBtn.disabled = true;
       } else {
         notice.classList.add("hidden");
-        submitBtn.disabled = false;
       }
 
       const container = document.getElementById("dynamic-fields-container");
       const fields = ag.customFields || [];
       if (!fields.length) {
         container.innerHTML = "";
+        setRegistrationFormEnabled(Boolean(ag.isOpen));
         return;
       }
 
@@ -2190,6 +2255,7 @@ document.getElementById("print-kop-address").textContent = appSettings.kopAddres
             <input type="${inputType}" id="${inputId}" data-field-id="${f.id}" data-field-type="${inputType}" ${reqAttr} class="dyn-input w-full px-4 py-3 text-sm rounded-xl border border-stone-300 focus:outline-none focus:border-teal-600">
           </div>`;
       }).join("");
+      setRegistrationFormEnabled(Boolean(ag.isOpen));
     }
 
     async function handleRegisterSubmit(event) {
@@ -3066,8 +3132,30 @@ if (currentStaff && currentStaff.role === "Admin") populateSettingsForm();
         .getAgendaParticipants(eventId, currentStaffToken);
     }
 
+    let scannerSearchQuery = "";
+
     function setAttendanceFilter(filter) {
       attendanceFilter = filter;
+      renderAgendaParticipants();
+    }
+
+    function applyScannerQuickSearch() {
+      const input = document.getElementById("scanner-search-input");
+      const clearBtn = document.getElementById("btn-scanner-search-clear");
+      scannerSearchQuery = (input ? input.value : "").trim().toLowerCase();
+      if (clearBtn) clearBtn.classList.toggle("hidden", !scannerSearchQuery);
+      renderAgendaParticipants();
+    }
+
+    function clearScannerQuickSearch() {
+      const input = document.getElementById("scanner-search-input");
+      const clearBtn = document.getElementById("btn-scanner-search-clear");
+      if (input) {
+        input.value = "";
+        input.focus();
+      }
+      scannerSearchQuery = "";
+      if (clearBtn) clearBtn.classList.add("hidden");
       renderAgendaParticipants();
     }
 
@@ -3104,10 +3192,20 @@ if (currentStaff && currentStaff.role === "Admin") populateSettingsForm();
       });
       const tbody = document.getElementById("checkin-history-tbody");
       if (message) { tbody.innerHTML = `<tr><td colspan="7" class="py-4 text-center text-rose-600">${escapeHtml(message)}</td></tr>`; return; }
-      const rows = attendanceFilter === "Semua" ? agendaParticipants : agendaParticipants.filter(p => p.statusKehadiran === attendanceFilter);
+      const byStatus = attendanceFilter === "Semua" ? agendaParticipants : agendaParticipants.filter(p => p.statusKehadiran === attendanceFilter);
+      const rows = !scannerSearchQuery
+        ? byStatus
+        : byStatus.filter(p => {
+            const hay = `${p.ticketCode || ""} ${p.nama || ""} ${p.instansi || ""} ${p.scannedBy || ""}`.toLowerCase();
+            return hay.includes(scannerSearchQuery);
+          });
       const countBadge = document.getElementById("checkin-count-badge");
       if (countBadge) countBadge.textContent = `${attendanceSummary.hadir || 0} Hadir`;
-      if (!rows.length) { tbody.innerHTML = `<tr><td colspan="7" class="py-4 text-center text-stone-400">Tidak ada peserta pada filter ini.</td></tr>`; return; }
+      if (!rows.length) {
+        const emptyText = scannerSearchQuery ? "Tidak ada peserta yang cocok dengan pencarian." : "Tidak ada peserta pada filter ini.";
+        tbody.innerHTML = `<tr><td colspan="7" class="py-4 text-center text-stone-400">${emptyText}</td></tr>`;
+        return;
+      }
       tbody.innerHTML = rows.map((p, idx) => `<tr>
         <td class="py-3 px-3">${idx + 1}</td>
         <td class="py-3 px-3 font-mono font-semibold text-teal-800">${escapeHtml(p.ticketCode)}</td>
