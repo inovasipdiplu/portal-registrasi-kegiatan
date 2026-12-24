@@ -11,7 +11,7 @@
   <style id="revision-5-1-7-spacing-and-dashboard">
     :root{--rhythm-1:4px;--rhythm-2:8px;--rhythm-3:12px;--rhythm-4:16px;--rhythm-6:24px;--rhythm-8:32px;--control-height:40px}
     #staff-zone{padding-top:0!important}
-    #desktop-staff-navigation{padding:4px!important;gap:8px!important;min-height:48px}
+    #desktop-staff-navigation{padding:2px!important;gap:8px!important;min-height:48px}
     #desktop-staff-navigation>div{gap:4px!important}
     #desktop-staff-navigation .staff-nav-btn{min-height:40px;padding:0 16px!important;display:inline-flex;align-items:center;justify-content:center;line-height:1.25}
     #staff-zone input:not([type=checkbox]):not([type=radio]):not([type=file]),#staff-zone select,#staff-zone textarea{min-height:40px}
@@ -387,7 +387,7 @@
   </header>
 
   <!-- MAIN CONTAINER (pb-24 di mobile agar tidak tertutup bottom bar) -->
-  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 pb-24 md:pb-6">
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 pt-0 pb-24 md:pb-6">
 
     <!-- ==================== ZONA PUBLIK (PESERTA) ==================== -->
     <section id="public-zone" class="max-w-3xl mx-auto no-print">
@@ -1064,7 +1064,7 @@
     <div id="mobile-more-menu" class="mobile-more-menu hidden absolute bottom-full right-2 mb-2 w-52 p-2 z-40">
       <button type="button" id="m-nav-archive-menu" onclick="switchStaffTab('archive');closeMoreMenu()" class="mobile-more-action w-full text-left px-3 py-2 text-sm"><span>Arsip</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v4H3zM5 8v12h14V8M9 12h6"/></svg></button>
       <button type="button" id="m-nav-users" onclick="switchStaffTab('users');closeMoreMenu()" class="mobile-more-action hidden w-full text-left px-3 py-2 text-sm"><span>Kelola Akun</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M18 8v6m3-3h-6"/></svg></button>
-      <button type="button" id="m-nav-settings" onclick="switchStaffTab('settings');closeMoreMenu()" class="mobile-more-action hidden w-full text-left px-3 py-2 text-sm"><span>Pengaturan Laporan</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.8 1.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5v.1h-2.6v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1-1.8-1.8.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H6.4v-2.6h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1 1.8-1.8.1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.5v-.1H15v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1 1.8 1.8-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.5 1h.1V14h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></button>
+      <button type="button" id="m-nav-settings" onclick="switchStaffTab('settings');closeMoreMenu()" class="mobile-more-action hidden w-full text-left px-3 py-2 text-sm"><span>Pengaturan</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.8 1.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5v.1h-2.6v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1-1.8-1.8.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H6.4v-2.6h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1 1.8-1.8.1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.5v-.1H15v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1 1.8 1.8-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.5 1h.1V14h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></button>
     </div>
   </nav>
 
