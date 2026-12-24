@@ -168,9 +168,6 @@
     .mobile-glass-nav .m-staff-btn span:not(.m-active-dot),.mobile-glass-nav .m-pub-btn span:not(.m-active-dot){display:none;font-size:11px;font-weight:700}
     .mobile-glass-nav .m-staff-btn.is-active,.mobile-glass-nav .m-pub-btn.is-active{width:auto;min-width:44px;flex:0 0 auto;background:#fff!important;color:#1e3a8a!important;box-shadow:0 3px 12px rgba(15,23,42,.15)!important;padding:0 14px!important}
     .mobile-glass-nav .m-staff-btn.is-active span:not(.m-active-dot),.mobile-glass-nav .m-pub-btn.is-active span:not(.m-active-dot){display:inline}
-    .mobile-glass-nav .m-staff-btn.is-anchor-center,.mobile-glass-nav .m-pub-btn.is-anchor-center{margin-left:-20px!important;margin-right:-20px!important}
-    .mobile-glass-nav .m-staff-btn.is-anchor-left,.mobile-glass-nav .m-pub-btn.is-anchor-left{justify-content:flex-start}
-    .mobile-glass-nav .m-staff-btn.is-anchor-right,.mobile-glass-nav .m-pub-btn.is-anchor-right{justify-content:flex-end}
     .mobile-glass-nav .m-active-dot{display:none!important}
     #mobile-staff-bottom-nav{max-width:560px;margin-inline:auto}
     #mobile-public-bottom-nav .grid{display:flex;justify-content:center;gap:8px;max-width:none;width:100%}
@@ -198,9 +195,8 @@
     .mobile-glass-nav .m-pub-btn{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;width:100%!important;min-width:0!important;flex:1 1 0!important;height:auto!important;min-height:54px!important;border-radius:16px!important;transition:none!important}
     #mobile-public-bottom-nav .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
     .mobile-glass-nav .m-pub-btn span:not(.m-active-dot){display:inline!important}
-    .mobile-glass-nav .m-staff-btn.is-active{width:var(--staff-pill-width,88px)!important;min-width:var(--staff-pill-width,88px)!important;flex:0 0 var(--staff-pill-width,88px)!important;justify-content:center!important}
     @media(min-width:768px){.dashboard-stat.admin-compact{min-height:74px!important;padding-top:12px!important;padding-bottom:12px!important}.dashboard-stat.admin-compact .stat-value{font-size:2rem!important}.dashboard-stat.admin-compact .dashboard-icon{top:10px!important}}
-    @media(max-width:767px){.dashboard-stat{min-height:112px!important;padding:14px!important}.dashboard-icon{display:flex!important;right:12px!important;top:10px!important}.dashboard-label{right:12px!important;bottom:10px!important;font-size:10px!important}.dashboard-stat .stat-value{font-size:clamp(2.6rem,12vw,3.4rem)!important}.mobile-glass-nav .m-staff-btn.is-active{--staff-pill-width:84px}}
+    @media(max-width:767px){.dashboard-stat{min-height:112px!important;padding:14px!important}.dashboard-icon{display:flex!important;right:12px!important;top:10px!important}.dashboard-label{right:12px!important;bottom:10px!important;font-size:10px!important}.dashboard-stat .stat-value{font-size:clamp(2.6rem,12vw,3.4rem)!important}}
     .preview-paper,.print-only-area,.ticket-print-area{background:#fff!important;color:#000!important;color-scheme:light!important}
     .preview-paper *,.print-only-area *{color:#000!important}
     @media print{.preview-paper,.print-only-area{background:#fff!important;color:#000!important}}
@@ -369,11 +365,42 @@
   /* Baris staf/admin selalu 4 menu utama + Lainnya (maksimal 5). */
   @media (max-width: 767px) {
     html body #mobile-staff-nav-grid {
-      display: grid !important;
-      grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: stretch !important;
+      width: 100% !important;
+      min-width: 0 !important;
       gap: 4px !important;
     }
-    html body #m-nav-archive-bottom { display: none !important; }
+    html body #mobile-staff-nav-grid > .m-staff-btn {
+      box-sizing: border-box !important;
+      width: auto !important;
+      min-width: 0 !important;
+      max-width: 100% !important;
+      flex: 1 1 0 !important;
+      padding: 0 3px !important;
+      overflow: hidden !important;
+      justify-content: center !important;
+      white-space: nowrap !important;
+    }
+    html body #mobile-staff-nav-grid > .m-staff-btn.is-active {
+      flex: 1.8 1 0 !important;
+      width: auto !important;
+      min-width: 0 !important;
+      max-width: 100% !important;
+      padding: 0 5px !important;
+      gap: 4px !important;
+      justify-content: center !important;
+    }
+    html body #mobile-staff-nav-grid > .m-staff-btn.is-active span:not(.m-active-dot) {
+      display: inline-block !important;
+      min-width: 0 !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+    }
+    html body #mobile-staff-nav-grid > .m-staff-btn > svg {
+      flex: 0 0 20px !important;
+    }
   }
 </style>
 </head>
@@ -1078,7 +1105,6 @@
       <button type="button" id="m-nav-scanner" onclick="switchStaffTab('scanner')" class="m-staff-btn flex flex-col items-center justify-center gap-1 py-1 px-1 text-xs"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M4 16v2a2 2 0 0 0 2 2h2m8-16h2a2 2 0 0 1 2 2v2m0 8v2a2 2 0 0 1-2 2h-2M7 12h10"/></svg><span>Scan</span></button>
       <button type="button" id="m-nav-recap" onclick="switchStaffTab('recap')" class="m-staff-btn flex flex-col items-center justify-center gap-1 py-1 px-1 text-xs"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h8l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M15 3v6h5M9 14h7M9 18h7"/></svg><span>Rekap</span></button>
       <button type="button" id="m-nav-agendas" onclick="switchStaffTab('agendas')" class="m-staff-btn flex flex-col items-center justify-center gap-1 py-1 px-1 text-xs"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span>Agenda</span></button>
-      <button type="button" id="m-nav-archive-bottom" onclick="switchStaffTab('archive')" class="m-staff-btn hidden flex flex-col items-center justify-center gap-1 py-1 px-1 text-xs"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v4H3zM5 8v12h14V8M9 12h6"/></svg><span>Arsip</span></button>
       <button type="button" id="m-nav-more" onclick="toggleMoreMenu(event)" class="m-staff-btn flex flex-col items-center justify-center gap-1 py-1 px-1 text-xs"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg><span>Lainnya</span></button>
     </div>
     <div id="mobile-more-menu" class="mobile-more-menu hidden absolute bottom-full right-2 mb-2 w-52 p-2 z-40">
@@ -1274,17 +1300,6 @@ inactive: "bg-transparent text-stone-500 hover:bg-slate-100 font-medium"
       btn.setAttribute("aria-current", isActive ? "page" : "false");
       const dot = btn.querySelector(".m-active-dot");
       if (dot) dot.classList.add("hidden");
-      const grid = btn.parentElement;
-      if (grid && grid.classList.contains("mobile-nav-items")) {
-        const visible = [...grid.querySelectorAll(".m-staff-btn:not(.hidden),.m-pub-btn:not(.hidden)")];
-        const activeIndex = visible.findIndex(el => el.classList.contains("is-active"));
-        visible.forEach((el, index) => {
-          el.style.setProperty("--nav-shift", index < activeIndex ? "0px" : "0px");
-          el.classList.toggle("is-anchor-left", index === 0 && index === activeIndex);
-          el.classList.toggle("is-anchor-right", index === visible.length - 1 && index === activeIndex);
-          el.classList.toggle("is-anchor-center", index > 0 && index < visible.length - 1 && index === activeIndex);
-        });
-      }
     }
 
     function formatNipText(nip) {
@@ -1776,7 +1791,6 @@ document.getElementById("print-kop-address").textContent = appSettings.kopAddres
       // Navigasi mobile dibatasi 5 tombol: 4 menu utama + Lainnya.
       // Arsip selalu berada di dalam Lainnya agar tidak muncul ganda.
       document.getElementById("m-nav-more").classList.remove("hidden");
-      document.getElementById("m-nav-archive-bottom").classList.add("hidden");
       document.getElementById("mobile-staff-nav-grid").className = "mobile-nav-items grid grid-cols-5 gap-1 max-w-xl mx-auto";
 
       document.getElementById("profile-username-label").textContent = "@" + (currentStaff.username || "");
@@ -1992,7 +2006,6 @@ if (currentStaff && currentStaff.role === "Admin") populateSettingsForm();
       ["dashboard","scanner","recap","agendas"].forEach(t => applyMobileNavState(document.getElementById("m-nav-"+t), t === tabName, t));
       // Menu Lainnya menjadi satu-satunya akses Arsip/Kelola Akun/Pengaturan.
       // Tombol Arsip langsung di baris utama selalu disembunyikan.
-      document.getElementById("m-nav-archive-bottom")?.classList.add("hidden");
       applyMobileNavState(document.getElementById("m-nav-more"), tabName === "users" || tabName === "settings" || tabName === "archive", "more");
       if (tabName === "dashboard") { renderDashboardGreeting(); renderDashboardCalendar(); }
       else if (tabName === "agendas") renderAdminAgendasList();
@@ -2457,46 +2470,6 @@ if (currentStaff && currentStaff.role === "Admin") populateSettingsForm();
       document.getElementById("scan-confirm-modal").classList.add("hidden");
       isPopupOpen = false;
       setTimeout(() => { isScannerBusy = false; }, 500);
-    }
-
-    function prependCheckinRow(item) {
-      const tbody = document.getElementById("checkin-history-tbody");
-      if (tbody.querySelector("td[colspan]")) tbody.innerHTML = "";
-      const tr = document.createElement("tr");
-      tr.className = "bg-emerald-50/40";
-      tr.innerHTML = `
-        <td class="py-3 px-3 font-medium text-stone-700">${escapeHtml(formatCheckinTimestamp(item.waktuCheckin))}</td>
-        <td class="py-3 px-3 font-mono font-semibold text-teal-800">${escapeHtml(item.ticketCode)}</td>
-        <td class="py-3 px-3 font-medium text-stone-800">${escapeHtml(item.nama)}</td>
-        <td class="py-3 px-3 text-stone-600">${escapeHtml(item.instansi)}</td>
-        <td class="py-3 px-3 text-stone-500">${escapeHtml(item.scannedBy)}</td>
-      `;
-      tbody.prepend(tr);
-      updateCheckinBadgeCount();
-    }
-
-    function renderCheckinHistoryTable(items) {
-      const tbody = document.getElementById("checkin-history-tbody");
-      if (!items || !items.length) {
-        tbody.innerHTML = `<tr><td colspan="5" class="py-4 text-center text-stone-400">Belum ada peserta yang check-in pada agenda ini.</td></tr>`;
-        updateCheckinBadgeCount();
-        return;
-      }
-      tbody.innerHTML = items.map(item => `
-        <tr><td class="py-3 px-3 font-medium text-stone-700">${escapeHtml(formatCheckinTimestamp(item.waktuCheckin))}</td>
-          <td class="py-3 px-3 font-mono font-semibold text-teal-800">${escapeHtml(item.ticketCode)}</td>
-          <td class="py-3 px-3 font-medium text-stone-800">${escapeHtml(item.nama)}</td>
-          <td class="py-3 px-3 text-stone-600">${escapeHtml(item.instansi)}</td>
-          <td class="py-3 px-3 text-stone-500">${escapeHtml(item.scannedBy)}</td>
-</tr>
-      `).join("");
-      updateCheckinBadgeCount();
-    }
-
-    function updateCheckinBadgeCount() {
-      const rowsCount = document.querySelectorAll("#checkin-history-tbody tr:not(:has(td[colspan]))").length;
-      const badge = document.getElementById("checkin-count-badge");
-      if (badge) badge.textContent = `${rowsCount} Hadir`;
     }
 
     // ==================== REKAPITULASI, PREVIEW, CETAK A4/F4 & EXCEL ====================
