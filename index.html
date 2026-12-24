@@ -66,7 +66,7 @@
     }
   </style>
 
-  <style id="mum-modern-ui" data-stitch-css-vh="cf9ee7b95b6de83d===
+  <style id="mum-modern-ui" data-stitch-css-vh="a0f865442a1d0eb0===
     :root{color-scheme:light;--ui-bg:#f8fafc;--ui-surface:rgba(255,255,255,.88);--ui-solid:#fff;--ui-text:#0f172a;--ui-muted:#64748b;--ui-border:rgba(148,163,184,.25);--ui-primary:#1e3a8a;--ui-accent:#0ea5e9;--ui-success:#10b981;--ui-warning:#f59e0b;--ui-danger:#ef4444;--ui-shadow:0 12px 32px rgba(15,23,42,.055);--ui-space-1:4px;--ui-space-2:8px;--ui-space-3:12px;--ui-space-4:16px;--ui-space-6:24px;--ui-space-8:32px}
     html[data-theme=&#34;dark&#34;]{color-scheme:dark;--ui-bg:#0b1220;--ui-surface:rgba(20,32,52,.88);--ui-solid:#142033;--ui-text:#e5edf8;--ui-muted:#9aabc2;--ui-border:rgba(148,163,184,.18);--ui-primary:#7da6ff;--ui-accent:#38bdf8;--ui-shadow:0 14px 36px rgba(0,0,0,.22)}
     @media(prefers-color-scheme:dark){html[data-theme=&#34;system&#34;]{color-scheme:dark;--ui-bg:#0b1220;--ui-surface:rgba(20,32,52,.88);--ui-solid:#142033;--ui-text:#e5edf8;--ui-muted:#9aabc2;--ui-border:rgba(148,163,184,.18);--ui-primary:#7da6ff;--ui-accent:#38bdf8;--ui-shadow:0 14px 36px rgba(0,0,0,.22)}}
@@ -94,7 +94,7 @@
     .dashboard-calendar-day.is-today{font-weight:800}
     .calendar-dot{width:4px;height:4px;border-radius:50%;display:block;background:#0ea5e9}
     .calendar-dot.done{background:#10b981}.calendar-dot.live{background:#f59e0b}.calendar-dot.upcoming{background:#0ea5e9}
-    .desktop-more-menu,.mobile-more-menu{background:var(--ui-solid)!important;border:1px solid var(--ui-border)!important;box-shadow:var(--ui-shadow)!important;border-radius:16px!important}
+    .mobile-more-menu{background:var(--ui-solid)!important;border:1px solid var(--ui-border)!important;box-shadow:var(--ui-shadow)!important;border-radius:16px!important}
     .mobile-glass-nav{padding:6px!important;border-radius:16px!important}
     .mobile-glass-nav button{min-height:42px}
     .mobile-glass-nav .m-active-dot{display:none!important}
@@ -200,7 +200,7 @@
     .dashboard-calendar-day.is-today{font-weight:800}
     .calendar-dot{width:4px;height:4px;border-radius:50%;display:block;background:#0ea5e9}
     .calendar-dot.done{background:#10b981}.calendar-dot.live{background:#f59e0b}.calendar-dot.upcoming{background:#0ea5e9}
-    .desktop-more-menu,.mobile-more-menu{background:var(--ui-solid)!important;border:1px solid var(--ui-border)!important;box-shadow:var(--ui-shadow)!important;border-radius:16px!important}
+    .mobile-more-menu{background:var(--ui-solid)!important;border:1px solid var(--ui-border)!important;box-shadow:var(--ui-shadow)!important;border-radius:16px!important}
     .mobile-glass-nav{padding:6px!important;border-radius:16px!important}
     .mobile-glass-nav button{min-height:42px}
     .mobile-glass-nav .m-active-dot{display:none!important}
@@ -2914,17 +2914,15 @@ if (currentStaff && currentStaff.role === "Admin") populateSettingsForm();
 
     function toggleMoreMenu(event) {
       if (event) event.stopPropagation();
-      const desktop = document.getElementById("desktop-more-menu");
       const mobile = document.getElementById("mobile-more-menu");
-      const target = window.matchMedia("(max-width: 767px)").matches ? mobile : desktop;
-      const wasOpen = target && !target.classList.contains("hidden");
+      const wasOpen = mobile && !mobile.classList.contains("hidden");
       closeMoreMenu();
-      if (target && !wasOpen) target.classList.remove("hidden");
+      if (mobile && !wasOpen) mobile.classList.remove("hidden");
     }
     function closeMoreMenu() {
-      ["desktop-more-menu","mobile-more-menu"].forEach(id => document.getElementById(id)?.classList.add("hidden"));
+      document.getElementById("mobile-more-menu")?.classList.add("hidden");
     }
-    document.addEventListener("click", event => { if (!event.target.closest("#desktop-more-trigger,#desktop-more-menu,#m-nav-more,#mobile-more-menu")) closeMoreMenu(); });
+    document.addEventListener("click", event => { if (!event.target.closest("#m-nav-more,#mobile-more-menu")) closeMoreMenu(); });
 
     function loadArchivedAgendas() {
       const target = document.getElementById("archive-agenda-list");
@@ -3332,8 +3330,6 @@ if (currentStaff && currentStaff.role === "Admin") populateSettingsForm();
             const hay = `${p.ticketCode || ""} ${p.nama || ""} ${p.instansi || ""} ${p.scannedBy || ""}`.toLowerCase();
             return hay.includes(scannerSearchQuery);
           });
-      const countBadge = document.getElementById("checkin-count-badge");
-      if (countBadge) countBadge.textContent = `${attendanceSummary.hadir || 0} Hadir`;
       if (!rows.length) {
         const emptyText = scannerSearchQuery ? "Tidak ada peserta yang cocok dengan pencarian." : "Tidak ada peserta pada filter ini.";
         tbody.innerHTML = `<tr><td colspan="7" class="py-4 text-center text-stone-400">${emptyText}</td></tr>`;
@@ -3356,93 +3352,6 @@ if (currentStaff && currentStaff.role === "Admin") populateSettingsForm();
       box.classList.remove("hidden", "border-red-200", "bg-red-50", "text-red-800", "border-emerald-200", "bg-emerald-50", "text-emerald-800");
       box.classList.add(...(isError ? ["border-red-200", "bg-red-50", "text-red-800"] : ["border-emerald-200", "bg-emerald-50", "text-emerald-800"]));
       box.textContent = message;
-    }
-
-    async function diagnoseCameraAccess() {
-      const button = document.getElementById("btn-camera-diagnostic");
-      if (button) { button.disabled = true; button.textContent = "Memeriksa..."; }
-      setCameraDiagnosticMessage("Memeriksa izin, konteks halaman, kebijakan akses kamera, dan mencoba membuka kamera sebentar.", false);
-
-      let stream = null;
-      let permissionState = "Tidak dapat diperiksa";
-      let policyState = "API pemeriksaan kebijakan tidak tersedia";
-      let embeddedState = "Tidak diketahui";
-      let frameAllow = "Tidak diketahui";
-      let frameSandbox = "Tidak diketahui";
-      const origin = window.location.origin || "Tidak diketahui";
-
-      try {
-        if (navigator.permissions && navigator.permissions.query) {
-          try {
-            const permission = await navigator.permissions.query({ name: "camera" });
-            permissionState = permission.state;
-          } catch (permissionError) {
-            permissionState = "Browser tidak dapat membaca status izin";
-          }
-        }
-
-        try {
-          embeddedState = (window.self !== window.top) ? "Ya" : "Tidak";
-        } catch (frameError) {
-          embeddedState = "Ya (akses ke jendela induk dibatasi)";
-        }
-
-        try {
-          const frame = window.frameElement;
-          if (frame) {
-            frameAllow = frame.getAttribute("allow") || "Atribut allow tidak ditemukan";
-            frameSandbox = frame.getAttribute("sandbox") || "Atribut sandbox tidak ditemukan";
-          } else if (embeddedState === "Tidak") {
-            frameAllow = "Tidak berada di dalam iframe";
-            frameSandbox = "Tidak berada di dalam iframe";
-          }
-        } catch (frameElementError) {
-          frameAllow = "Tidak dapat dibaca";
-          frameSandbox = "Tidak dapat dibaca";
-        }
-
-        try {
-          const policy = document.permissionsPolicy || document.featurePolicy;
-          if (policy && typeof policy.allowsFeature === "function") {
-            policyState = policy.allowsFeature("camera") ? "Diizinkan oleh Permissions Policy" : "DITOLAK oleh Permissions Policy";
-          }
-        } catch (policyError) {
-          policyState = "Pemeriksaan kebijakan gagal: " + (policyError.message || String(policyError));
-        }
-
-        const contextSummary = "Origin: " + origin +
-          " | Iframe: " + embeddedState +
-          " | Status izin browser: " + permissionState +
-          " | Kebijakan kamera: " + policyState +
-          " | Atribut iframe allow: " + frameAllow +
-          " | Atribut iframe sandbox: " + frameSandbox;
-
-        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-          throw new Error("API kamera getUserMedia tidak tersedia. " + contextSummary);
-        }
-
-        stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
-        const tracks = stream.getVideoTracks();
-        const trackReady = tracks.length > 0 && tracks[0].readyState === "live";
-        if (!trackReady) {
-          setCameraDiagnosticMessage("Akses kamera diberikan, tetapi track video belum aktif. " + contextSummary, true);
-        } else {
-          setCameraDiagnosticMessage("BERHASIL: halaman memperoleh akses kamera. Kamera berhasil dibuka dan akan ditutup kembali. " + contextSummary, false);
-        }
-      } catch (err) {
-        const name = err && err.name ? err.name : "Error";
-        const detail = err && err.message ? err.message : String(err || "Tidak ada keterangan");
-        const contextSummary = "Origin: " + origin +
-          " | Iframe: " + embeddedState +
-          " | Status izin browser: " + permissionState +
-          " | Kebijakan kamera: " + policyState +
-          " | Atribut iframe allow: " + frameAllow +
-          " | Atribut iframe sandbox: " + frameSandbox;
-        setCameraDiagnosticMessage("GAGAL mengakses kamera. Kategori: " + name + ". Keterangan: " + detail + ". Rincian konteks: " + contextSummary, true);
-      } finally {
-        if (stream) stream.getTracks().forEach(track => track.stop());
-        if (button) { button.disabled = false; button.textContent = "Periksa Akses Kamera"; }
-      }
     }
 
     let isCameraActive = false;
