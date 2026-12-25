@@ -2564,7 +2564,6 @@ document.getElementById("print-kop-address").textContent = appSettings.kopAddres
         if (lookupCtx) lookupCtx.classList.remove("hidden");
         const qEl = document.getElementById("pin-lookup-query");
         if (qEl) qEl.textContent = data?.query || pendingLookupQuery || "-";
-        if (hintEl) hintEl.textContent = "Gunakan PIN yang dibuat saat pendaftaran.";
         if (submitLabelEl) submitLabelEl.textContent = "Cari";
       } else {
         const agenda = data?.agenda || selectedPublicAgenda || {};
@@ -2583,7 +2582,7 @@ document.getElementById("print-kop-address").textContent = appSettings.kopAddres
         document.getElementById("pin-agenda-date").textContent = dateLabel;
         document.getElementById("pin-agenda-time").textContent = `${formatTimeIndo(agenda.eventStartAt)} – ${formatTimeIndo(agenda.eventEndAt)}`;
         document.getElementById("pin-agenda-location").textContent = agenda.lokasi || "-";
-        if (hintEl) hintEl.textContent = "Simpan PIN ini untuk keperluan Cek Tiket & Unduh QR.";
+        if (hintEl) hintEl.textContent = "Buat dan simpan PIN untuk keperluan validasi Ticket.";
         if (submitLabelEl) submitLabelEl.textContent = "Terbitkan QR-Code";
       }
 
