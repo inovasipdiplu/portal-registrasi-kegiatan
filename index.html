@@ -26,6 +26,14 @@
     .recap-print-button:hover{background:#1E3A8A!important;border-color:#1E3A8A!important}
     @media print{#staff-zone{padding-top:initial!important}}
   </style>
+  <style id="registration-pin-dialog-style">
+    #registration-pin-modal{z-index:75}
+    #registration-pin-card{background:var(--ui-surface,rgba(255,255,255,.96));color:var(--ui-text,#0f172a);border:1px solid var(--ui-border,rgba(148,163,184,.25));border-radius:24px;box-shadow:0 24px 70px rgba(15,23,42,.28);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+    .registration-pin-digit{width:42px;height:50px;min-width:0;text-align:center;font-size:22px;font-weight:750;font-variant-numeric:tabular-nums;border-radius:12px!important;border:1px solid #cbd5e1!important;outline:none;box-shadow:inset 0 1px 2px rgba(15,23,42,.04)}
+    .registration-pin-digit:focus{border-color:#1e3a8a!important;box-shadow:0 0 0 3px rgba(30,58,138,.13)}
+    #registration-pin-eye{width:40px;height:42px;display:inline-flex;align-items:center;justify-content:center;color:var(--ui-muted,#64748b);border:1px solid var(--ui-border,rgba(148,163,184,.25));background:var(--ui-solid,#fff);border-radius:12px!important}
+    @media(max-width:420px){#registration-pin-digits{gap:4px!important}.registration-pin-digit{width:clamp(30px,8.5vw,36px);height:46px;font-size:20px}#registration-pin-eye{width:36px;height:40px}}
+  </style>
   <style id="dynamic-print-page-style">
     @page { size: A4 portrait; margin: 12mm; }
   </style>
@@ -1043,16 +1051,10 @@
             <input type="text" id="reg-instansi" required placeholder="Nama instansi, lembaga, atau organisasi" class="w-full px-4 py-3 text-sm rounded-xl border border-stone-300 focus:outline-none focus:border-teal-600">
           </div>
 
-          <div>
-            <label class="block text-xs font-medium text-stone-700 mb-1">PIN Rahasia (6 Digit) <span class="text-rose-500">*</span></label>
-            <input type="password" id="reg-pin" required inputmode="numeric" autocomplete="new-password" maxlength="6" minlength="6" pattern="[0-9]{6}" placeholder="Buat PIN 6 digit" class="w-full px-4 py-3 text-sm rounded-xl border border-stone-300 focus:outline-none focus:border-teal-600">
-            <p class="mt-1 text-[11px] text-stone-500">PIN bersifat rahasia dan jangan memberikan PIN kepada orang lain. Pastikan PIN mudah diingat.</p>
-          </div>
-
           <div id="dynamic-fields-container" class="space-y-4"></div>
 
           <button type="submit" id="btn-submit-reg" class="w-full py-3 rounded-xl bg-[#00236F] hover:bg-[#1E3A8A] disabled:bg-stone-300 text-white font-semibold text-sm transition shadow-sm">
-            Daftar &amp; Terbitkan QR-Code
+            Daftar
           </button>
         </form>
       </div>
@@ -1060,7 +1062,7 @@
       <!-- TAB 2: CEK TIKET / UNDUH QR -->
       <div id="view-check" class="hidden card-soft rounded-2xl p-5 sm:p-6">
         <h3 class="text-base font-bold text-stone-800 mb-1">Cek Tiket / Unduh Ulang QR-Code</h3>
-        <p class="text-xs text-stone-500 mb-4">Masukkan Kode Unik tiket, atau Nomor Telp beserta PIN 6 digit untuk menampilkan kembali tiket Anda.</p>
+        <p class="text-xs text-stone-500 mb-4">Masukkan Kode Unik tiket, atau Nomor Telp (boleh dengan atau tanpa angka 0 di depan) beserta PIN 6 digit untuk menampilkan kembali tiket Anda.</p>
         <form onsubmit="handleCheckTicket(event)" class="flex flex-col sm:flex-row gap-2">
           <input type="text" id="check-query" required placeholder="Kode Unik atau Nomor Telp" class="flex-1 px-4 py-3 text-sm rounded-xl border border-stone-300 focus:outline-none focus:border-teal-600">
           <input type="password" id="check-pin" inputmode="numeric" autocomplete="off" maxlength="6" minlength="6" pattern="[0-9]{6}" placeholder="PIN 6 digit (jika pakai telepon)" class="sm:w-44 px-4 py-3 text-sm rounded-xl border border-stone-300 focus:outline-none focus:border-teal-600">
@@ -1110,7 +1112,7 @@
             </div>
 
             <div class="flex flex-col gap-2.5 pt-1">
-              <button type="button" onclick="downloadTicketJpg()" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#00236F] hover:bg-[#1E3A8A] text-white text-xs sm:text-sm font-semibold whitespace-nowrap transition shadow-sm">
+              <button type="button" id="btn-download-ticket" disabled onclick="downloadTicketJpg()" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#00236F] hover:bg-[#1E3A8A] text-white text-xs sm:text-sm font-semibold whitespace-nowrap transition shadow-sm">
                 <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
                 Download E-Ticket (.JPG)
               </button>
@@ -1892,6 +1894,42 @@
     </div>
   </div>
 
+  <!-- DIALOG INPUT PIN SEBELUM PENERBITAN E-TICKET -->
+  <div id="registration-pin-modal" class="hidden fixed inset-0 bg-slate-950/65 backdrop-blur-[3px] flex items-center justify-center p-4 no-print" role="dialog" aria-modal="true" aria-labelledby="registration-pin-title" aria-hidden="true">
+    <div id="registration-pin-card" class="w-full max-w-md p-5 sm:p-6 space-y-4">
+      <div class="text-center space-y-1">
+        <h3 id="registration-pin-title" class="text-base sm:text-lg font-bold">Verifikasi PIN Rahasia</h3>
+        <p class="text-xs sm:text-sm text-stone-600">Input 6 Digit PIN Rahasia Anda untuk menerbitkan bukti registrasi kegiatan:</p>
+      </div>
+
+      <div class="rounded-xl border border-slate-200/80 dark:border-slate-700 p-3.5 space-y-2 text-xs sm:text-sm">
+        <div class="flex gap-2"><span class="w-16 shrink-0 text-stone-500">Agenda</span><strong id="pin-agenda-name" class="min-w-0 flex-1 text-right break-words">-</strong></div>
+        <div class="flex gap-2"><span class="w-16 shrink-0 text-stone-500">Tanggal</span><strong id="pin-agenda-date" class="min-w-0 flex-1 text-right">-</strong></div>
+        <div class="flex gap-2"><span class="w-16 shrink-0 text-stone-500">Waktu</span><strong id="pin-agenda-time" class="min-w-0 flex-1 text-right">-</strong></div>
+        <div class="flex gap-2"><span class="w-16 shrink-0 text-stone-500">Lokasi</span><strong id="pin-agenda-location" class="min-w-0 flex-1 text-right break-words">-</strong></div>
+      </div>
+
+      <div class="space-y-2">
+        <div class="flex items-center justify-center gap-1.5 sm:gap-2" id="registration-pin-digits" aria-label="Masukkan enam digit PIN">
+          <input class="registration-pin-digit" type="password" inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="Digit PIN 1" data-pin-index="0">
+          <input class="registration-pin-digit" type="password" inputmode="numeric" autocomplete="off" maxlength="1" aria-label="Digit PIN 2" data-pin-index="1">
+          <input class="registration-pin-digit" type="password" inputmode="numeric" autocomplete="off" maxlength="1" aria-label="Digit PIN 3" data-pin-index="2">
+          <input class="registration-pin-digit" type="password" inputmode="numeric" autocomplete="off" maxlength="1" aria-label="Digit PIN 4" data-pin-index="3">
+          <input class="registration-pin-digit" type="password" inputmode="numeric" autocomplete="off" maxlength="1" aria-label="Digit PIN 5" data-pin-index="4">
+          <input class="registration-pin-digit" type="password" inputmode="numeric" autocomplete="off" maxlength="1" aria-label="Digit PIN 6" data-pin-index="5">
+          <button type="button" id="registration-pin-eye" onclick="toggleRegistrationPinVisibility()" aria-label="Tampilkan PIN" title="Tampilkan atau sembunyikan PIN"><span id="registration-pin-eye-icon" class="material-symbols-outlined" aria-hidden="true">visibility</span></button>
+        </div>
+        <p class="text-[11px] text-center text-stone-500">PIN bersifat rahasia dan jangan memberikan PIN kepada orang lain. Pastikan PIN mudah diingat.</p>
+        <p id="registration-pin-error" class="hidden text-xs text-rose-600 text-center" role="alert"></p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5 pt-1">
+        <button type="button" id="registration-pin-cancel" onclick="cancelRegistrationPinDialog()" class="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-800 text-[#1A1B21] dark:text-slate-200 border border-slate-300 dark:border-slate-700 text-xs sm:text-sm font-semibold">Batal</button>
+        <button type="button" id="registration-pin-submit" onclick="confirmRegistrationPinDialog()" disabled class="w-full px-4 py-3 rounded-xl bg-[#00236F] hover:bg-[#1E3A8A] text-white text-xs sm:text-sm font-semibold shadow-sm">Terbitkan QR-Code</button>
+      </div>
+    </div>
+  </div>
+
   <!-- DIALOG KONFIRMASI AKSI APLIKASI (ARSIP & KELOLA AKUN) -->
   <div id="app-action-modal" class="hidden fixed inset-0 bg-slate-950/60 backdrop-blur-[2px] z-[60] flex items-center justify-center p-4 no-print" role="dialog" aria-modal="true" aria-labelledby="app-action-title" onclick="if(event.target===this)resolveActionConfirmDialog(false)">
     <div id="app-action-card" class="max-w-md w-full p-6 shadow-2xl space-y-4 text-left">
@@ -2010,8 +2048,10 @@
     let tempLogoDataUrl = "";
     let publicAgendasList = [];
     let selectedPublicAgenda = null;
-    let currentTicketDataUrl = "";
+    let currentTicketDataUrl = ""; // URL objek Blob hasil render e-ticket.
     let currentTicketFilename = "QR_Tiket.jpg";
+    let pendingRegistrationPayload = null;
+    let registrationPinVisible = false;
 
     let currentStaff = null;
     let currentStaffToken = null;
@@ -2295,60 +2335,192 @@ document.getElementById("print-kop-address").textContent = appSettings.kopAddres
       setRegistrationFormEnabled(Boolean(ag.isOpen));
     }
 
-    async function handleRegisterSubmit(event) {
+    function handleRegisterSubmit(event) {
       event.preventDefault();
       if (!selectedPublicAgenda || !selectedPublicAgenda.isOpen) return;
 
-      const btn = document.getElementById("btn-submit-reg");
-      btn.disabled = true;
-      btn.textContent = "Memproses pendaftaran...";
-
-      try {
-        const customInputs = {};
-        const dynEls = document.querySelectorAll(".dyn-input");
-
-        for (const el of dynEls) {
-          const fid = el.getAttribute("data-field-id");
-          customInputs[fid] = el.value;
-        }
-
-        const payload = {
-          eventId: selectedPublicAgenda.eventId,
-          nama: document.getElementById("reg-nama").value.trim(),
-          email: document.getElementById("reg-email").value.trim(),
-          noTelp: document.getElementById("reg-telp").value.trim(),
-          instansi: document.getElementById("reg-instansi").value.trim(),
-          pin: document.getElementById("reg-pin").value.trim(),
-          customInputs: customInputs
-        };
-
-        google.script.run
-          .withSuccessHandler((res) => {
-            btn.disabled = false;
-            btn.textContent = "Daftar & Terbitkan QR-Code";
-            if (!res || !res.ok) {
-              alert(res?.message || "Pendaftaran gagal.");
-              return;
-            }
-            const justRegisteredEventId = selectedPublicAgenda.eventId;
-            document.getElementById("registration-form").reset();
-            showTicketCard(res.ticket);
-            loadPublicAgendas(justRegisteredEventId);
-          })
-          .withFailureHandler((err) => {
-            btn.disabled = false;
-            btn.textContent = "Daftar & Terbitkan QR-Code";
-            alert("Gagal mengirim data: " + err.message);
-          })
-          .submitRegistration(payload);
-
-      } catch (err) {
-        btn.disabled = false;
-        btn.textContent = "Daftar & Terbitkan QR-Code";
-        alert(err.message);
+      const customInputs = {};
+      const dynEls = document.querySelectorAll(".dyn-input");
+      for (const el of dynEls) {
+        const fid = el.getAttribute("data-field-id");
+        customInputs[fid] = el.value;
       }
+
+      pendingRegistrationPayload = {
+        eventId: selectedPublicAgenda.eventId,
+        nama: document.getElementById("reg-nama").value.trim(),
+        email: document.getElementById("reg-email").value.trim(),
+        noTelp: document.getElementById("reg-telp").value.trim(),
+        instansi: document.getElementById("reg-instansi").value.trim(),
+        customInputs: customInputs
+      };
+      openRegistrationPinDialog(selectedPublicAgenda);
     }
 
+    function openRegistrationPinDialog(agenda) {
+      const modal = document.getElementById("registration-pin-modal");
+      document.getElementById("pin-agenda-name").textContent = agenda.namaAgenda || "-";
+      const start = toValidDate(agenda.eventStartAt);
+      const end = toValidDate(agenda.eventEndAt);
+      const sameDay = start && end && start.toDateString() === end.toDateString();
+      const dateLabel = start && end && !sameDay
+        ? `${formatDateIndo(start)} – ${formatDateIndo(end)}`
+        : formatDateIndo(agenda.tanggal || agenda.eventStartAt);
+      document.getElementById("pin-agenda-date").textContent = dateLabel;
+      document.getElementById("pin-agenda-time").textContent = `${formatTimeIndo(agenda.eventStartAt)} – ${formatTimeIndo(agenda.eventEndAt)}`;
+      document.getElementById("pin-agenda-location").textContent = agenda.lokasi || "-";
+      clearRegistrationPinDigits();
+      document.getElementById("registration-pin-error").classList.add("hidden");
+      modal.classList.remove("hidden");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.classList.add("overflow-hidden");
+      setTimeout(() => document.querySelector('#registration-pin-digits input[data-pin-index="0"]')?.focus(), 50);
+    }
+
+    function getRegistrationPinDigits() {
+      return Array.from(document.querySelectorAll("#registration-pin-digits input"));
+    }
+
+    function clearRegistrationPinDigits() {
+      getRegistrationPinDigits().forEach(input => {
+        input.value = "";
+        input.type = "password";
+      });
+      registrationPinVisible = false;
+      const icon = document.getElementById("registration-pin-eye-icon");
+      if (icon) icon.textContent = "visibility";
+      const eye = document.getElementById("registration-pin-eye");
+      if (eye) eye.setAttribute("aria-label", "Tampilkan PIN");
+      const submit = document.getElementById("registration-pin-submit");
+      if (submit) submit.disabled = true;
+    }
+
+    function handleRegistrationPinInput(input) {
+      const digits = getRegistrationPinDigits();
+      const index = Number(input.dataset.pinIndex);
+      const entered = String(input.value || "").replace(/\D/g, "");
+      if (entered.length > 1) {
+        const pastedDigits = entered.slice(0, 6).split("");
+        digits.forEach((el, i) => { el.value = pastedDigits[i] || ""; });
+        digits[Math.min(entered.length, 6) - 1].focus();
+      } else {
+        input.value = entered.slice(0, 1);
+        if (input.value && index < digits.length - 1) digits[index + 1].focus();
+      }
+      const complete = digits.every(el => /^\d$/.test(el.value));
+      document.getElementById("registration-pin-submit").disabled = !complete;
+      document.getElementById("registration-pin-error").classList.add("hidden");
+    }
+
+    function toggleRegistrationPinVisibility() {
+      registrationPinVisible = !registrationPinVisible;
+      getRegistrationPinDigits().forEach(input => { input.type = registrationPinVisible ? "text" : "password"; });
+      document.getElementById("registration-pin-eye-icon").textContent = registrationPinVisible ? "visibility_off" : "visibility";
+      document.getElementById("registration-pin-eye").setAttribute("aria-label", registrationPinVisible ? "Sembunyikan PIN" : "Tampilkan PIN");
+    }
+
+    function closeRegistrationPinDialog() {
+      const modal = document.getElementById("registration-pin-modal");
+      modal.classList.add("hidden");
+      modal.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("overflow-hidden");
+      clearRegistrationPinDigits();
+    }
+
+    function cancelRegistrationPinDialog() {
+      closeRegistrationPinDialog();
+      pendingRegistrationPayload = null;
+      const form = document.getElementById("registration-form");
+      form.reset();
+      const agendaSelect = document.getElementById("public-agenda-select");
+      agendaSelect.value = "";
+      handlePublicAgendaDropdownChange();
+      const submitButton = document.getElementById("btn-submit-reg");
+      submitButton.disabled = true;
+      submitButton.textContent = "Daftar";
+    }
+
+    function confirmRegistrationPinDialog() {
+      if (!pendingRegistrationPayload) return;
+      const digits = getRegistrationPinDigits();
+      const pin = digits.map(el => el.value).join("");
+      const errorEl = document.getElementById("registration-pin-error");
+      if (!/^\d{6}$/.test(pin)) {
+        errorEl.textContent = "Masukkan PIN lengkap sebanyak 6 digit angka.";
+        errorEl.classList.remove("hidden");
+        return;
+      }
+
+      const payload = { ...pendingRegistrationPayload, pin: pin };
+      const submitButton = document.getElementById("registration-pin-submit");
+      const cancelButton = document.getElementById("registration-pin-cancel");
+      submitButton.disabled = true;
+      cancelButton.disabled = true;
+      submitButton.textContent = "Menerbitkan...";
+      errorEl.classList.add("hidden");
+
+      google.script.run
+        .withSuccessHandler((res) => {
+          submitButton.disabled = false;
+          cancelButton.disabled = false;
+          submitButton.textContent = "Terbitkan QR-Code";
+          if (!res || !res.ok) {
+            errorEl.textContent = res?.message || "Pendaftaran gagal.";
+            errorEl.classList.remove("hidden");
+            updateRegistrationPinSubmitState();
+            return;
+          }
+          const justRegisteredEventId = payload.eventId;
+          pendingRegistrationPayload = null;
+          closeRegistrationPinDialog();
+          document.getElementById("registration-form").reset();
+          const registrationButton = document.getElementById("btn-submit-reg");
+          registrationButton.textContent = "Daftar";
+          showTicketCard(res.ticket);
+          loadPublicAgendas(justRegisteredEventId);
+        })
+        .withFailureHandler((err) => {
+          submitButton.disabled = false;
+          cancelButton.disabled = false;
+          submitButton.textContent = "Terbitkan QR-Code";
+          errorEl.textContent = "Gagal mengirim data: " + (err?.message || "Kesalahan server.");
+          errorEl.classList.remove("hidden");
+          updateRegistrationPinSubmitState();
+        })
+        .submitRegistration(payload);
+    }
+
+    function updateRegistrationPinSubmitState() {
+      const complete = getRegistrationPinDigits().every(el => /^\d$/.test(el.value));
+      document.getElementById("registration-pin-submit").disabled = !complete;
+    }
+
+    // Navigasi digit, hapus mundur, dan tempel PIN enam digit sekaligus.
+    document.addEventListener("DOMContentLoaded", () => {
+      const digits = getRegistrationPinDigits();
+      digits.forEach((input, index) => {
+        input.addEventListener("input", () => handleRegistrationPinInput(input));
+        input.addEventListener("keydown", event => {
+          if (event.key === "Backspace" && !input.value && index > 0) digits[index - 1].focus();
+          if (event.key === "ArrowLeft" && index > 0) digits[index - 1].focus();
+          if (event.key === "ArrowRight" && index < digits.length - 1) digits[index + 1].focus();
+          if (event.key === "Enter") {
+            event.preventDefault();
+            if (!document.getElementById("registration-pin-submit").disabled) confirmRegistrationPinDialog();
+          }
+        });
+        input.addEventListener("paste", event => {
+          const pasted = (event.clipboardData || window.clipboardData).getData("text").replace(/\D/g, "").slice(0, 6);
+          if (!pasted) return;
+          event.preventDefault();
+          const pastedDigits = pasted.split("");
+          digits.forEach((el, i) => { el.value = pastedDigits[i] || ""; });
+          const nextIndex = Math.min(pasted.length, 5);
+          digits[nextIndex].focus();
+          updateRegistrationPinSubmitState();
+        });
+      });
+    });
 
     function handleCheckTicket(event) {
       event.preventDefault();
@@ -2395,7 +2567,7 @@ document.getElementById("print-kop-address").textContent = appSettings.kopAddres
       setText("ticket-summary-time", `${formatAgendaDateTime(ticket.eventStartAt)} – ${formatAgendaDateTime(ticket.eventEndAt)}`);
       setText("ticket-summary-location", ticket.lokasi || "-");
 
-      setTimeout(() => {
+      requestAnimationFrame(() => {
         const qrCanvas = qrBox.querySelector("canvas");
         const card = document.createElement("canvas");
         card.width = 600; card.height = 1040;
@@ -2624,14 +2796,29 @@ document.getElementById("print-kop-address").textContent = appSettings.kopAddres
           ctx.font = "500 12px 'Spline Sans Mono', monospace";
           ctx.fillText("-- SAH TANPA TANDA TANGAN --", 300, curY + 68);
 
-          currentTicketDataUrl = card.toDataURL("image/jpeg", 0.92);
+          if (currentTicketDataUrl && currentTicketDataUrl.startsWith("blob:")) URL.revokeObjectURL(currentTicketDataUrl);
+          currentTicketDataUrl = "";
           const safeName = String(ticket.nama || "Peserta").replace(/[^\w\s-]/g, "").trim().replace(/\s+/g, "_");
           currentTicketFilename = `QR_${ticket.ticketCode}_${safeName}.jpg`;
           document.getElementById("ticket-agenda-name").textContent = ticket.agendaName;
-          document.getElementById("ticket-preview-img").src = currentTicketDataUrl;
+          const previewImage = document.getElementById("ticket-preview-img");
+          const downloadButton = document.getElementById("btn-download-ticket");
+          downloadButton.disabled = true;
+          previewImage.removeAttribute("src");
           document.getElementById("view-register").classList.add("hidden");
           document.getElementById("view-check").classList.add("hidden");
           document.getElementById("view-ticket-result").classList.remove("hidden");
+          const finishTicketImage = blob => {
+            if (!blob) {
+              currentTicketDataUrl = card.toDataURL("image/jpeg", 0.84);
+            } else {
+              currentTicketDataUrl = URL.createObjectURL(blob);
+            }
+            previewImage.src = currentTicketDataUrl;
+            downloadButton.disabled = false;
+          };
+          if (card.toBlob) card.toBlob(finishTicketImage, "image/jpeg", 0.84);
+          else finishTicketImage(null);
         };
 
         const logoData = String(appSettings.logoDataUrl || "");
@@ -2643,7 +2830,7 @@ document.getElementById("print-kop-address").textContent = appSettings.kopAddres
         } else {
           drawTicket(null);
         }
-      }, 150);
+      });
     }
 
     function downloadTicketJpg() {
