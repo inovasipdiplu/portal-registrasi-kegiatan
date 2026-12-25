@@ -1043,6 +1043,12 @@
             <input type="text" id="reg-instansi" required placeholder="Nama instansi, lembaga, atau organisasi" class="w-full px-4 py-3 text-sm rounded-xl border border-stone-300 focus:outline-none focus:border-teal-600">
           </div>
 
+          <div>
+            <label class="block text-xs font-medium text-stone-700 mb-1">PIN Rahasia (6 Digit) <span class="text-rose-500">*</span></label>
+            <input type="password" id="reg-pin" required inputmode="numeric" autocomplete="new-password" maxlength="6" minlength="6" pattern="[0-9]{6}" placeholder="Buat PIN 6 digit" class="w-full px-4 py-3 text-sm rounded-xl border border-stone-300 focus:outline-none focus:border-teal-600">
+            <p class="mt-1 text-[11px] text-stone-500">PIN bersifat rahasia dan jangan memberikan PIN kepada orang lain. Pastikan PIN mudah diingat.</p>
+          </div>
+
           <div id="dynamic-fields-container" class="space-y-4"></div>
 
           <button type="submit" id="btn-submit-reg" class="w-full py-3 rounded-xl bg-[#00236F] hover:bg-[#1E3A8A] disabled:bg-stone-300 text-white font-semibold text-sm transition shadow-sm">
@@ -1054,9 +1060,10 @@
       <!-- TAB 2: CEK TIKET / UNDUH QR -->
       <div id="view-check" class="hidden card-soft rounded-2xl p-5 sm:p-6">
         <h3 class="text-base font-bold text-stone-800 mb-1">Cek Tiket / Unduh Ulang QR-Code</h3>
-        <p class="text-xs text-stone-500 mb-4">Masukkan Kode Unik atau Nomor Telp yang didaftarkan untuk menampilkan kembali tiket Anda.</p>
+        <p class="text-xs text-stone-500 mb-4">Masukkan Kode Unik tiket, atau Nomor Telp beserta PIN 6 digit untuk menampilkan kembali tiket Anda.</p>
         <form onsubmit="handleCheckTicket(event)" class="flex flex-col sm:flex-row gap-2">
-          <input type="text" id="check-query" required placeholder="Contoh: KEG2026-4821 atau 08123456789" class="flex-1 px-4 py-3 text-sm rounded-xl border border-stone-300 focus:outline-none focus:border-teal-600">
+          <input type="text" id="check-query" required placeholder="Kode Unik atau Nomor Telp" class="flex-1 px-4 py-3 text-sm rounded-xl border border-stone-300 focus:outline-none focus:border-teal-600">
+          <input type="password" id="check-pin" inputmode="numeric" autocomplete="off" maxlength="6" minlength="6" pattern="[0-9]{6}" placeholder="PIN 6 digit (jika pakai telepon)" class="sm:w-44 px-4 py-3 text-sm rounded-xl border border-stone-300 focus:outline-none focus:border-teal-600">
           <button type="submit" id="btn-check-ticket" class="px-5 py-3 rounded-xl bg-[#00236F] hover:bg-[#1E3A8A] text-white text-sm font-semibold transition shadow-sm">
             Cari Tiket
           </button>
@@ -2263,14 +2270,15 @@ document.getElementById("print-kop-address").textContent = appSettings.kopAddres
       container.innerHTML = fields.map((f) => {
         const reqStar = f.required ? `<span class="text-rose-500">*</span>` : "";
         const reqAttr = f.required ? "required" : "";
-        const inputId = "dyn_" + f.id;
+        const fieldId = String(f.id == null ? "" : f.id);
+        const inputId = "dyn_" + fieldId;
 
         if (f.type === "select") {
           const opts = (f.options || []).map(o => `<option value="${escapeAttr(o)}">${escapeHtml(o)}</option>`).join("");
           return `
             <div>
               <label class="block text-xs font-medium text-stone-700 mb-1">${escapeHtml(f.label)} ${reqStar}</label>
-              <select id="${inputId}" data-field-id="${f.id}" data-field-type="select" ${reqAttr} class="dyn-input w-full px-4 py-3 text-sm rounded-xl border border-stone-300 bg-white">
+              <select id="${escapeAttr(inputId)}" data-field-id="${escapeAttr(fieldId)}" data-field-type="select" ${reqAttr} class="dyn-input w-full px-4 py-3 text-sm rounded-xl border border-stone-300 bg-white">
                 <option value="">-- Pilih --</option>
                 ${opts}
               </select>
@@ -2281,7 +2289,7 @@ document.getElementById("print-kop-address").textContent = appSettings.kopAddres
         return `
           <div>
             <label class="block text-xs font-medium text-stone-700 mb-1">${escapeHtml(f.label)} ${reqStar}</label>
-            <input type="${inputType}" id="${inputId}" data-field-id="${f.id}" data-field-type="${inputType}" ${reqAttr} class="dyn-input w-full px-4 py-3 text-sm rounded-xl border border-stone-300 focus:outline-none focus:border-teal-600">
+            <input type="${inputType}" id="${escapeAttr(inputId)}" data-field-id="${escapeAttr(fieldId)}" data-field-type="${inputType}" ${reqAttr} class="dyn-input w-full px-4 py-3 text-sm rounded-xl border border-stone-300 focus:outline-none focus:border-teal-600">
           </div>`;
       }).join("");
       setRegistrationFormEnabled(Boolean(ag.isOpen));
@@ -2310,6 +2318,7 @@ document.getElementById("print-kop-address").textContent = appSettings.kopAddres
           email: document.getElementById("reg-email").value.trim(),
           noTelp: document.getElementById("reg-telp").value.trim(),
           instansi: document.getElementById("reg-instansi").value.trim(),
+          pin: document.getElementById("reg-pin").value.trim(),
           customInputs: customInputs
         };
 
@@ -2344,6 +2353,7 @@ document.getElementById("print-kop-address").textContent = appSettings.kopAddres
     function handleCheckTicket(event) {
       event.preventDefault();
       const q = document.getElementById("check-query").value.trim();
+      const pin = document.getElementById("check-pin").value.trim();
       const errEl = document.getElementById("check-ticket-error");
       const btn = document.getElementById("btn-check-ticket");
       errEl.classList.add("hidden");
@@ -2367,7 +2377,7 @@ document.getElementById("print-kop-address").textContent = appSettings.kopAddres
           errEl.textContent = "Error: " + err.message;
           errEl.classList.remove("hidden");
         })
-        .lookupTicket(q, "");
+        .lookupTicket(q, "", pin);
     }
 
     function showTicketCard(ticket) {
@@ -2875,7 +2885,14 @@ if (currentStaff && currentStaff.role === "Admin") populateSettingsForm();
         document.getElementById("own-profile-password").value = "";
         document.getElementById("own-profile-password").type = "password";
         setPasswordToggleIcon(document.querySelector("button[onclick=\"togglePasswordVisibility('own-profile-password', this)\"]"), false);
-        msg.classList.add("text-emerald-700"); msg.textContent = res.passwordChanged ? "Nama dan password berhasil diperbarui." : "Nama berhasil diperbarui.";
+        if (res.passwordChanged) {
+          msg.classList.add("text-emerald-700");
+          msg.textContent = "Password berhasil diperbarui. Silakan login kembali.";
+          setTimeout(() => logoutStaff(), 1200);
+        } else {
+          msg.classList.add("text-emerald-700");
+          msg.textContent = "Nama berhasil diperbarui.";
+        }
       }).withFailureHandler(err => {
         btn.disabled = false; btn.textContent = "Simpan Profil";
         msg.classList.remove("hidden"); msg.classList.add("text-rose-700"); msg.textContent = "Gagal menyimpan profil: " + err.message;
@@ -2932,7 +2949,7 @@ if (currentStaff && currentStaff.role === "Admin") populateSettingsForm();
         if (!res || !res.ok) { target.textContent = res?.message || "Gagal memuat arsip."; return; }
         const list = res.agendas || [];
         if (!list.length) { target.innerHTML = '<div class="archive-list-card text-sm text-stone-500">Belum ada agenda yang diarsipkan.</div>'; return; }
-        target.innerHTML = list.map(ag => `<article class="archive-list-card"><div class="flex flex-wrap items-center gap-2"><span class="text-xs font-mono">${escapeHtml(ag.eventId)}</span><strong class="text-sm">${escapeHtml(ag.namaAgenda)}</strong><span class="archive-status-badge">Diarsipkan</span></div><p class="text-xs text-stone-500 mt-2">${escapeHtml(ag.tanggal || "-")} • ${escapeHtml(ag.lokasi || "-")} • Pendaftar ${Number(ag.registeredCount || 0)} • Hadir ${Number(ag.hadirCount || 0)}</p><p class="text-xs text-stone-500 mt-1">Diarsipkan: ${escapeHtml(ag.archivedAt || "-")} oleh ${escapeHtml(ag.archivedBy || "-")}</p><div class="flex flex-wrap gap-2 mt-3"><button class="archive-action bg-[#00236F] text-white hover:bg-[#1E3A8A]" onclick="openArchivedRecap('${escapeHtml(ag.eventId)}')">Lihat Detail & Rekap</button>${currentStaff?.role === "Admin" ? `<button class="archive-action bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200 border border-emerald-200/80 dark:border-emerald-800" onclick="restoreAgenda('${escapeHtml(ag.eventId)}')">Keluarkan dari Arsip</button><button class="archive-action bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700" onclick="showArchiveLog('${escapeHtml(ag.eventId)}')">Riwayat Arsip</button>` : ""}</div></article>`).join("");
+        target.innerHTML = list.map(ag => `<article class="archive-list-card"><div class="flex flex-wrap items-center gap-2"><span class="text-xs font-mono">${escapeHtml(ag.eventId)}</span><strong class="text-sm">${escapeHtml(ag.namaAgenda)}</strong><span class="archive-status-badge">Diarsipkan</span></div><p class="text-xs text-stone-500 mt-2">${escapeHtml(ag.tanggal || "-")} • ${escapeHtml(ag.lokasi || "-")} • Pendaftar ${Number(ag.registeredCount || 0)} • Hadir ${Number(ag.hadirCount || 0)}</p><p class="text-xs text-stone-500 mt-1">Diarsipkan: ${escapeHtml(ag.archivedAt || "-")} oleh ${escapeHtml(ag.archivedBy || "-")}</p><div class="flex flex-wrap gap-2 mt-3"><button class="archive-action bg-[#00236F] text-white hover:bg-[#1E3A8A]" onclick="openArchivedRecap(${escapeAttr(escapeJsString(ag.eventId))})">Lihat Detail & Rekap</button>${currentStaff?.role === "Admin" ? `<button class="archive-action bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200 border border-emerald-200/80 dark:border-emerald-800" onclick="restoreAgenda(${escapeAttr(escapeJsString(ag.eventId))})">Keluarkan dari Arsip</button><button class="archive-action bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700" onclick="showArchiveLog(${escapeAttr(escapeJsString(ag.eventId))})">Riwayat Arsip</button>` : ""}</div></article>`).join("");
       }).withFailureHandler(err => { target.textContent = err?.message || "Gagal memuat arsip."; }).getArchivedAgendasForStaff(currentStaffToken);
     }
     let actionDialogResolver = null;
@@ -3774,7 +3791,7 @@ if (currentStaff && currentStaff.role === "Admin") populateSettingsForm();
             <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-slate-200/70 dark:border-slate-700/70">
               ${isAdmin ? `<button type="button" onclick="openAgendaEditor(staffAgendas[${idx}])" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-[#C5C5D3] dark:border-slate-700 text-[#1A1B21] dark:text-slate-200 text-xs font-semibold hover:bg-[#F4F3FA] dark:hover:bg-slate-800 transition"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">edit</span>Edit</button>` : ""}
               <button type="button" onclick="copyMainStaticLink()" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-[#C5C5D3] dark:border-slate-700 text-[#1A1B21] dark:text-slate-200 text-xs font-semibold hover:bg-[#F4F3FA] dark:hover:bg-slate-800 transition"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">link</span>Salin Link</button>
-              ${isAdmin ? `<button type="button" onclick="archiveAgenda('${escapeHtml(ag.eventId)}')" class="ml-auto inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-[#C5C5D3] dark:border-slate-700 text-[#444651] dark:text-slate-300 text-xs font-semibold hover:bg-amber-50 hover:text-amber-800 dark:hover:bg-amber-950/40 dark:hover:text-amber-300 transition"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">archive</span>Arsipkan</button>` : ""}
+              ${isAdmin ? `<button type="button" onclick="archiveAgenda(${escapeAttr(escapeJsString(ag.eventId))})" class="ml-auto inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-[#C5C5D3] dark:border-slate-700 text-[#444651] dark:text-slate-300 text-xs font-semibold hover:bg-amber-50 hover:text-amber-800 dark:hover:bg-amber-950/40 dark:hover:text-amber-300 transition"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">archive</span>Arsipkan</button>` : ""}
             </div>
           </article>`;
       }).join("");
@@ -4245,8 +4262,17 @@ logoPrev.classList.remove("hidden");
       return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     }
 
+    function escapeJsString(value) {
+      return JSON.stringify(String(value == null ? "" : value))
+        .replace(/</g, "\u003c")
+        .replace(/>/g, "\u003e")
+        .replace(/&/g, "\u0026")
+        .replace(/\u2028/g, "\u2028")
+        .replace(/\u2029/g, "\u2029");
+    }
+
     function escapeAttr(str) {
-      return String(str || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      return String(str == null ? "" : str).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     }
   </script>
 
