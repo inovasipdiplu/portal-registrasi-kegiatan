@@ -26,22 +26,32 @@
     .recap-print-button:hover{background:#1E3A8A!important;border-color:#1E3A8A!important}
     @media print{#staff-zone{padding-top:initial!important}}
   </style>
-  <style id="registration-pin-dialog-style">
-    #registration-pin-modal{z-index:75}
-    #registration-pin-card{background:var(--ui-surface,rgba(255,255,255,.96));color:var(--ui-text,#0f172a);border:1px solid var(--ui-border,rgba(148,163,184,.25));border-radius:24px;box-shadow:0 24px 70px rgba(15,23,42,.28);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
-    .registration-pin-digit{width:42px;height:50px;min-width:0;text-align:center;font-size:22px;font-weight:750;font-variant-numeric:tabular-nums;border-radius:12px!important;border:1px solid #cbd5e1!important;outline:none;box-shadow:inset 0 1px 2px rgba(15,23,42,.04)}
-    .registration-pin-digit:focus{border-color:#1e3a8a!important;box-shadow:0 0 0 3px rgba(30,58,138,.13)}
-    #registration-pin-eye{width:40px;height:42px;display:inline-flex;align-items:center;justify-content:center;color:var(--ui-muted,#64748b);border:1px solid var(--ui-border,rgba(148,163,184,.25));background:var(--ui-solid,#fff);border-radius:12px!important}
-    @media(max-width:420px){#registration-pin-digits{gap:4px!important}.registration-pin-digit{width:clamp(30px,8.5vw,36px);height:46px;font-size:20px}#registration-pin-eye{width:36px;height:40px}}
-  </style>
   <style id="dynamic-print-page-style">
     @page { size: A4 portrait; margin: 12mm; }
   </style>
   <style>
     body { background-color: #f4f5f7; color: #1f2937; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
-    #app-toast { position: fixed; z-index: 99999; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(92vw, 420px); pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .18s ease, visibility .18s ease; }
-    #app-toast.show { opacity: 1; visibility: visible; }
-    #app-toast-card { border-radius: 16px; padding: 18px 20px; background: #fff; border: 1px solid #e5e7eb; box-shadow: 0 18px 55px rgba(15,23,42,.22); text-align: center; }
+    #app-toast { position: fixed; z-index: 99999; top: 20px; right: 20px; width: min(calc(100vw - 32px), 390px); pointer-events: none; opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .18s ease, visibility .18s ease, transform .18s ease; }
+    #app-toast.show { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0); }
+    #app-toast-card { border-radius: 14px; padding: 14px 16px; background: #FFFFFF; border: 1px solid #DCDDE8; box-shadow: 0 12px 28px rgba(26, 27, 33, 0.12); text-align: left; }
+    @media (max-width: 640px) { #app-toast { top: 14px; left: 16px; right: 16px; width: auto; } }
+    .status-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 9999px; font-size: 11px; font-weight: 600; line-height: 1.2; white-space: nowrap; border: 1px solid transparent; }
+    .status-dot { width: 6px; height: 6px; border-radius: 9999px; flex-shrink: 0; }
+    .tone-success { background: #ECFDF5; color: #15803D; border-color: #BBF7D0; }
+    .tone-success .status-dot { background: #16A34A; }
+    .tone-warning { background: #FFFBEB; color: #B45309; border-color: #FDE68A; }
+    .tone-warning .status-dot { background: #D97706; }
+    .tone-danger { background: #FEF2F2; color: #BA1A1A; border-color: #FECACA; }
+    .tone-danger .status-dot { background: #DC2626; }
+    .tone-info { background: #EEF2FF; color: #00236F; border-color: #C7D2FE; }
+    .tone-info .status-dot { background: #1E3A8A; }
+    .tone-neutral { background: #F4F3FA; color: #444651; border-color: #DCDDE8; }
+    .tone-neutral .status-dot { background: #64748B; }
+    .inline-notice { border-radius: 12px; padding: 10px 14px; font-size: 12px; line-height: 1.45; display: flex; align-items: flex-start; gap: 10px; border: 1px solid transparent; }
+    .notice-success { background: #ECFDF5; border-color: #BBF7D0; color: #14532D; }
+    .notice-warning { background: #FFFBEB; border-color: #FDE68A; color: #92400E; }
+    .notice-error { background: #FEF2F2; border-color: #FECACA; color: #991B1B; }
+    .notice-info { background: #EEF2FF; border-color: #C7D2FE; color: #1E3A8A; }
     .card-soft { background: #ffffff; border: 1px solid #e5e7eb; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
     .preview-paper {
       background: #ffffff;
@@ -562,6 +572,7 @@
   #login-modal > div,
   #scan-confirm-modal > div,
   #app-action-modal > div,
+  #registration-pin-modal > div,
   #app-toast-card {
     background: var(--ui-surface) !important;
     border: 1px solid color-mix(in srgb, var(--ui-border) 65%, transparent) !important;
@@ -569,6 +580,36 @@
     box-shadow: var(--ui-shadow) !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
+  }
+
+  .pin-digit-input {
+    width: 40px;
+    height: 48px;
+    min-width: 0;
+    min-height: 48px !important;
+    padding: 0 !important;
+    text-align: center !important;
+    font-family: 'Spline Sans Mono', monospace !important;
+    font-size: 18px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    border-radius: 10px !important;
+    background-color: var(--ui-solid) !important;
+    color: var(--ui-text) !important;
+    border: 1px solid var(--ui-border) !important;
+    outline: none;
+    transition: border-color .15s ease, box-shadow .15s ease, transform .12s ease;
+  }
+  .pin-digit-input.is-filled {
+    border-color: color-mix(in srgb, var(--ui-text) 45%, var(--ui-border)) !important;
+  }
+  .pin-digit-input:focus {
+    border-color: var(--ui-primary) !important;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ui-primary) 22%, transparent) !important;
+    transform: translateY(-1px);
+  }
+  @media (max-width: 420px) {
+    .pin-digit-input { width: clamp(32px, 9.2vw, 38px); height: 44px; min-height: 44px !important; font-size: 17px; }
   }
 
   input:not([type=checkbox]):not([type=radio]):not([type=file]),
@@ -926,6 +967,37 @@
     border-color: #DC2626 !important;
     color: #FECACA !important;
   }
+  html:is([data-theme="dark"], [data-resolved-theme="dark"]) .tone-success,
+  html:is([data-theme="dark"], [data-resolved-theme="dark"]) .notice-success {
+    background: rgba(6, 78, 59, 0.55) !important;
+    border-color: rgba(16, 185, 129, 0.45) !important;
+    color: #A7F3D0 !important;
+  }
+  html:is([data-theme="dark"], [data-resolved-theme="dark"]) .tone-warning,
+  html:is([data-theme="dark"], [data-resolved-theme="dark"]) .notice-warning {
+    background: rgba(120, 53, 15, 0.55) !important;
+    border-color: rgba(245, 158, 11, 0.45) !important;
+    color: #FDE68A !important;
+  }
+  html:is([data-theme="dark"], [data-resolved-theme="dark"]) .tone-danger,
+  html:is([data-theme="dark"], [data-resolved-theme="dark"]) .notice-error {
+    background: rgba(127, 29, 29, 0.55) !important;
+    border-color: rgba(239, 68, 68, 0.45) !important;
+    color: #FECACA !important;
+  }
+  html:is([data-theme="dark"], [data-resolved-theme="dark"]) .tone-info,
+  html:is([data-theme="dark"], [data-resolved-theme="dark"]) .notice-info {
+    background: rgba(30, 58, 138, 0.55) !important;
+    border-color: rgba(129, 140, 248, 0.45) !important;
+    color: #DBEAFE !important;
+  }
+  html:is([data-theme="dark"], [data-resolved-theme="dark"]) .tone-neutral {
+    background: rgba(51, 65, 85, 0.65) !important;
+    border-color: rgba(100, 116, 139, 0.45) !important;
+    color: #E2E8F0 !important;
+  }
+  html:is([data-theme="dark"], [data-resolved-theme="dark"]) .tone-info .status-dot { background: #93C5FD; }
+  html:is([data-theme="dark"], [data-resolved-theme="dark"]) .tone-neutral .status-dot { background: #94A3B8; }
 
   /* Tables & Modals in Dark Mode (outside white #recap-preview-sheet) */
   html:is([data-theme="dark"], [data-resolved-theme="dark"]) table:not(#recap-preview-sheet table) thead tr {
@@ -958,7 +1030,18 @@
 </style>
 </head>
 <body class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
-  <div id="app-toast" aria-live="polite" role="status"><div id="app-toast-card"><div id="app-toast-title" class="font-bold text-sm mb-1">Informasi</div><div id="app-toast-message" class="text-sm text-stone-600"></div></div></div>
+  <div id="app-toast" aria-live="polite" role="status">
+    <div id="app-toast-card" class="flex items-start gap-3">
+      <div id="app-toast-icon" class="shrink-0 mt-0.5"></div>
+      <div class="flex-1 min-w-0">
+        <div id="app-toast-title" class="font-bold text-xs text-stone-800">Informasi</div>
+        <div id="app-toast-message" class="text-xs text-stone-600 mt-0.5 leading-relaxed whitespace-pre-line break-words"></div>
+      </div>
+      <button type="button" onclick="hideAppToast()" aria-label="Tutup notifikasi" class="p-1 -mr-1 -mt-0.5 rounded-lg text-stone-400 hover:text-stone-700 hover:bg-stone-100 dark:hover:bg-slate-800 transition shrink-0">
+        <svg class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6.28 5.22a.75.75 0 0 0-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 1 0 1.06 1.06L10 11.06l3.72 3.72a.75.75 0 1 0 1.06-1.06L11.06 10l3.72-3.72a.75.75 0 0 0-1.06-1.06L10 8.94 6.28 5.22Z"></path></svg>
+      </button>
+    </div>
+  </div>
 
   <!-- NAVBAR ATAS -->
   <header class="bg-white border-b border-stone-200 sticky top-0 z-30 no-print">
@@ -1012,7 +1095,7 @@
 
         <div id="public-agenda-info-box" class="mb-5">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <span id="agenda-badge" class="inline-flex items-center px-3 py-1 text-xs font-semibold rounded-full bg-emerald-50 text-emerald-700">Memuat...</span>
+            <span id="agenda-badge" class="status-badge tone-neutral"><span class="status-dot"></span><span>Memuat...</span></span>
             <span id="agenda-id-chip" class="text-xs font-mono text-stone-400"></span>
           </div>
           <h2 id="agenda-title" class="text-base sm:text-lg font-bold text-stone-800">Pilih agenda kegiatan di atas</h2>
@@ -1024,9 +1107,12 @@
           </div>
         </div>
 
-        <div id="closed-agenda-notice" class="hidden mb-4 p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs">
-          <p class="font-bold mb-1">Pendaftaran Belum Tersedia</p>
-          <p id="closed-agenda-reason">Pendaftaran sedang ditutup.</p>
+        <div id="closed-agenda-notice" class="hidden mb-4 inline-notice notice-warning">
+          <svg class="w-4 h-4 text-[#B45309] shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8.485 2.495c.673-1.167 2.357-1.167 3.03 0l6.28 10.875c.673 1.167-.17 2.625-1.516 2.625H3.72c-1.347 0-2.189-1.458-1.515-2.625L8.485 2.495ZM10 5a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0v-3.5A.75.75 0 0 1 10 5Zm0 9a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z" clip-rule="evenodd"></path></svg>
+          <div>
+            <p class="font-bold mb-0.5">Pendaftaran Belum Tersedia</p>
+            <p id="closed-agenda-reason">Pendaftaran sedang ditutup.</p>
+          </div>
         </div>
 
         <form id="registration-form" onsubmit="handleRegisterSubmit(event)" class="space-y-4">
@@ -1062,15 +1148,15 @@
       <!-- TAB 2: CEK TIKET / UNDUH QR -->
       <div id="view-check" class="hidden card-soft rounded-2xl p-5 sm:p-6">
         <h3 class="text-base font-bold text-stone-800 mb-1">Cek Tiket / Unduh Ulang QR-Code</h3>
-        <p class="text-xs text-stone-500 mb-4">Masukkan Kode Unik tiket, atau Nomor Telp (boleh dengan atau tanpa angka 0 di depan) beserta PIN 6 digit untuk menampilkan kembali tiket Anda.</p>
+        <p class="text-xs text-stone-500 mb-4">Masukkan Kode Unik atau Nomor Telepon yang didaftarkan, lalu tekan Lanjutkan untuk verifikasi PIN 6 digit.</p>
         <form onsubmit="handleCheckTicket(event)" class="flex flex-col sm:flex-row gap-2">
-          <input type="text" id="check-query" required placeholder="Kode Unik atau Nomor Telp" class="flex-1 px-4 py-3 text-sm rounded-xl border border-stone-300 focus:outline-none focus:border-teal-600">
-          <input type="password" id="check-pin" inputmode="numeric" autocomplete="off" maxlength="6" minlength="6" pattern="[0-9]{6}" placeholder="PIN 6 digit (jika pakai telepon)" class="sm:w-44 px-4 py-3 text-sm rounded-xl border border-stone-300 focus:outline-none focus:border-teal-600">
-          <button type="submit" id="btn-check-ticket" class="px-5 py-3 rounded-xl bg-[#00236F] hover:bg-[#1E3A8A] text-white text-sm font-semibold transition shadow-sm">
-            Cari Tiket
+          <input type="text" id="check-query" required placeholder="Contoh: KEG2026-4821 atau 08123456789" class="flex-1 px-4 py-3 text-sm rounded-xl border border-stone-300 focus:outline-none focus:border-teal-600">
+          <button type="submit" id="btn-check-ticket" class="inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-xl bg-[#00236F] hover:bg-[#1E3A8A] text-white text-sm font-semibold transition shadow-sm">
+            <span>Lanjutkan</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
           </button>
         </form>
-        <p id="check-ticket-error" class="hidden mt-3 text-xs text-rose-600"></p>
+        <p id="check-ticket-error" class="hidden mt-3 inline-notice notice-error" role="alert"></p>
       </div>
 
       <!-- HASIL TIKET & QR-CODE -->
@@ -1079,10 +1165,7 @@
         <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
           <div class="md:col-span-6 text-left flex flex-col gap-3">
             <div>
-              <span class="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold rounded-full bg-[#DCFCE7] text-[#14532D]">
-                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">check_circle</span>
-                E-Ticket Diterbitkan
-              </span>
+              <span class="status-badge tone-success"><span class="status-dot"></span><span>E-Ticket Diterbitkan</span></span>
               <h3 id="ticket-agenda-name" class="ticket-title text-lg sm:text-xl font-bold mt-3 leading-snug">Nama Agenda</h3>
               <p class="ticket-muted text-xs sm:text-sm mt-1.5 leading-relaxed">
                 Simpan E-Ticket ini dan tunjukkan QR-Code kepada panitia saat check-in sebagai bukti kehadiran.
@@ -1112,7 +1195,7 @@
             </div>
 
             <div class="flex flex-col gap-2.5 pt-1">
-              <button type="button" id="btn-download-ticket" disabled onclick="downloadTicketJpg()" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#00236F] hover:bg-[#1E3A8A] text-white text-xs sm:text-sm font-semibold whitespace-nowrap transition shadow-sm">
+              <button type="button" onclick="downloadTicketJpg()" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#00236F] hover:bg-[#1E3A8A] text-white text-xs sm:text-sm font-semibold whitespace-nowrap transition shadow-sm">
                 <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
                 Download E-Ticket (.JPG)
               </button>
@@ -1301,8 +1384,8 @@
           <article class="lg:col-span-5 card-soft rounded-2xl p-5 flex flex-col gap-4">
             <div class="flex items-center justify-between gap-2">
               <h2 class="text-sm sm:text-base font-bold text-stone-800">Pemindai QR-Code</h2>
-              <span id="scanner-camera-status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[11px] font-semibold">
-                <span id="scanner-camera-status-dot" class="w-2 h-2 rounded-full bg-slate-400"></span>
+              <span id="scanner-camera-status-badge" class="status-badge tone-neutral">
+                <span id="scanner-camera-status-dot" class="status-dot"></span>
                 <span id="scanner-camera-status-text">Kamera Siap</span>
               </span>
             </div>
@@ -1855,104 +1938,177 @@
   </nav>
 
   <!-- MODAL LOGIN -->
-  <div id="login-modal" class="hidden fixed inset-0 bg-slate-950/55 z-40 flex items-center justify-center p-4 no-print">
-    <div class="card-soft max-w-sm w-full p-6 sm:p-7 shadow-2xl" style="border-radius:24px">
-      <div class="flex flex-col items-center text-center mb-5"><img id="login-app-logo" src alt="Logo aplikasi" class="hidden w-16 h-16 object-contain mb-3"><h2 id="login-app-title" class="text-base font-bold text-stone-800 mb-3">Portal Registrasi Kegiatan</h2><h3 class="text-sm font-bold tracking-[.16em] text-stone-800">LOGIN</h3></div>
-      <form onsubmit="handleStaffLogin(event)" class="space-y-4">
-        <input type="text" id="login-user" required autocomplete="username" placeholder="Username" class="w-full px-4 py-3 text-sm rounded-xl border border-stone-300">
-        <div class="relative">
-          <input type="password" id="login-pass" required autocomplete="current-password" placeholder="Password / PIN" class="w-full px-4 py-3 pr-16 text-sm rounded-xl border border-stone-300">
-          <button type="button" onclick="togglePasswordVisibility(&#39;login-pass&#39;, this)" class="absolute inset-y-0 right-3 flex items-center text-stone-500" aria-label="Tampilkan password"></button>
+  <div id="login-modal" class="hidden fixed inset-0 bg-slate-950/55 backdrop-blur-[2px] z-40 flex items-center justify-center p-4 no-print" role="dialog" aria-modal="true" aria-labelledby="login-modal-heading" onclick="if(event.target===this)closeLoginModal()">
+    <div class="card-soft w-full max-w-[380px] p-5 sm:p-6 text-left space-y-5">
+      <div class="flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 mb-1">
+            <img id="login-app-logo" src alt="Logo aplikasi" class="hidden w-6 h-6 object-contain rounded">
+            <span id="login-app-title" class="text-[11px] font-medium text-stone-500 truncate">Portal Registrasi Kegiatan</span>
+          </div>
+          <h3 id="login-modal-heading" class="text-lg font-bold text-stone-800 leading-snug">Login Panitia</h3>
+          <p class="text-xs text-stone-600 mt-1">Masuk dengan akun panitia untuk mengelola kegiatan.</p>
         </div>
-        <p id="login-error" class="hidden text-xs text-rose-600"></p>
-        <div class="grid grid-cols-2 gap-2 pt-1">
-          <button type="button" onclick="closeLoginModal()" class="px-4 py-3 rounded-xl text-sm font-semibold bg-[#F4F3FA] dark:bg-slate-800 text-[#1A1B21] dark:text-slate-200 border border-[#C5C5D3]/70 dark:border-slate-700 hover:bg-slate-200/70 dark:hover:bg-slate-700 transition">Batal</button>
-          <button type="submit" id="btn-login-submit" class="px-4 py-3 rounded-xl text-sm font-semibold bg-[#00236F] hover:bg-[#1E3A8A] text-white transition">Login</button>
+        <button type="button" onclick="closeLoginModal()" aria-label="Tutup dialog" class="p-1.5 -mr-1.5 -mt-1 rounded-lg text-stone-500 hover:text-stone-800 hover:bg-[#F4F3FA] dark:hover:bg-slate-800 transition">
+          <span class="material-symbols-outlined text-[18px] block" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <form onsubmit="handleStaffLogin(event)" class="space-y-3.5">
+        <div class="space-y-1.5">
+          <label for="login-user" class="block text-xs font-semibold text-stone-800">Username</label>
+          <input type="text" id="login-user" required autocomplete="username" placeholder="Username" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-stone-300">
+        </div>
+        <div class="space-y-1.5">
+          <label for="login-pass" class="block text-xs font-semibold text-stone-800">Password / PIN</label>
+          <div class="relative">
+            <input type="password" id="login-pass" required autocomplete="current-password" placeholder="Password / PIN" class="w-full px-3.5 py-2.5 pr-11 text-sm rounded-xl border border-stone-300">
+            <button type="button" onclick="togglePasswordVisibility(&#39;login-pass&#39;, this)" class="absolute inset-y-0 right-2 flex items-center p-1.5 rounded-lg text-[#64748B] hover:text-[#00236F] hover:bg-[#F4F3FA] dark:hover:bg-slate-800 transition my-auto h-8" aria-label="Tampilkan password"></button>
+          </div>
+        </div>
+        <p id="login-error" class="hidden inline-notice notice-error" role="alert"></p>
+        <div class="grid grid-cols-2 gap-2.5 pt-1">
+          <button type="button" onclick="closeLoginModal()" class="w-full px-4 py-2.5 rounded-xl bg-[#F4F3FA] hover:bg-[#E8E7F2] dark:bg-slate-800 dark:hover:bg-slate-700 text-[#1A1B21] dark:text-slate-200 border border-[#C5C5D3] dark:border-slate-700 text-xs sm:text-sm font-semibold transition">Batal</button>
+          <button type="submit" id="btn-login-submit" class="w-full px-4 py-2.5 rounded-xl bg-[#00236F] hover:bg-[#1E3A8A] text-white text-xs sm:text-sm font-semibold transition">Login</button>
         </div>
       </form>
     </div>
   </div>
 
   <!-- POP-UP WAJIB KONFIRMASI HASIL SCAN QR -->
-  <div id="scan-confirm-modal" class="hidden fixed inset-0 bg-black/55 z-50 flex items-center justify-center p-4 no-print">
-    <div id="scan-confirm-card" class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border-2 text-center">
-      <div id="scan-popup-badge" class="inline-block px-3 py-1 text-xs font-bold rounded-full mb-2">STATUS</div>
-      <h3 id="scan-popup-title" class="text-lg font-bold text-stone-800">Judul Status</h3>
-      <p id="scan-popup-message" class="text-xs text-stone-600 mt-1">Pesan detail</p>
-
-      <div id="scan-popup-participant" class="hidden mt-4 p-4 rounded-xl bg-stone-50 border border-stone-200 text-left text-xs space-y-1">
-        <p><span class="text-stone-500">Kode Unik:</span> <strong id="pop-ticket" class="font-mono"></strong></p>
-        <p><span class="text-stone-500">Nama:</span> <strong id="pop-nama"></strong></p>
-        <p><span class="text-stone-500">Instansi:</span> <strong id="pop-instansi"></strong></p>
-        <p><span class="text-stone-500">Waktu Check-In:</span> <strong id="pop-waktu"></strong></p>
-        <p><span class="text-stone-500">Petugas:</span> <strong id="pop-petugas"></strong></p>
+  <div id="scan-confirm-modal" class="hidden fixed inset-0 bg-slate-950/55 backdrop-blur-[2px] z-50 flex items-center justify-center p-4 no-print" role="dialog" aria-modal="true" aria-labelledby="scan-popup-title">
+    <div id="scan-confirm-card" class="card-soft w-full max-w-[380px] p-5 sm:p-6 text-left space-y-5">
+      <div class="space-y-2">
+        <span id="scan-popup-badge" class="status-badge tone-success"><span class="status-dot"></span><span>Berhasil</span></span>
+        <div>
+          <h3 id="scan-popup-title" class="text-lg font-bold text-stone-800 leading-snug">Judul Status</h3>
+          <p id="scan-popup-message" class="text-xs text-stone-600 mt-1">Pesan detail</p>
+        </div>
       </div>
 
-      <button type="button" id="btn-confirm-scan-popup" onclick="confirmAndCloseScanPopup()" class="mt-5 w-full py-3 rounded-xl bg-[#00236F] hover:bg-[#1E3A8A] text-white text-sm font-semibold transition">
+      <div id="scan-popup-participant" class="hidden tonal-subcard rounded-xl p-3.5 space-y-2 text-xs">
+        <div class="flex items-center justify-between gap-3 pb-2 border-b border-stone-200/80 dark:border-slate-700">
+          <span class="text-stone-500">Kode Unik</span>
+          <strong id="pop-ticket" class="font-mono font-bold text-stone-800"></strong>
+        </div>
+        <div class="grid grid-cols-2 gap-x-4 gap-y-2 pt-0.5">
+          <div>
+            <span class="block text-[11px] text-stone-500">Nama</span>
+            <strong id="pop-nama" class="font-semibold text-stone-800 break-words"></strong>
+          </div>
+          <div>
+            <span class="block text-[11px] text-stone-500">Instansi</span>
+            <strong id="pop-instansi" class="font-semibold text-stone-800 break-words"></strong>
+          </div>
+          <div>
+            <span class="block text-[11px] text-stone-500">Waktu Check-In</span>
+            <strong id="pop-waktu" class="font-semibold text-stone-800"></strong>
+          </div>
+          <div>
+            <span class="block text-[11px] text-stone-500">Petugas</span>
+            <strong id="pop-petugas" class="font-semibold text-stone-800 break-words"></strong>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" id="btn-confirm-scan-popup" onclick="confirmAndCloseScanPopup()" class="w-full px-4 py-2.5 rounded-xl bg-[#00236F] hover:bg-[#1E3A8A] text-white text-xs sm:text-sm font-semibold transition">
         Konfirmasi &amp; Lanjut Scan
       </button>
     </div>
   </div>
 
-  <!-- DIALOG INPUT PIN SEBELUM PENERBITAN E-TICKET -->
-  <div id="registration-pin-modal" class="hidden fixed inset-0 bg-slate-950/65 backdrop-blur-[3px] flex items-center justify-center p-4 no-print" role="dialog" aria-modal="true" aria-labelledby="registration-pin-title" aria-hidden="true">
-    <div id="registration-pin-card" class="w-full max-w-md p-5 sm:p-6 space-y-4">
-      <div class="text-center space-y-1">
-        <h3 id="registration-pin-title" class="text-base sm:text-lg font-bold">Verifikasi PIN Rahasia</h3>
-        <p class="text-xs sm:text-sm text-stone-600">Input 6 Digit PIN Rahasia Anda untuk menerbitkan bukti registrasi kegiatan:</p>
-      </div>
-
-      <div class="rounded-xl border border-slate-200/80 dark:border-slate-700 p-3.5 space-y-2 text-xs sm:text-sm">
-        <div class="flex gap-2"><span class="w-16 shrink-0 text-stone-500">Agenda</span><strong id="pin-agenda-name" class="min-w-0 flex-1 text-right break-words">-</strong></div>
-        <div class="flex gap-2"><span class="w-16 shrink-0 text-stone-500">Tanggal</span><strong id="pin-agenda-date" class="min-w-0 flex-1 text-right">-</strong></div>
-        <div class="flex gap-2"><span class="w-16 shrink-0 text-stone-500">Waktu</span><strong id="pin-agenda-time" class="min-w-0 flex-1 text-right">-</strong></div>
-        <div class="flex gap-2"><span class="w-16 shrink-0 text-stone-500">Lokasi</span><strong id="pin-agenda-location" class="min-w-0 flex-1 text-right break-words">-</strong></div>
-      </div>
-
-      <div class="space-y-2">
-        <div class="flex items-center justify-center gap-1.5 sm:gap-2" id="registration-pin-digits" aria-label="Masukkan enam digit PIN">
-          <input class="registration-pin-digit" type="password" inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="Digit PIN 1" data-pin-index="0">
-          <input class="registration-pin-digit" type="password" inputmode="numeric" autocomplete="off" maxlength="1" aria-label="Digit PIN 2" data-pin-index="1">
-          <input class="registration-pin-digit" type="password" inputmode="numeric" autocomplete="off" maxlength="1" aria-label="Digit PIN 3" data-pin-index="2">
-          <input class="registration-pin-digit" type="password" inputmode="numeric" autocomplete="off" maxlength="1" aria-label="Digit PIN 4" data-pin-index="3">
-          <input class="registration-pin-digit" type="password" inputmode="numeric" autocomplete="off" maxlength="1" aria-label="Digit PIN 5" data-pin-index="4">
-          <input class="registration-pin-digit" type="password" inputmode="numeric" autocomplete="off" maxlength="1" aria-label="Digit PIN 6" data-pin-index="5">
-          <button type="button" id="registration-pin-eye" onclick="toggleRegistrationPinVisibility()" aria-label="Tampilkan PIN" title="Tampilkan atau sembunyikan PIN"><span id="registration-pin-eye-icon" class="material-symbols-outlined" aria-hidden="true">visibility</span></button>
-        </div>
-        <p class="text-[11px] text-center text-stone-500">PIN bersifat rahasia dan jangan memberikan PIN kepada orang lain. Pastikan PIN mudah diingat.</p>
-        <p id="registration-pin-error" class="hidden text-xs text-rose-600 text-center" role="alert"></p>
-      </div>
-
-      <div class="grid grid-cols-2 gap-2.5 pt-1">
-        <button type="button" id="registration-pin-cancel" onclick="cancelRegistrationPinDialog()" class="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-800 text-[#1A1B21] dark:text-slate-200 border border-slate-300 dark:border-slate-700 text-xs sm:text-sm font-semibold">Batal</button>
-        <button type="button" id="registration-pin-submit" onclick="confirmRegistrationPinDialog()" disabled class="w-full px-4 py-3 rounded-xl bg-[#00236F] hover:bg-[#1E3A8A] text-white text-xs sm:text-sm font-semibold shadow-sm">Terbitkan QR-Code</button>
-      </div>
-    </div>
-  </div>
-
   <!-- DIALOG KONFIRMASI AKSI APLIKASI (ARSIP & KELOLA AKUN) -->
   <div id="app-action-modal" class="hidden fixed inset-0 bg-slate-950/60 backdrop-blur-[2px] z-[60] flex items-center justify-center p-4 no-print" role="dialog" aria-modal="true" aria-labelledby="app-action-title" onclick="if(event.target===this)resolveActionConfirmDialog(false)">
-    <div id="app-action-card" class="max-w-md w-full p-6 shadow-2xl space-y-4 text-left">
-      <div class="flex items-start gap-3">
-        <div id="app-action-icon-wrap" class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 bg-indigo-100 text-[#00236F]">
-          <span id="app-action-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">help</span>
+    <div id="app-action-card" class="w-full max-w-[380px] p-5 sm:p-6 space-y-5 text-left">
+      <div class="flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <h3 id="app-action-title" class="text-lg font-bold text-stone-800 leading-snug">Konfirmasi Aksi</h3>
+          <p id="app-action-subtitle" class="text-xs text-stone-500 mt-1 hidden"></p>
         </div>
-        <div class="min-w-0 flex-1">
-          <h3 id="app-action-title" class="text-base font-bold text-stone-800 leading-snug">Konfirmasi Aksi</h3>
-          <p id="app-action-subtitle" class="text-xs text-stone-500 mt-0.5 hidden"></p>
-        </div>
+        <button type="button" onclick="resolveActionConfirmDialog(false)" aria-label="Tutup dialog" class="p-1.5 -mr-1.5 -mt-1 rounded-lg text-stone-500 hover:text-stone-800 hover:bg-[#F4F3FA] dark:hover:bg-slate-800 transition shrink-0">
+          <span class="material-symbols-outlined text-[18px] block" aria-hidden="true">close</span>
+        </button>
       </div>
 
-      <p id="app-action-message" class="text-xs sm:text-sm text-stone-700 leading-relaxed whitespace-pre-line"></p>
+      <p id="app-action-message" class="text-xs sm:text-sm text-stone-600 leading-relaxed whitespace-pre-line"></p>
 
       <div id="app-action-note-wrap" class="hidden space-y-1.5">
-        <label id="app-action-note-label" for="app-action-note-input" class="block text-xs font-semibold text-stone-700">Catatan (opsional)</label>
+        <label id="app-action-note-label" for="app-action-note-input" class="block text-xs font-semibold text-stone-800">Catatan (opsional)</label>
         <textarea id="app-action-note-input" rows="2" placeholder="Tambahkan catatan jika diperlukan..." class="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-stone-300"></textarea>
       </div>
 
       <div class="grid grid-cols-2 gap-2.5 pt-1">
-        <button type="button" id="app-action-cancel" onclick="resolveActionConfirmDialog(false)" class="w-full px-4 py-2.5 rounded-xl bg-white text-[#1A1B21] border border-[#C5C5D3] text-xs sm:text-sm font-semibold transition">Batal</button>
-        <button type="button" id="app-action-confirm" onclick="resolveActionConfirmDialog(true)" class="w-full px-4 py-2.5 rounded-xl bg-[#00236F] hover:bg-[#1E3A8A] text-white text-xs sm:text-sm font-semibold transition shadow-sm">Lanjutkan</button>
+        <button type="button" id="app-action-cancel" onclick="resolveActionConfirmDialog(false)" class="w-full px-4 py-2.5 rounded-xl bg-[#F4F3FA] hover:bg-[#E8E7F2] dark:bg-slate-800 dark:hover:bg-slate-700 text-[#1A1B21] dark:text-slate-200 border border-[#C5C5D3] dark:border-slate-700 text-xs sm:text-sm font-semibold transition">Batal</button>
+        <button type="button" id="app-action-confirm" onclick="resolveActionConfirmDialog(true)" class="w-full px-4 py-2.5 rounded-xl bg-[#00236F] hover:bg-[#1E3A8A] text-white text-xs sm:text-sm font-semibold transition">Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIALOG INPUT PIN 6 DIGIT (PENDAFTARAN & CEK TIKET) -->
+  <div id="registration-pin-modal" class="hidden fixed inset-0 bg-slate-950/60 backdrop-blur-[2px] z-[75] flex items-center justify-center p-4 no-print" role="dialog" aria-modal="true" aria-labelledby="registration-pin-title" aria-hidden="true" onclick="if(event.target===this)cancelPinDialog()">
+    <div id="registration-pin-card" class="w-full max-w-[380px] p-5 sm:p-6 text-left space-y-5">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h3 id="registration-pin-title" class="text-lg font-bold text-stone-800 leading-snug">Buat PIN Rahasia</h3>
+          <p id="registration-pin-subtitle" class="text-xs text-stone-600 mt-1">Tentukan 6 digit PIN untuk mengamankan akses E-Ticket Anda.</p>
+        </div>
+        <button type="button" onclick="cancelPinDialog()" aria-label="Tutup dialog" class="p-1.5 -mr-1.5 -mt-1 rounded-lg text-stone-500 hover:text-stone-800 hover:bg-[#F4F3FA] dark:hover:bg-slate-800 transition">
+          <span class="material-symbols-outlined text-[18px] block" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div id="pin-context-register" class="tonal-subcard rounded-xl p-3.5 space-y-2.5 text-xs">
+        <p id="pin-agenda-name" class="font-bold text-[13px] text-stone-800 leading-snug break-words">-</p>
+        <div class="grid grid-cols-2 gap-x-4 gap-y-1.5 pt-2 border-t border-[#C5C5D3]/60 dark:border-slate-700">
+          <div>
+            <span class="block text-[11px] text-stone-500">Tanggal</span>
+            <span id="pin-agenda-date" class="font-semibold text-stone-800">-</span>
+          </div>
+          <div>
+            <span class="block text-[11px] text-stone-500">Waktu</span>
+            <span id="pin-agenda-time" class="font-semibold text-stone-800">-</span>
+          </div>
+          <div class="col-span-2">
+            <span class="block text-[11px] text-stone-500">Lokasi</span>
+            <span id="pin-agenda-location" class="font-semibold text-stone-800 break-words">-</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="pin-context-lookup" class="hidden tonal-subcard rounded-xl px-3.5 py-3 flex items-center justify-between gap-3 text-xs">
+        <span class="text-stone-600 font-medium shrink-0">Kode / No. Telp</span>
+        <span id="pin-lookup-query" class="font-mono font-bold text-stone-800 break-all text-right">-</span>
+      </div>
+
+      <div class="space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-semibold text-stone-800">PIN 6 Digit</span>
+          <button type="button" id="registration-pin-eye" onclick="toggleRegistrationPinVisibility()" aria-label="Tampilkan PIN" title="Tampilkan PIN" class="p-1.5 -mr-1.5 rounded-lg text-[#64748B] hover:text-[#00236F] hover:bg-[#F4F3FA] dark:hover:bg-slate-800 transition">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"></path><path fill-rule="evenodd" d="M.664 10.59a1.651 1.651 0 0 1 0-1.186A10.004 10.004 0 0 1 10 3c4.257 0 7.893 2.66 9.336 6.41.147.381.146.804 0 1.186A10.004 10.004 0 0 1 10 17c-4.257 0-7.893-2.66-9.336-6.41ZM14 10a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z" clip-rule="evenodd"></path></svg>
+          </button>
+        </div>
+        <div class="flex items-center justify-between gap-2" id="registration-pin-digits" aria-label="Masukkan enam digit PIN">
+          <div class="flex items-center gap-1.5">
+            <input class="pin-digit-input" type="password" inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="Digit PIN 1" data-pin-index="0">
+            <input class="pin-digit-input" type="password" inputmode="numeric" autocomplete="off" maxlength="1" aria-label="Digit PIN 2" data-pin-index="1">
+            <input class="pin-digit-input" type="password" inputmode="numeric" autocomplete="off" maxlength="1" aria-label="Digit PIN 3" data-pin-index="2">
+          </div>
+          <span class="text-[#C5C5D3] dark:text-slate-600 font-semibold select-none">-</span>
+          <div class="flex items-center gap-1.5">
+            <input class="pin-digit-input" type="password" inputmode="numeric" autocomplete="off" maxlength="1" aria-label="Digit PIN 4" data-pin-index="3">
+            <input class="pin-digit-input" type="password" inputmode="numeric" autocomplete="off" maxlength="1" aria-label="Digit PIN 5" data-pin-index="4">
+            <input class="pin-digit-input" type="password" inputmode="numeric" autocomplete="off" maxlength="1" aria-label="Digit PIN 6" data-pin-index="5">
+          </div>
+        </div>
+        <p id="registration-pin-hint" class="text-[11px] text-stone-500 leading-relaxed">Simpan PIN ini untuk keperluan Cek Tiket &amp; Unduh QR.</p>
+        <p id="registration-pin-error" class="hidden rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 px-3 py-2 text-xs text-rose-700 dark:text-rose-200 text-center font-medium" role="alert"></p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5 pt-1">
+        <button type="button" id="registration-pin-cancel" onclick="cancelPinDialog()" class="w-full px-4 py-2.5 rounded-xl bg-[#F4F3FA] hover:bg-[#E8E7F2] text-[#1A1B21] border border-[#C5C5D3] text-xs sm:text-sm font-semibold transition">Batal</button>
+        <button type="button" id="registration-pin-submit" onclick="confirmPinDialog()" disabled class="w-full px-4 py-2.5 rounded-xl bg-[#00236F] hover:bg-[#1E3A8A] disabled:opacity-50 text-white text-xs sm:text-sm font-semibold transition">
+          <span id="registration-pin-submit-label">Terbitkan QR-Code</span>
+        </button>
       </div>
     </div>
   </div>
@@ -2048,10 +2204,8 @@
     let tempLogoDataUrl = "";
     let publicAgendasList = [];
     let selectedPublicAgenda = null;
-    let currentTicketDataUrl = ""; // URL objek Blob hasil render e-ticket.
+    let currentTicketDataUrl = "";
     let currentTicketFilename = "QR_Tiket.jpg";
-    let pendingRegistrationPayload = null;
-    let registrationPinVisible = false;
 
     let currentStaff = null;
     let currentStaffToken = null;
@@ -2221,9 +2375,23 @@ document.getElementById("print-kop-address").textContent = appSettings.kopAddres
       });
     }
 
+    function renderStatusBadge(label, tone, dotClass) {
+      const safeTone = ["success", "warning", "danger", "info", "neutral"].includes(tone) ? tone : "neutral";
+      const dotCls = dotClass ? `status-dot ${dotClass}` : "status-dot";
+      return `<span class="status-badge tone-${safeTone}"><span class="${dotCls}"></span><span>${escapeHtml(label)}</span></span>`;
+    }
+
+    function setStatusBadgeEl(el, label, tone, dotClass) {
+      if (!el) return;
+      const safeTone = ["success", "warning", "danger", "info", "neutral"].includes(tone) ? tone : "neutral";
+      el.className = `status-badge tone-${safeTone}`;
+      const dotCls = dotClass ? `status-dot ${dotClass}` : "status-dot";
+      el.innerHTML = `<span class="${dotCls}"></span><span>${escapeHtml(label)}</span>`;
+    }
+
     function setNoAvailablePublicAgenda(msgText) {
       selectedPublicAgenda = null;
-      document.getElementById("agenda-badge").textContent = "Tidak Ada Agenda";
+      setStatusBadgeEl(document.getElementById("agenda-badge"), "Tidak Ada Agenda", "neutral");
       document.getElementById("agenda-id-chip").textContent = "";
       document.getElementById("agenda-title").textContent = "Belum Ada Agenda Kegiatan Tersedia";
       document.getElementById("agenda-date").textContent = "-";
@@ -2272,7 +2440,9 @@ document.getElementById("print-kop-address").textContent = appSettings.kopAddres
       return d ? d.toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit",hour12:false}).replace(".",":") + " WIB" : "-";
     }
     function renderSelectedPublicAgenda(ag) {
-      document.getElementById("agenda-badge").textContent = ag.statusLabel;
+      const isFull = Number(ag.kuota || 0) > 0 && Number(ag.remainingQuota || 0) <= 0;
+      const agendaTone = ag.isOpen ? "success" : (isFull ? "danger" : "warning");
+      setStatusBadgeEl(document.getElementById("agenda-badge"), ag.statusLabel || (ag.isOpen ? "Pendaftaran Dibuka" : "Ditutup"), agendaTone);
       document.getElementById("agenda-id-chip").textContent = "Kode: " + ag.eventId;
       document.getElementById("agenda-title").textContent = ag.namaAgenda;
       const start = toValidDate(ag.eventStartAt), end = toValidDate(ag.eventEndAt);
@@ -2310,15 +2480,14 @@ document.getElementById("print-kop-address").textContent = appSettings.kopAddres
       container.innerHTML = fields.map((f) => {
         const reqStar = f.required ? `<span class="text-rose-500">*</span>` : "";
         const reqAttr = f.required ? "required" : "";
-        const fieldId = String(f.id == null ? "" : f.id);
-        const inputId = "dyn_" + fieldId;
+        const inputId = "dyn_" + f.id;
 
         if (f.type === "select") {
           const opts = (f.options || []).map(o => `<option value="${escapeAttr(o)}">${escapeHtml(o)}</option>`).join("");
           return `
             <div>
               <label class="block text-xs font-medium text-stone-700 mb-1">${escapeHtml(f.label)} ${reqStar}</label>
-              <select id="${escapeAttr(inputId)}" data-field-id="${escapeAttr(fieldId)}" data-field-type="select" ${reqAttr} class="dyn-input w-full px-4 py-3 text-sm rounded-xl border border-stone-300 bg-white">
+              <select id="${inputId}" data-field-id="${f.id}" data-field-type="select" ${reqAttr} class="dyn-input w-full px-4 py-3 text-sm rounded-xl border border-stone-300 bg-white">
                 <option value="">-- Pilih --</option>
                 ${opts}
               </select>
@@ -2329,13 +2498,18 @@ document.getElementById("print-kop-address").textContent = appSettings.kopAddres
         return `
           <div>
             <label class="block text-xs font-medium text-stone-700 mb-1">${escapeHtml(f.label)} ${reqStar}</label>
-            <input type="${inputType}" id="${escapeAttr(inputId)}" data-field-id="${escapeAttr(fieldId)}" data-field-type="${inputType}" ${reqAttr} class="dyn-input w-full px-4 py-3 text-sm rounded-xl border border-stone-300 focus:outline-none focus:border-teal-600">
+            <input type="${inputType}" id="${inputId}" data-field-id="${f.id}" data-field-type="${inputType}" ${reqAttr} class="dyn-input w-full px-4 py-3 text-sm rounded-xl border border-stone-300 focus:outline-none focus:border-teal-600">
           </div>`;
       }).join("");
       setRegistrationFormEnabled(Boolean(ag.isOpen));
     }
 
-    function handleRegisterSubmit(event) {
+    let pinDialogMode = "register";
+    let pendingRegistrationPayload = null;
+    let pendingLookupQuery = "";
+    let registrationPinVisible = false;
+
+    async function handleRegisterSubmit(event) {
       event.preventDefault();
       if (!selectedPublicAgenda || !selectedPublicAgenda.isOpen) return;
 
@@ -2354,27 +2528,72 @@ document.getElementById("print-kop-address").textContent = appSettings.kopAddres
         instansi: document.getElementById("reg-instansi").value.trim(),
         customInputs: customInputs
       };
-      openRegistrationPinDialog(selectedPublicAgenda);
+      openPinDialog("register", { agenda: selectedPublicAgenda });
     }
 
-    function openRegistrationPinDialog(agenda) {
+    function handleCheckTicket(event) {
+      event.preventDefault();
+      const q = document.getElementById("check-query").value.trim();
+      const errEl = document.getElementById("check-ticket-error");
+      if (errEl) errEl.classList.add("hidden");
+      if (!q) {
+        if (errEl) {
+          errEl.textContent = "Masukkan Kode Unik atau Nomor Telepon terlebih dahulu.";
+          errEl.classList.remove("hidden");
+        }
+        return;
+      }
+      pendingLookupQuery = q;
+      openPinDialog("lookup", { query: q });
+    }
+
+    function openPinDialog(mode, data) {
+      pinDialogMode = mode === "lookup" ? "lookup" : "register";
       const modal = document.getElementById("registration-pin-modal");
-      document.getElementById("pin-agenda-name").textContent = agenda.namaAgenda || "-";
-      const start = toValidDate(agenda.eventStartAt);
-      const end = toValidDate(agenda.eventEndAt);
-      const sameDay = start && end && start.toDateString() === end.toDateString();
-      const dateLabel = start && end && !sameDay
-        ? `${formatDateIndo(start)} – ${formatDateIndo(end)}`
-        : formatDateIndo(agenda.tanggal || agenda.eventStartAt);
-      document.getElementById("pin-agenda-date").textContent = dateLabel;
-      document.getElementById("pin-agenda-time").textContent = `${formatTimeIndo(agenda.eventStartAt)} – ${formatTimeIndo(agenda.eventEndAt)}`;
-      document.getElementById("pin-agenda-location").textContent = agenda.lokasi || "-";
+      const titleEl = document.getElementById("registration-pin-title");
+      const subEl = document.getElementById("registration-pin-subtitle");
+      const regCtx = document.getElementById("pin-context-register");
+      const lookupCtx = document.getElementById("pin-context-lookup");
+      const hintEl = document.getElementById("registration-pin-hint");
+      const submitLabelEl = document.getElementById("registration-pin-submit-label");
+      const errEl = document.getElementById("registration-pin-error");
+
+      if (pinDialogMode === "lookup") {
+        if (titleEl) titleEl.textContent = "Masukkan PIN Tiket";
+        if (subEl) subEl.textContent = "Masukkan 6 digit PIN rahasia Anda untuk membuka E-Ticket.";
+        if (regCtx) regCtx.classList.add("hidden");
+        if (lookupCtx) lookupCtx.classList.remove("hidden");
+        const qEl = document.getElementById("pin-lookup-query");
+        if (qEl) qEl.textContent = data?.query || pendingLookupQuery || "-";
+        if (hintEl) hintEl.textContent = "Gunakan PIN yang dibuat saat pendaftaran.";
+        if (submitLabelEl) submitLabelEl.textContent = "Cari";
+      } else {
+        const agenda = data?.agenda || selectedPublicAgenda || {};
+        if (titleEl) titleEl.textContent = "Buat PIN Rahasia";
+        if (subEl) subEl.textContent = "Tentukan 6 digit PIN untuk mengamankan akses E-Ticket Anda.";
+        if (lookupCtx) lookupCtx.classList.add("hidden");
+        if (regCtx) regCtx.classList.remove("hidden");
+
+        document.getElementById("pin-agenda-name").textContent = agenda.namaAgenda || "-";
+        const start = toValidDate(agenda.eventStartAt);
+        const end = toValidDate(agenda.eventEndAt);
+        const sameDay = start && end && start.toDateString() === end.toDateString();
+        const dateLabel = start && end && !sameDay
+          ? `${formatDateIndo(start)} – ${formatDateIndo(end)}`
+          : formatDateIndo(agenda.tanggal || agenda.eventStartAt);
+        document.getElementById("pin-agenda-date").textContent = dateLabel;
+        document.getElementById("pin-agenda-time").textContent = `${formatTimeIndo(agenda.eventStartAt)} – ${formatTimeIndo(agenda.eventEndAt)}`;
+        document.getElementById("pin-agenda-location").textContent = agenda.lokasi || "-";
+        if (hintEl) hintEl.textContent = "Simpan PIN ini untuk keperluan Cek Tiket & Unduh QR.";
+        if (submitLabelEl) submitLabelEl.textContent = "Terbitkan QR-Code";
+      }
+
       clearRegistrationPinDigits();
-      document.getElementById("registration-pin-error").classList.add("hidden");
+      if (errEl) { errEl.textContent = ""; errEl.classList.add("hidden"); }
       modal.classList.remove("hidden");
       modal.setAttribute("aria-hidden", "false");
       document.body.classList.add("overflow-hidden");
-      setTimeout(() => document.querySelector('#registration-pin-digits input[data-pin-index="0"]')?.focus(), 50);
+      setTimeout(() => document.querySelector('#registration-pin-digits input[data-pin-index="0"]')?.focus(), 40);
     }
 
     function getRegistrationPinDigits() {
@@ -2385,14 +2604,25 @@ document.getElementById("print-kop-address").textContent = appSettings.kopAddres
       getRegistrationPinDigits().forEach(input => {
         input.value = "";
         input.type = "password";
+        input.classList.remove("is-filled");
       });
       registrationPinVisible = false;
-      const icon = document.getElementById("registration-pin-eye-icon");
-      if (icon) icon.textContent = "visibility";
       const eye = document.getElementById("registration-pin-eye");
-      if (eye) eye.setAttribute("aria-label", "Tampilkan PIN");
+      if (eye) {
+        eye.innerHTML = passwordEyeSvg(false);
+        eye.setAttribute("aria-label", "Tampilkan PIN");
+        eye.setAttribute("title", "Tampilkan PIN");
+      }
       const submit = document.getElementById("registration-pin-submit");
       if (submit) submit.disabled = true;
+    }
+
+    function updateRegistrationPinSubmitState() {
+      const digits = getRegistrationPinDigits();
+      digits.forEach(el => el.classList.toggle("is-filled", /^\d$/.test(el.value)));
+      const complete = digits.every(el => /^\d$/.test(el.value));
+      const submit = document.getElementById("registration-pin-submit");
+      if (submit) submit.disabled = !complete;
     }
 
     function handleRegistrationPinInput(input) {
@@ -2407,41 +2637,41 @@ document.getElementById("print-kop-address").textContent = appSettings.kopAddres
         input.value = entered.slice(0, 1);
         if (input.value && index < digits.length - 1) digits[index + 1].focus();
       }
-      const complete = digits.every(el => /^\d$/.test(el.value));
-      document.getElementById("registration-pin-submit").disabled = !complete;
-      document.getElementById("registration-pin-error").classList.add("hidden");
+      updateRegistrationPinSubmitState();
+      document.getElementById("registration-pin-error")?.classList.add("hidden");
     }
 
     function toggleRegistrationPinVisibility() {
       registrationPinVisible = !registrationPinVisible;
       getRegistrationPinDigits().forEach(input => { input.type = registrationPinVisible ? "text" : "password"; });
-      document.getElementById("registration-pin-eye-icon").textContent = registrationPinVisible ? "visibility_off" : "visibility";
-      document.getElementById("registration-pin-eye").setAttribute("aria-label", registrationPinVisible ? "Sembunyikan PIN" : "Tampilkan PIN");
+      const eye = document.getElementById("registration-pin-eye");
+      if (eye) {
+        eye.innerHTML = passwordEyeSvg(registrationPinVisible);
+        eye.setAttribute("aria-label", registrationPinVisible ? "Sembunyikan PIN" : "Tampilkan PIN");
+        eye.setAttribute("title", registrationPinVisible ? "Sembunyikan PIN" : "Tampilkan PIN");
+      }
     }
 
-    function closeRegistrationPinDialog() {
+    function closePinDialog() {
       const modal = document.getElementById("registration-pin-modal");
+      if (!modal) return;
       modal.classList.add("hidden");
       modal.setAttribute("aria-hidden", "true");
       document.body.classList.remove("overflow-hidden");
       clearRegistrationPinDigits();
+      const qEl = document.getElementById("pin-lookup-query");
+      if (qEl) qEl.textContent = "-";
+      const errEl = document.getElementById("registration-pin-error");
+      if (errEl) { errEl.textContent = ""; errEl.classList.add("hidden"); }
     }
 
-    function cancelRegistrationPinDialog() {
-      closeRegistrationPinDialog();
+    function cancelPinDialog() {
+      closePinDialog();
       pendingRegistrationPayload = null;
-      const form = document.getElementById("registration-form");
-      form.reset();
-      const agendaSelect = document.getElementById("public-agenda-select");
-      agendaSelect.value = "";
-      handlePublicAgendaDropdownChange();
-      const submitButton = document.getElementById("btn-submit-reg");
-      submitButton.disabled = true;
-      submitButton.textContent = "Daftar";
+      pendingLookupQuery = "";
     }
 
-    function confirmRegistrationPinDialog() {
-      if (!pendingRegistrationPayload) return;
+    function confirmPinDialog() {
       const digits = getRegistrationPinDigits();
       const pin = digits.map(el => el.value).join("");
       const errorEl = document.getElementById("registration-pin-error");
@@ -2451,19 +2681,58 @@ document.getElementById("print-kop-address").textContent = appSettings.kopAddres
         return;
       }
 
-      const payload = { ...pendingRegistrationPayload, pin: pin };
       const submitButton = document.getElementById("registration-pin-submit");
+      const submitLabelEl = document.getElementById("registration-pin-submit-label");
       const cancelButton = document.getElementById("registration-pin-cancel");
       submitButton.disabled = true;
       cancelButton.disabled = true;
-      submitButton.textContent = "Menerbitkan...";
       errorEl.classList.add("hidden");
+
+      if (pinDialogMode === "lookup") {
+        if (submitLabelEl) submitLabelEl.textContent = "Mencari...";
+        const query = pendingLookupQuery;
+        google.script.run
+          .withSuccessHandler((res) => {
+            cancelButton.disabled = false;
+            if (submitLabelEl) submitLabelEl.textContent = "Cari";
+            if (!res || !res.ok) {
+              errorEl.textContent = res?.message || "Tiket tidak ditemukan atau PIN tidak sesuai.";
+              errorEl.classList.remove("hidden");
+              updateRegistrationPinSubmitState();
+              return;
+            }
+            pendingLookupQuery = "";
+            const checkQueryInput = document.getElementById("check-query");
+            if (checkQueryInput) checkQueryInput.value = "";
+            const checkErrEl = document.getElementById("check-ticket-error");
+            if (checkErrEl) { checkErrEl.textContent = ""; checkErrEl.classList.add("hidden"); }
+            closePinDialog();
+            showTicketCard(res.ticket);
+          })
+          .withFailureHandler((err) => {
+            cancelButton.disabled = false;
+            if (submitLabelEl) submitLabelEl.textContent = "Cari";
+            errorEl.textContent = "Gagal mencari tiket: " + (err?.message || "Kesalahan server.");
+            errorEl.classList.remove("hidden");
+            updateRegistrationPinSubmitState();
+          })
+          .lookupTicket(query, pin);
+        return;
+      }
+
+      if (!pendingRegistrationPayload) {
+        cancelButton.disabled = false;
+        updateRegistrationPinSubmitState();
+        return;
+      }
+
+      const payload = { ...pendingRegistrationPayload, pin: pin };
+      if (submitLabelEl) submitLabelEl.textContent = "Menerbitkan...";
 
       google.script.run
         .withSuccessHandler((res) => {
-          submitButton.disabled = false;
           cancelButton.disabled = false;
-          submitButton.textContent = "Terbitkan QR-Code";
+          if (submitLabelEl) submitLabelEl.textContent = "Terbitkan QR-Code";
           if (!res || !res.ok) {
             errorEl.textContent = res?.message || "Pendaftaran gagal.";
             errorEl.classList.remove("hidden");
@@ -2472,17 +2741,14 @@ document.getElementById("print-kop-address").textContent = appSettings.kopAddres
           }
           const justRegisteredEventId = payload.eventId;
           pendingRegistrationPayload = null;
-          closeRegistrationPinDialog();
+          closePinDialog();
           document.getElementById("registration-form").reset();
-          const registrationButton = document.getElementById("btn-submit-reg");
-          registrationButton.textContent = "Daftar";
           showTicketCard(res.ticket);
           loadPublicAgendas(justRegisteredEventId);
         })
         .withFailureHandler((err) => {
-          submitButton.disabled = false;
           cancelButton.disabled = false;
-          submitButton.textContent = "Terbitkan QR-Code";
+          if (submitLabelEl) submitLabelEl.textContent = "Terbitkan QR-Code";
           errorEl.textContent = "Gagal mengirim data: " + (err?.message || "Kesalahan server.");
           errorEl.classList.remove("hidden");
           updateRegistrationPinSubmitState();
@@ -2490,12 +2756,6 @@ document.getElementById("print-kop-address").textContent = appSettings.kopAddres
         .submitRegistration(payload);
     }
 
-    function updateRegistrationPinSubmitState() {
-      const complete = getRegistrationPinDigits().every(el => /^\d$/.test(el.value));
-      document.getElementById("registration-pin-submit").disabled = !complete;
-    }
-
-    // Navigasi digit, hapus mundur, dan tempel PIN enam digit sekaligus.
     document.addEventListener("DOMContentLoaded", () => {
       const digits = getRegistrationPinDigits();
       digits.forEach((input, index) => {
@@ -2506,7 +2766,7 @@ document.getElementById("print-kop-address").textContent = appSettings.kopAddres
           if (event.key === "ArrowRight" && index < digits.length - 1) digits[index + 1].focus();
           if (event.key === "Enter") {
             event.preventDefault();
-            if (!document.getElementById("registration-pin-submit").disabled) confirmRegistrationPinDialog();
+            if (!document.getElementById("registration-pin-submit").disabled) confirmPinDialog();
           }
         });
         input.addEventListener("paste", event => {
@@ -2515,42 +2775,19 @@ document.getElementById("print-kop-address").textContent = appSettings.kopAddres
           event.preventDefault();
           const pastedDigits = pasted.split("");
           digits.forEach((el, i) => { el.value = pastedDigits[i] || ""; });
-          const nextIndex = Math.min(pasted.length, 5);
-          digits[nextIndex].focus();
+          digits[Math.min(pasted.length, 5)].focus();
           updateRegistrationPinSubmitState();
         });
       });
     });
 
-    function handleCheckTicket(event) {
-      event.preventDefault();
-      const q = document.getElementById("check-query").value.trim();
-      const pin = document.getElementById("check-pin").value.trim();
-      const errEl = document.getElementById("check-ticket-error");
-      const btn = document.getElementById("btn-check-ticket");
-      errEl.classList.add("hidden");
-      btn.disabled = true;
-      btn.textContent = "Mencari...";
-
-      google.script.run
-        .withSuccessHandler((res) => {
-          btn.disabled = false;
-          btn.textContent = "Cari Tiket";
-          if (!res || !res.ok) {
-            errEl.textContent = res?.message || "Tiket tidak ditemukan.";
-            errEl.classList.remove("hidden");
-            return;
-          }
-          showTicketCard(res.ticket);
-        })
-        .withFailureHandler((err) => {
-          btn.disabled = false;
-          btn.textContent = "Cari Tiket";
-          errEl.textContent = "Error: " + err.message;
-          errEl.classList.remove("hidden");
-        })
-        .lookupTicket(q, "", pin);
-    }
+    window.addEventListener("keydown", (event) => {
+      const pinModal = document.getElementById("registration-pin-modal");
+      if (event.key === "Escape" && pinModal && !pinModal.classList.contains("hidden")) {
+        event.preventDefault();
+        cancelPinDialog();
+      }
+    });
 
     function showTicketCard(ticket) {
       const qrBox = document.getElementById("qr-hidden-box");
@@ -2567,7 +2804,7 @@ document.getElementById("print-kop-address").textContent = appSettings.kopAddres
       setText("ticket-summary-time", `${formatAgendaDateTime(ticket.eventStartAt)} – ${formatAgendaDateTime(ticket.eventEndAt)}`);
       setText("ticket-summary-location", ticket.lokasi || "-");
 
-      requestAnimationFrame(() => {
+      setTimeout(() => {
         const qrCanvas = qrBox.querySelector("canvas");
         const card = document.createElement("canvas");
         card.width = 600; card.height = 1040;
@@ -2796,29 +3033,14 @@ document.getElementById("print-kop-address").textContent = appSettings.kopAddres
           ctx.font = "500 12px 'Spline Sans Mono', monospace";
           ctx.fillText("-- SAH TANPA TANDA TANGAN --", 300, curY + 68);
 
-          if (currentTicketDataUrl && currentTicketDataUrl.startsWith("blob:")) URL.revokeObjectURL(currentTicketDataUrl);
-          currentTicketDataUrl = "";
+          currentTicketDataUrl = card.toDataURL("image/jpeg", 0.92);
           const safeName = String(ticket.nama || "Peserta").replace(/[^\w\s-]/g, "").trim().replace(/\s+/g, "_");
           currentTicketFilename = `QR_${ticket.ticketCode}_${safeName}.jpg`;
           document.getElementById("ticket-agenda-name").textContent = ticket.agendaName;
-          const previewImage = document.getElementById("ticket-preview-img");
-          const downloadButton = document.getElementById("btn-download-ticket");
-          downloadButton.disabled = true;
-          previewImage.removeAttribute("src");
+          document.getElementById("ticket-preview-img").src = currentTicketDataUrl;
           document.getElementById("view-register").classList.add("hidden");
           document.getElementById("view-check").classList.add("hidden");
           document.getElementById("view-ticket-result").classList.remove("hidden");
-          const finishTicketImage = blob => {
-            if (!blob) {
-              currentTicketDataUrl = card.toDataURL("image/jpeg", 0.84);
-            } else {
-              currentTicketDataUrl = URL.createObjectURL(blob);
-            }
-            previewImage.src = currentTicketDataUrl;
-            downloadButton.disabled = false;
-          };
-          if (card.toBlob) card.toBlob(finishTicketImage, "image/jpeg", 0.84);
-          else finishTicketImage(null);
         };
 
         const logoData = String(appSettings.logoDataUrl || "");
@@ -2830,7 +3052,7 @@ document.getElementById("print-kop-address").textContent = appSettings.kopAddres
         } else {
           drawTicket(null);
         }
-      });
+      }, 150);
     }
 
     function downloadTicketJpg() {
@@ -2877,8 +3099,8 @@ document.getElementById("print-kop-address").textContent = appSettings.kopAddres
 
     function passwordEyeSvg(isVisible) {
       return isVisible
-        ? '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/><path d="m3 3 18 18"/></svg>'
-        : '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
+        ? '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M3.28 2.22a.75.75 0 0 0-1.06 1.06l14.5 14.5a.75.75 0 1 0 1.06-1.06l-1.745-1.745a10.029 10.029 0 0 0 3.3-4.38 1.651 1.651 0 0 0 0-1.185A10.004 10.004 0 0 0 9.999 3a9.956 9.956 0 0 0-4.744 1.194L3.28 2.22ZM7.752 6.69l1.092 1.092a2.5 2.5 0 0 1 3.374 3.373l1.091 1.092a4 4 0 0 0-5.557-5.557Z" clip-rule="evenodd"/><path d="m10.748 13.93 2.523 2.523a9.987 9.987 0 0 1-3.27.547c-4.258 0-7.894-2.66-9.337-6.41a1.651 1.651 0 0 1 0-1.186A10.007 10.007 0 0 1 2.839 6.02L6.07 9.252a4 4 0 0 0 4.678 4.678Z"/></svg>'
+        : '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/><path fill-rule="evenodd" d="M.664 10.59a1.651 1.651 0 0 1 0-1.186A10.004 10.004 0 0 1 10 3c4.257 0 7.893 2.66 9.336 6.41.147.381.146.804 0 1.186A10.004 10.004 0 0 1 10 17c-4.257 0-7.893-2.66-9.336-6.41ZM14 10a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z" clip-rule="evenodd"/></svg>';
     }
 
     function setPasswordToggleIcon(button, visible) {
@@ -3064,25 +3286,18 @@ if (currentStaff && currentStaff.role === "Admin") populateSettingsForm();
       btn.disabled = true; btn.textContent = "Menyimpan...";
       google.script.run.withSuccessHandler(res => {
         btn.disabled = false; btn.textContent = "Simpan Profil";
-        msg.classList.remove("hidden", "text-rose-700", "text-emerald-700");
-        if (!res || !res.ok) { msg.classList.add("text-rose-700"); msg.textContent = res?.message || "Profil gagal diperbarui."; return; }
+        msg.className = "mt-3 inline-notice";
+        if (!res || !res.ok) { msg.classList.add("notice-error"); msg.textContent = res?.message || "Profil gagal diperbarui."; return; }
         currentStaff.nama = res.user.nama;
         document.getElementById("staff-badge-info").textContent = res.user.nama;
         renderProfileMenus();
         document.getElementById("own-profile-password").value = "";
         document.getElementById("own-profile-password").type = "password";
         setPasswordToggleIcon(document.querySelector("button[onclick=\"togglePasswordVisibility('own-profile-password', this)\"]"), false);
-        if (res.passwordChanged) {
-          msg.classList.add("text-emerald-700");
-          msg.textContent = "Password berhasil diperbarui. Silakan login kembali.";
-          setTimeout(() => logoutStaff(), 1200);
-        } else {
-          msg.classList.add("text-emerald-700");
-          msg.textContent = "Nama berhasil diperbarui.";
-        }
+        msg.classList.add("notice-success"); msg.textContent = res.passwordChanged ? "Nama dan password berhasil diperbarui." : "Nama berhasil diperbarui.";
       }).withFailureHandler(err => {
         btn.disabled = false; btn.textContent = "Simpan Profil";
-        msg.classList.remove("hidden"); msg.classList.add("text-rose-700"); msg.textContent = "Gagal menyimpan profil: " + err.message;
+        msg.className = "mt-3 inline-notice notice-error"; msg.textContent = "Gagal menyimpan profil: " + err.message;
       }).saveOwnProfile(payload, currentStaffToken);
     }
 
@@ -3136,7 +3351,7 @@ if (currentStaff && currentStaff.role === "Admin") populateSettingsForm();
         if (!res || !res.ok) { target.textContent = res?.message || "Gagal memuat arsip."; return; }
         const list = res.agendas || [];
         if (!list.length) { target.innerHTML = '<div class="archive-list-card text-sm text-stone-500">Belum ada agenda yang diarsipkan.</div>'; return; }
-        target.innerHTML = list.map(ag => `<article class="archive-list-card"><div class="flex flex-wrap items-center gap-2"><span class="text-xs font-mono">${escapeHtml(ag.eventId)}</span><strong class="text-sm">${escapeHtml(ag.namaAgenda)}</strong><span class="archive-status-badge">Diarsipkan</span></div><p class="text-xs text-stone-500 mt-2">${escapeHtml(ag.tanggal || "-")} • ${escapeHtml(ag.lokasi || "-")} • Pendaftar ${Number(ag.registeredCount || 0)} • Hadir ${Number(ag.hadirCount || 0)}</p><p class="text-xs text-stone-500 mt-1">Diarsipkan: ${escapeHtml(ag.archivedAt || "-")} oleh ${escapeHtml(ag.archivedBy || "-")}</p><div class="flex flex-wrap gap-2 mt-3"><button class="archive-action bg-[#00236F] text-white hover:bg-[#1E3A8A]" onclick="openArchivedRecap(${escapeAttr(escapeJsString(ag.eventId))})">Lihat Detail & Rekap</button>${currentStaff?.role === "Admin" ? `<button class="archive-action bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200 border border-emerald-200/80 dark:border-emerald-800" onclick="restoreAgenda(${escapeAttr(escapeJsString(ag.eventId))})">Keluarkan dari Arsip</button><button class="archive-action bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700" onclick="showArchiveLog(${escapeAttr(escapeJsString(ag.eventId))})">Riwayat Arsip</button>` : ""}</div></article>`).join("");
+        target.innerHTML = list.map(ag => `<article class="archive-list-card"><div class="flex flex-wrap items-center gap-2"><span class="text-xs font-mono">${escapeHtml(ag.eventId)}</span><strong class="text-sm">${escapeHtml(ag.namaAgenda)}</strong>${renderStatusBadge("Diarsipkan", "info")}</div><p class="text-xs text-stone-500 mt-2">${escapeHtml(ag.tanggal || "-")} • ${escapeHtml(ag.lokasi || "-")} • Pendaftar ${Number(ag.registeredCount || 0)} • Hadir ${Number(ag.hadirCount || 0)}</p><p class="text-xs text-stone-500 mt-1">Diarsipkan: ${escapeHtml(ag.archivedAt || "-")} oleh ${escapeHtml(ag.archivedBy || "-")}</p><div class="flex flex-wrap gap-2 mt-3"><button class="archive-action bg-[#00236F] text-white hover:bg-[#1E3A8A]" onclick="openArchivedRecap('${escapeHtml(ag.eventId)}')">Lihat Detail & Rekap</button>${currentStaff?.role === "Admin" ? `<button class="archive-action bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200 border border-emerald-200/80 dark:border-emerald-800" onclick="restoreAgenda('${escapeHtml(ag.eventId)}')">Keluarkan dari Arsip</button><button class="archive-action bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700" onclick="showArchiveLog('${escapeHtml(ag.eventId)}')">Riwayat Arsip</button>` : ""}</div></article>`).join("");
       }).withFailureHandler(err => { target.textContent = err?.message || "Gagal memuat arsip."; }).getArchivedAgendasForStaff(currentStaffToken);
     }
     let actionDialogResolver = null;
@@ -3166,22 +3381,24 @@ if (currentStaff && currentStaff.role === "Admin") populateSettingsForm();
         subEl.classList.add("hidden");
       }
       msgEl.textContent = opts.message || "";
-      iconEl.textContent = opts.icon || "help";
+      if (iconEl) iconEl.textContent = opts.icon || "help";
 
       const tone = opts.tone || "primary";
-      const iconTones = {
-        primary: "w-10 h-10 rounded-xl flex items-center justify-center shrink-0 bg-indigo-100 text-[#00236F]",
-        warning: "w-10 h-10 rounded-xl flex items-center justify-center shrink-0 bg-amber-100 text-amber-800",
-        success: "w-10 h-10 rounded-xl flex items-center justify-center shrink-0 bg-emerald-100 text-emerald-800",
-        danger: "w-10 h-10 rounded-xl flex items-center justify-center shrink-0 bg-red-50 text-rose-600"
-      };
-      iconWrap.className = iconTones[tone] || iconTones.primary;
+      if (iconWrap) {
+        const iconTones = {
+          primary: "w-10 h-10 rounded-xl flex items-center justify-center shrink-0 bg-indigo-100 text-[#00236F]",
+          warning: "w-10 h-10 rounded-xl flex items-center justify-center shrink-0 bg-amber-100 text-amber-800",
+          success: "w-10 h-10 rounded-xl flex items-center justify-center shrink-0 bg-emerald-100 text-emerald-800",
+          danger: "w-10 h-10 rounded-xl flex items-center justify-center shrink-0 bg-red-50 text-rose-600"
+        };
+        iconWrap.className = iconTones[tone] || iconTones.primary;
+      }
 
       const btnTones = {
-        primary: "w-full px-4 py-2.5 rounded-xl bg-[#00236F] hover:bg-[#1E3A8A] text-white text-xs sm:text-sm font-semibold transition shadow-sm",
-        warning: "w-full px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-semibold transition shadow-sm",
-        success: "w-full px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-semibold transition shadow-sm",
-        danger: "w-full px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-semibold transition shadow-sm"
+        primary: "w-full px-4 py-2.5 rounded-xl bg-[#00236F] hover:bg-[#1E3A8A] text-white text-xs sm:text-sm font-semibold transition",
+        warning: "w-full px-4 py-2.5 rounded-xl bg-[#B45309] hover:bg-[#92400E] text-white text-xs sm:text-sm font-semibold transition",
+        success: "w-full px-4 py-2.5 rounded-xl bg-[#15803D] hover:bg-[#166534] text-white text-xs sm:text-sm font-semibold transition",
+        danger: "w-full px-4 py-2.5 rounded-xl bg-[#BA1A1A] hover:bg-[#991B1B] text-white text-xs sm:text-sm font-semibold transition"
       };
       confirmBtn.className = btnTones[tone] || btnTones.primary;
       confirmBtn.textContent = opts.confirmText || "Lanjutkan";
@@ -3355,10 +3572,10 @@ if (currentStaff && currentStaff.role === "Admin") populateSettingsForm();
       box.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 gap-3">` + items.map(a => {
         const st = dashboardAgendaState(a);
         const badgeHtml = st === "live"
-          ? `<span class="inline-flex w-fit items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 text-[11px] font-semibold">Berlangsung</span>`
+          ? renderStatusBadge("Berlangsung", "warning")
           : st === "done"
-            ? `<span class="inline-flex w-fit items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 text-[11px] font-semibold">Selesai</span>`
-            : `<span class="inline-flex w-fit items-center gap-1 px-2.5 py-0.5 rounded-full bg-indigo-100 text-[#00236F] dark:bg-indigo-950/60 dark:text-[#B6C4FF] text-[11px] font-semibold">Akan Datang</span>`;
+            ? renderStatusBadge("Selesai", "neutral")
+            : renderStatusBadge("Akan Datang", "info");
         const timeStr = `${escapeHtml(formatTimeIndo(a.eventStartAt))}${a.eventEndAt ? ' – ' + escapeHtml(formatTimeIndo(a.eventEndAt)) : ''}`;
         const locStr = a.lokasi ? ` · ${escapeHtml(a.lokasi)}` : '';
         const countLabel = `${Number(a.registeredCount || 0)}${a.kuota > 0 ? '/' + Number(a.kuota) : ''}`;
@@ -3546,15 +3763,14 @@ if (currentStaff && currentStaff.role === "Admin") populateSettingsForm();
         <td class="py-3 px-3 text-stone-600">${escapeHtml(p.instansi)}</td>
         <td class="py-3 px-3 text-stone-600">${escapeHtml(formatCheckinTimestamp(p.waktuCheckin))}</td>
         <td class="py-3 px-3 text-stone-500">${escapeHtml(p.scannedBy || "-")}</td>
-        <td class="py-3 px-3"><span class="px-2 py-1 rounded-full text-xs font-semibold ${p.statusKehadiran === "Hadir" ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-700"}">${escapeHtml(p.statusKehadiran)}</span></td>
+        <td class="py-3 px-3">${renderStatusBadge(p.statusKehadiran, p.statusKehadiran === "Hadir" ? "success" : "warning")}</td>
       </tr>`).join("");
     }
 
     function setCameraDiagnosticMessage(message, isError) {
       const box = document.getElementById("camera-diagnostic-result");
       if (!box) return;
-      box.classList.remove("hidden", "border-red-200", "bg-red-50", "text-red-800", "border-emerald-200", "bg-emerald-50", "text-emerald-800");
-      box.classList.add(...(isError ? ["border-red-200", "bg-red-50", "text-red-800"] : ["border-emerald-200", "bg-emerald-50", "text-emerald-800"]));
+      box.className = "mt-3 inline-notice " + (isError ? "notice-error" : "notice-success");
       box.textContent = message;
     }
 
@@ -3579,14 +3795,10 @@ if (currentStaff && currentStaff.role === "Admin") populateSettingsForm();
       if (label) label.textContent = isCameraActive ? "Nonaktifkan Kamera" : "Aktifkan Kamera";
 
       if (badge) {
-        badge.className = isCameraActive
-          ? "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200 text-[11px] font-semibold"
-          : "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[11px] font-semibold";
+        badge.className = isCameraActive ? "status-badge tone-success" : "status-badge tone-neutral";
       }
       if (dot) {
-        dot.className = isCameraActive
-          ? "w-2 h-2 rounded-full bg-emerald-600 animate-pulse"
-          : "w-2 h-2 rounded-full bg-slate-400";
+        dot.className = isCameraActive ? "status-dot animate-pulse" : "status-dot";
       }
       if (statusText) statusText.textContent = isCameraActive ? "Kamera Aktif" : "Kamera Siap";
     }
@@ -3730,20 +3942,14 @@ if (currentStaff && currentStaff.role === "Admin") populateSettingsForm();
       const detailBox = document.getElementById("scan-popup-participant");
 
       const status = res?.status || "ERROR";
-      card.className = "bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border-2 text-center";
+      card.className = "card-soft w-full max-w-[380px] p-5 sm:p-6 text-left space-y-5";
 
       if (status === "SUCCESS") {
-        card.classList.add("border-emerald-400");
-        badge.className = "inline-block px-3 py-1 text-xs font-bold rounded-full mb-2 bg-emerald-100 text-emerald-800";
-        badge.textContent = "BERHASIL";
+        setStatusBadgeEl(badge, "Berhasil", "success");
       } else if (status === "USED") {
-        card.classList.add("border-amber-400");
-        badge.className = "inline-block px-3 py-1 text-xs font-bold rounded-full mb-2 bg-amber-100 text-amber-800";
-        badge.textContent = "SUDAH DIGUNAKAN";
+        setStatusBadgeEl(badge, "Sudah Digunakan", "warning");
       } else {
-        card.classList.add("border-rose-400");
-        badge.className = "inline-block px-3 py-1 text-xs font-bold rounded-full mb-2 bg-rose-100 text-rose-800";
-        badge.textContent = "TIDAK VALID / GAGAL";
+        setStatusBadgeEl(badge, "Tidak Valid", "danger");
       }
 
       title.textContent = res?.title || "Status Pemindaian";
@@ -3870,8 +4076,7 @@ if (currentStaff && currentStaff.role === "Admin") populateSettingsForm();
             return `<td class="py-2 px-3 font-mono font-semibold text-teal-800">${escapeHtml(r.ticketCode)}</td>`;
           }
           if (c === "statusKehadiran") {
-            const cls = r.statusKehadiran === "Hadir" ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800";
-            return `<td class="py-2 px-3"><span class="px-2 py-1 rounded-full text-xs font-semibold ${cls}">${escapeHtml(r.statusKehadiran)}</span></td>`;
+            return `<td class="py-2 px-3">${renderStatusBadge(r.statusKehadiran, r.statusKehadiran === "Hadir" ? "success" : "warning")}</td>`;
           }
           if (c === "customData") {
             const summary = Object.entries(r.customData || {})
@@ -3947,10 +4152,10 @@ if (currentStaff && currentStaff.role === "Admin") populateSettingsForm();
       container.innerHTML = staffAgendas.map((ag, idx) => {
         const isClosedManual = ag.statusManual === "CLOSED";
         const stateBadge = ag.isFinished
-          ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[11px] font-semibold">Selesai</span>`
+          ? renderStatusBadge("Selesai", "neutral")
           : isClosedManual
-            ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 text-[11px] font-semibold">Ditutup Manual</span>`
-            : `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 text-[11px] font-semibold">Pendaftaran Dibuka</span>`;
+            ? renderStatusBadge("Ditutup Manual", "warning")
+            : renderStatusBadge("Pendaftaran Dibuka", "success");
 
         const dateLabel = ag.tanggal ? formatDateIndo(ag.tanggal) : "-";
         const timeLabel = ag.eventStartAt
@@ -3978,7 +4183,7 @@ if (currentStaff && currentStaff.role === "Admin") populateSettingsForm();
             <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-slate-200/70 dark:border-slate-700/70">
               ${isAdmin ? `<button type="button" onclick="openAgendaEditor(staffAgendas[${idx}])" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-[#C5C5D3] dark:border-slate-700 text-[#1A1B21] dark:text-slate-200 text-xs font-semibold hover:bg-[#F4F3FA] dark:hover:bg-slate-800 transition"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">edit</span>Edit</button>` : ""}
               <button type="button" onclick="copyMainStaticLink()" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-[#C5C5D3] dark:border-slate-700 text-[#1A1B21] dark:text-slate-200 text-xs font-semibold hover:bg-[#F4F3FA] dark:hover:bg-slate-800 transition"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">link</span>Salin Link</button>
-              ${isAdmin ? `<button type="button" onclick="archiveAgenda(${escapeAttr(escapeJsString(ag.eventId))})" class="ml-auto inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-[#C5C5D3] dark:border-slate-700 text-[#444651] dark:text-slate-300 text-xs font-semibold hover:bg-amber-50 hover:text-amber-800 dark:hover:bg-amber-950/40 dark:hover:text-amber-300 transition"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">archive</span>Arsipkan</button>` : ""}
+              ${isAdmin ? `<button type="button" onclick="archiveAgenda('${escapeHtml(ag.eventId)}')" class="ml-auto inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-[#C5C5D3] dark:border-slate-700 text-[#444651] dark:text-slate-300 text-xs font-semibold hover:bg-amber-50 hover:text-amber-800 dark:hover:bg-amber-950/40 dark:hover:text-amber-300 transition"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">archive</span>Arsipkan</button>` : ""}
             </div>
           </article>`;
       }).join("");
@@ -4182,15 +4387,13 @@ if (currentStaff && currentStaff.role === "Admin") populateSettingsForm();
     function renderUsersTable() {
       const tbody = document.getElementById("users-tbody");
       tbody.innerHTML = staffUsersCache.map((u, idx) => {
-        const badge = u.status === "Aktif"
-          ? "bg-emerald-100 text-emerald-800"
-          : "bg-stone-200 text-stone-600";
+        const statusTone = u.status === "Aktif" ? "success" : "neutral";
         return `
           <tr>
             <td class="py-3 px-3 font-mono font-semibold text-stone-800">${escapeHtml(u.username)}</td>
             <td class="py-3 px-3 text-stone-700">${escapeHtml(u.nama)}</td>
             <td class="py-3 px-3 font-medium text-teal-800">${escapeHtml(u.role)}</td>
-            <td class="py-3 px-3"><span class="px-2 py-1 rounded-full text-xs font-semibold ${badge}">${escapeHtml(u.status)}</span></td>
+            <td class="py-3 px-3">${renderStatusBadge(u.status, statusTone)}</td>
             <td class="py-3 px-3 text-right">
               <button type="button" onclick="editStaffUser(${idx})" class="text-xs text-teal-700 hover:underline font-medium">Edit</button>
             </td>
@@ -4427,39 +4630,44 @@ logoPrev.classList.remove("hidden");
     }
 
     let appToastTimer = null;
+    function hideAppToast() {
+      const box = document.getElementById("app-toast");
+      if (box) box.classList.remove("show");
+      clearTimeout(appToastTimer);
+    }
     function showAppToast(message, type) {
       const box = document.getElementById("app-toast");
       if (!box) return;
       const msg = String(message || "");
-      const isError = type === "error" || /gagal|error|tidak dapat|tidak boleh|wajib|harus|belum berhasil|tidak valid/i.test(msg);
-      const isSuccess = !isError && (type === "success" || /berhasil|disimpan|tersimpan|selesai/i.test(msg));
-      const title = isError ? "Proses belum berhasil" : (isSuccess ? "Berhasil" : "Informasi");
+      const isError = type === "error" || (!type && /gagal|error|tidak dapat|tidak boleh|belum berhasil|tidak valid/i.test(msg));
+      const isWarning = !isError && (type === "warning" || (!type && /wajib|harus|pilih minimal|tidak ada data|terlebih dahulu/i.test(msg)));
+      const isSuccess = !isError && !isWarning && (type === "success" || /berhasil|disimpan|tersimpan|selesai|disalin/i.test(msg));
+      const tone = isError ? "error" : (isWarning ? "warning" : (isSuccess ? "success" : "info"));
+      const titles = { success: "Berhasil", warning: "Perhatian", error: "Gagal", info: "Informasi" };
+      const icons = {
+        success: '<svg class="w-[18px] h-[18px] text-[#15803D] dark:text-emerald-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.857-9.809a.75.75 0 0 0-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5Z" clip-rule="evenodd"/></svg>',
+        warning: '<svg class="w-[18px] h-[18px] text-[#B45309] dark:text-amber-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8.485 2.495c.673-1.167 2.357-1.167 3.03 0l6.28 10.875c.673 1.167-.17 2.625-1.516 2.625H3.72c-1.347 0-2.189-1.458-1.515-2.625L8.485 2.495ZM10 5a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0v-3.5A.75.75 0 0 1 10 5Zm0 9a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z" clip-rule="evenodd"/></svg>',
+        error: '<svg class="w-[18px] h-[18px] text-[#BA1A1A] dark:text-rose-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16ZM8.28 7.22a.75.75 0 0 0-1.06 1.06L8.94 10l-1.72 1.72a.75.75 0 1 0 1.06 1.06L10 11.06l1.72 1.72a.75.75 0 1 0 1.06-1.06L11.06 10l1.72-1.72a.75.75 0 0 0-1.06-1.06L10 8.94 8.28 7.22Z" clip-rule="evenodd"/></svg>',
+        info: '<svg class="w-[18px] h-[18px] text-[#00236F] dark:text-[#93B4FF]" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Zm-7-4a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM9 9a.75.75 0 0 0 0 1.5h.253a.25.25 0 0 1 .244.304l-.459 2.066A1.75 1.75 0 0 0 10.747 15H11a.75.75 0 0 0 0-1.5h-.253a.25.25 0 0 1-.244-.304l.459-2.066A1.75 1.75 0 0 0 9.253 9H9Z" clip-rule="evenodd"/></svg>'
+      };
+      const iconEl = document.getElementById("app-toast-icon");
+      if (iconEl) iconEl.innerHTML = icons[tone];
       const titleEl = document.getElementById("app-toast-title");
-      titleEl.textContent = title;
-      titleEl.className = "font-bold text-sm mb-1 " + (isError ? "text-rose-700" : (isSuccess ? "text-emerald-700" : "text-indigo-700"));
-      document.getElementById("app-toast-message").textContent = msg;
+      if (titleEl) titleEl.textContent = titles[tone];
+      const msgEl = document.getElementById("app-toast-message");
+      if (msgEl) msgEl.textContent = msg;
       box.classList.add("show");
       clearTimeout(appToastTimer);
-      appToastTimer = setTimeout(() => box.classList.remove("show"), 3200);
+      appToastTimer = setTimeout(() => box.classList.remove("show"), isError ? 5000 : 3500);
     }
-    // Seluruh alert lama dialihkan ke notifikasi tengah layar yang hilang otomatis.
     window.alert = function(message) { showAppToast(message); };
 
     function escapeHtml(str) {
       return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     }
 
-    function escapeJsString(value) {
-      return JSON.stringify(String(value == null ? "" : value))
-        .replace(/</g, "\u003c")
-        .replace(/>/g, "\u003e")
-        .replace(/&/g, "\u0026")
-        .replace(/\u2028/g, "\u2028")
-        .replace(/\u2029/g, "\u2029");
-    }
-
     function escapeAttr(str) {
-      return String(str == null ? "" : str).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      return String(str || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     }
   </script>
 
