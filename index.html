@@ -2666,9 +2666,18 @@ document.getElementById("print-kop-address").textContent = appSettings.kopAddres
     }
 
     function cancelPinDialog() {
+      const mode = pinDialogMode;
       closePinDialog();
       pendingRegistrationPayload = null;
       pendingLookupQuery = "";
+      if (mode === "lookup") {
+        const checkQueryInput = document.getElementById("check-query");
+        if (checkQueryInput) checkQueryInput.value = "";
+        const checkErrEl = document.getElementById("check-ticket-error");
+        if (checkErrEl) { checkErrEl.textContent = ""; checkErrEl.classList.add("hidden"); }
+      } else {
+        document.getElementById("registration-form")?.reset();
+      }
     }
 
     function confirmPinDialog() {
@@ -2716,7 +2725,7 @@ document.getElementById("print-kop-address").textContent = appSettings.kopAddres
             errorEl.classList.remove("hidden");
             updateRegistrationPinSubmitState();
           })
-          .lookupTicket(query, pin);
+          .lookupTicket(query, "", pin);
         return;
       }
 
